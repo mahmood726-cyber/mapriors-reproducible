@@ -1,0 +1,428 @@
+{
+  "id": "cont_k10_m5_s0.2",
+  "configuration_sha256": "e4a3250265d7c591744f1dfac3c433a865d5122a4261454bce0d9e30c8af53b5",
+  "status": "OK",
+  "page": {
+    "page": "C:\\Users\\User\\lanes\\p36-mapriors\\MAPriors\\map-priors.html",
+    "inlineCount": 1,
+    "suppressed": [
+      "renderHeader();",
+      "autoLoadDemo();"
+    ],
+    "pageSha256": "c521084be384f256c20817b2b7026a3daa9df07d39c16357dc9ce6f037df867b"
+  },
+  "A1": {
+    "applicable": true,
+    "mu": 4.999999999999999,
+    "se": 0.06253131968327583,
+    "tau2": 0.019101659413320395,
+    "QE": 17.595746735994176
+  },
+  "A2": {
+    "MAP": {
+      "mixture": "NOT_PRODUCED",
+      "grid": "NOT_PRODUCED",
+      "density": [
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED"
+      ],
+      "cdf": [
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED",
+        "NOT_PRODUCED"
+      ],
+      "summary": {
+        "mean": 4.999999999999999,
+        "sd": 0.15169649091080661
+      },
+      "quantiles": {
+        "q2.5": "NOT_PRODUCED",
+        "q50": "NOT_PRODUCED",
+        "q97.5": "NOT_PRODUCED"
+      },
+      "postmix": {
+        "mixture": "NOT_PRODUCED"
+      },
+      "ess": {
+        "moment": "NOT_PRODUCED",
+        "morita": 43.455918189376675,
+        "elir": "NOT_PRODUCED"
+      }
+    },
+    "robust": [
+      {
+        "weight": 0.1,
+        "result": {
+          "mixture": "NOT_PRODUCED",
+          "grid": "NOT_PRODUCED",
+          "density": [
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED"
+          ],
+          "cdf": [
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED"
+          ],
+          "summary": {
+            "mean": 4.499999999999999,
+            "sd": 1.571849433889641
+          },
+          "quantiles": {
+            "q2.5": "NOT_PRODUCED",
+            "q50": "NOT_PRODUCED",
+            "q97.5": "NOT_PRODUCED"
+          },
+          "postmix": {
+            "mixture": "NOT_PRODUCED"
+          },
+          "ess": {
+            "moment": "NOT_PRODUCED",
+            "morita": 43.454786082207264,
+            "elir": "NOT_PRODUCED"
+          }
+        }
+      },
+      {
+        "weight": 0.2,
+        "result": {
+          "mixture": "NOT_PRODUCED",
+          "grid": "NOT_PRODUCED",
+          "density": [
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED"
+          ],
+          "cdf": [
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED"
+          ],
+          "summary": {
+            "mean": 3.9999999999999996,
+            "sd": 2.1020012988301695
+          },
+          "quantiles": {
+            "q2.5": "NOT_PRODUCED",
+            "q50": "NOT_PRODUCED",
+            "q97.5": "NOT_PRODUCED"
+          },
+          "postmix": {
+            "mixture": "NOT_PRODUCED"
+          },
+          "ess": {
+            "moment": "NOT_PRODUCED",
+            "morita": 43.453371001873606,
+            "elir": "NOT_PRODUCED"
+          }
+        }
+      },
+      {
+        "weight": 0.5,
+        "result": {
+          "mixture": "NOT_PRODUCED",
+          "grid": "NOT_PRODUCED",
+          "density": [
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED"
+          ],
+          "cdf": [
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED",
+            "NOT_PRODUCED"
+          ],
+          "summary": {
+            "mean": 2.4999999999999996,
+            "sd": 2.6947181508791087
+          },
+          "quantiles": {
+            "q2.5": "NOT_PRODUCED",
+            "q50": "NOT_PRODUCED",
+            "q97.5": "NOT_PRODUCED"
+          },
+          "postmix": {
+            "mixture": "NOT_PRODUCED"
+          },
+          "ess": {
+            "moment": "NOT_PRODUCED",
+            "morita": 43.44573059752143,
+            "elir": "NOT_PRODUCED"
+          }
+        }
+      }
+    ]
+  },
+  "B1": {
+    "predictive": {
+      "mean": 4.999999999999999,
+      "sd": 0.15169649091080661,
+      "q2.5": 4.702680340994009,
+      "q50": 4.999999999999999,
+      "q97.5": 5.297319659005989
+    },
+    "tau": {
+      "mean": 0.13820875302715235,
+      "median": 0.13820875302715235
+    },
+    "beta": {
+      "mean": 4.999999999999999,
+      "sd": 0.06253131968327583
+    }
+  },
+  "B2": {
+    "summary": {
+      "mean": 4.999999999999999,
+      "sd": 0.15169649091080661
+    },
+    "ess_robust_0_2": 43.453371001873606
+  },
+  "data": [
+    {
+      "y": 4.6710292746097055,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 4.792713322101243,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 4.865102049960783,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 4.922935906718487,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 4.9748677306289855,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 5.0251322693710145,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 5.077064093281513,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 5.134897950039217,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 5.207286677898757,
+      "se": 0.1414213562373095,
+      "n": 50
+    },
+    {
+      "y": 5.3289707253902945,
+      "se": 0.1414213562373095,
+      "n": 50
+    }
+  ],
+  "legacy": {
+    "type": "continuous",
+    "mu": 4.999999999999999,
+    "se_mu": 0.06253131968327583,
+    "tau2": 0.019101659413320395,
+    "tau": 0.13820875302715235,
+    "map_mu": 4.999999999999999,
+    "map_se": 0.15169649091080661,
+    "map_var": 0.023011825354652432,
+    "robust_mu": 3.9999999999999996,
+    "robust_se": 2.1020012988301695,
+    "robust_var": 4.418409460283719,
+    "vague_mu": 0,
+    "vague_se": 1.414213562373095,
+    "map_lower": 4.702680340994009,
+    "map_upper": 5.297319659005989,
+    "robust_lower": -0.11984684448500671,
+    "robust_upper": 8.119846844485005,
+    "ess_map": 43.455918189376675,
+    "ess_robust": 43.453371001873606,
+    "k": 10,
+    "Q": 17.595746735994176,
+    "I2": 48.851275623390066,
+    "w": 0.8,
+    "confLevel": 0.95,
+    "yi": [
+      4.6710292746097055,
+      4.792713322101243,
+      4.865102049960783,
+      4.922935906718487,
+      4.9748677306289855,
+      5.0251322693710145,
+      5.077064093281513,
+      5.134897950039217,
+      5.207286677898757,
+      5.3289707253902945
+    ],
+    "vi": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ]
+  }
+}

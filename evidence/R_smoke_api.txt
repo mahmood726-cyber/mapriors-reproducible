@@ -1,0 +1,2207 @@
+
+=== RBesT::gMAP formals, MC options, forwarding and weights ===
+$formals
+[1] "as.pairlist(alist(formula = , family = gaussian, data = , weights = , offset = , tau.strata = , tau.dist = c(\"HalfNormal\", "        
+[2] "    \"TruncNormal\", \"Uniform\", \"Gamma\", \"InvGamma\", \"LogNormal\", "                                                           
+[3] "    \"TruncCauchy\", \"Exp\", \"Fixed\"), tau.prior = , tau.strata.pred = 1, beta.prior = , prior_PD = FALSE, REdist = c(\"normal\", "
+[4] "    \"t\"), t.df = 5, contrasts = NULL, iter = getOption(\"RBesT.MC.iter\", "                                                         
+[5] "    6000), warmup = getOption(\"RBesT.MC.warmup\", 2000), thin = getOption(\"RBesT.MC.thin\", "                                       
+[6] "    4), init = getOption(\"RBesT.MC.init\", 1), chains = getOption(\"RBesT.MC.chains\", "                                             
+[7] "    4), cores = getOption(\"mc.cores\", 1L)))"                                                                                        
+
+$MC_lines
+[1] "    \"t\"), t.df = 5, contrasts = NULL, iter = getOption(\"RBesT.MC.iter\", "                                                                                                                                                                                     
+[2] "    6000), warmup = getOption(\"RBesT.MC.warmup\", 2000), thin = getOption(\"RBesT.MC.thin\", "                                                                                                                                                                   
+[3] "    4), init = getOption(\"RBesT.MC.init\", 1), chains = getOption(\"RBesT.MC.chains\", "                                                                                                                                                                         
+[4] "    ncp <- getOption(\"RBesT.MC.ncp\", 3)"                                                                                                                                                                                                                        
+[5] "    use_s2z <- getOption(\"RBesT.MC.s2z\", TRUE)"                                                                                                                                                                                                                 
+[6] "    rescale <- getOption(\"RBesT.MC.rescale\", TRUE)"                                                                                                                                                                                                             
+[7] "    save_warmup <- getOption(\"RBesT.MC.save_warmup\", FALSE)"                                                                                                                                                                                                    
+[8] "        warning(\"Maximal Rhat > 1.1. Consider increasing RBesT.MC.warmup MCMC parameter.\")"                                                                                                                                                                     
+[9] "        warning(paste(\"In total\", n_divergent, \"divergent transitions occured during the sampling phase.\\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\\noptions(RBesT.MC.control=list(adapt_delta=0.99))\"))"
+
+$weights_lines
+[1] "    m <- match(c(\"formula\", \"data\", \"subset\", \"offset\", \"weights\", \"tau.strata\", \"na.action\"), names(mf), 0)"
+[2] "    weights <- model.weights(mf)"                                                                                          
+[3] "        y_n <- weights"                                                                                                    
+[4] "        glm.fit(X, y, weights = as.vector(1/y_se^2), offset = log_offset, family = family)"                                
+[5] "        glm.fit(X, model.response(mf), weights = as.vector(weights), offset = as.vector(log_offset), family = family)"     
+
+$forwarding_lines
+[1] "    stan_msg <- capture.output(fit <- rstan::sampling(stanmodels$gMAP, data = dataL, warmup = warmup, iter = iter, chains = chains, "                                                                                                                             
+[2] "        cores = cores, thin = thin, init = init, refresh = 0, control = control, algorithm = \"NUTS\", open_progress = FALSE, "                                                                                                                                   
+[3] "        warning(paste(\"In total\", n_divergent, \"divergent transitions occured during the sampling phase.\\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\\noptions(RBesT.MC.control=list(adapt_delta=0.99))\"))"
+
+$MC_names
+ [1] "RBesT.MC.iter"        "RBesT.MC.warmup"      "RBesT.MC.thin"        "RBesT.MC.init"        "RBesT.MC.chains"      "RBesT.MC.ncp"        
+ [7] "RBesT.MC.s2z"         "RBesT.MC.rescale"     "RBesT.MC.save_warmup" "RBesT.MC.control"    
+
+$argument_routes
+$argument_routes$seed
+[1] "unsupported"
+
+$argument_routes$cores
+[1] "formal"
+
+
+$gMAP_body
+  [1] "{"                                                                                                                                                                                                                                                                
+  [2] "    call <- match.call()"                                                                                                                                                                                                                                         
+  [3] "    if (is.character(family)) {"                                                                                                                                                                                                                                  
+  [4] "        family <- get(family, mode = \"function\", envir = parent.frame())"                                                                                                                                                                                       
+  [5] "    }"                                                                                                                                                                                                                                                            
+  [6] "    if (is.function(family)) {"                                                                                                                                                                                                                                   
+  [7] "        family <- family()"                                                                                                                                                                                                                                       
+  [8] "    }"                                                                                                                                                                                                                                                            
+  [9] "    if (is.null(family$family)) {"                                                                                                                                                                                                                                
+ [10] "        print(family)"                                                                                                                                                                                                                                            
+ [11] "        stop(\"'family' not recognized\")"                                                                                                                                                                                                                        
+ [12] "    }"                                                                                                                                                                                                                                                            
+ [13] "    assert_integerish(chains, lower = 0, any.missing = FALSE, len = 1)"                                                                                                                                                                                           
+ [14] "    if (missing(data)) {"                                                                                                                                                                                                                                         
+ [15] "        data <- environment(formula)"                                                                                                                                                                                                                             
+ [16] "    }"                                                                                                                                                                                                                                                            
+ [17] "    mf <- match.call(expand.dots = FALSE)"                                                                                                                                                                                                                        
+ [18] "    m <- match(c(\"formula\", \"data\", \"subset\", \"offset\", \"weights\", \"tau.strata\", \"na.action\"), names(mf), 0)"                                                                                                                                       
+ [19] "    mf <- mf[c(1, m)]"                                                                                                                                                                                                                                            
+ [20] "    f <- Formula::Formula(formula)"                                                                                                                                                                                                                               
+ [21] "    mf[[1]] <- as.name(\"model.frame\")"                                                                                                                                                                                                                          
+ [22] "    mf$formula <- f"                                                                                                                                                                                                                                              
+ [23] "    mf <- eval(mf, parent.frame())"                                                                                                                                                                                                                               
+ [24] "    mt <- terms(f, rhs = 1)"                                                                                                                                                                                                                                      
+ [25] "    assert_that(length(f)[1] == 1)"                                                                                                                                                                                                                               
+ [26] "    has_intercept <- attr(terms(f, rhs = 1), \"intercept\") == 1"                                                                                                                                                                                                 
+ [27] "    y <- model.response(mf)"                                                                                                                                                                                                                                      
+ [28] "    if (is.matrix(y)) {"                                                                                                                                                                                                                                          
+ [29] "        assert_that(ncol(y) == 2)"                                                                                                                                                                                                                                
+ [30] "        y.aux <- array(y[, 2])"                                                                                                                                                                                                                                   
+ [31] "        y <- array(y[, 1])"                                                                                                                                                                                                                                       
+ [32] "    }"                                                                                                                                                                                                                                                            
+ [33] "    else {"                                                                                                                                                                                                                                                       
+ [34] "        y <- array(y)"                                                                                                                                                                                                                                            
+ [35] "        y.aux <- NULL"                                                                                                                                                                                                                                            
+ [36] "    }"                                                                                                                                                                                                                                                            
+ [37] "    weights <- model.weights(mf)"                                                                                                                                                                                                                                 
+ [38] "    H <- NROW(y)"                                                                                                                                                                                                                                                 
+ [39] "    if (missing(offset)) {"                                                                                                                                                                                                                                       
+ [40] "        log_offset <- model.offset(model.part(f, data = mf, rhs = 1, terms = TRUE))"                                                                                                                                                                              
+ [41] "    }"                                                                                                                                                                                                                                                            
+ [42] "    else {"                                                                                                                                                                                                                                                       
+ [43] "        log_offset <- model.offset(mf)"                                                                                                                                                                                                                           
+ [44] "    }"                                                                                                                                                                                                                                                            
+ [45] "    if (is.null(log_offset)) {"                                                                                                                                                                                                                                   
+ [46] "        log_offset <- rep(0, H)"                                                                                                                                                                                                                                  
+ [47] "    }"                                                                                                                                                                                                                                                            
+ [48] "    log_offset <- array(log_offset)"                                                                                                                                                                                                                              
+ [49] "    y_se <- array(rep(0, H))"                                                                                                                                                                                                                                     
+ [50] "    r <- array(rep(0, H))"                                                                                                                                                                                                                                        
+ [51] "    r_n <- array(rep(1, H))"                                                                                                                                                                                                                                      
+ [52] "    count <- array(rep(0, H))"                                                                                                                                                                                                                                    
+ [53] "    if (length(f)[2] == 1) {"                                                                                                                                                                                                                                     
+ [54] "        group.factor <- 1:H"                                                                                                                                                                                                                                      
+ [55] "    }"                                                                                                                                                                                                                                                            
+ [56] "    else {"                                                                                                                                                                                                                                                       
+ [57] "        group.factor <- model.part(f, data = mf, rhs = 2)"                                                                                                                                                                                                        
+ [58] "        if (ncol(group.factor) != 1) {"                                                                                                                                                                                                                           
+ [59] "            stop(\"Grouping factor must be a single term (study).\")"                                                                                                                                                                                             
+ [60] "        }"                                                                                                                                                                                                                                                        
+ [61] "        group.factor <- group.factor[, 1]"                                                                                                                                                                                                                        
+ [62] "    }"                                                                                                                                                                                                                                                            
+ [63] "    if (!is.factor(group.factor)) {"                                                                                                                                                                                                                              
+ [64] "        group.factor <- factor(group.factor)"                                                                                                                                                                                                                     
+ [65] "    }"                                                                                                                                                                                                                                                            
+ [66] "    labels <- as.character(group.factor)"                                                                                                                                                                                                                         
+ [67] "    group.index <- array(as.integer(group.factor))"                                                                                                                                                                                                               
+ [68] "    n.groups <- nlevels(group.factor)"                                                                                                                                                                                                                            
+ [69] "    n.groups.obs <- length(unique(group.index))"                                                                                                                                                                                                                  
+ [70] "    sigma_ref <- 0"                                                                                                                                                                                                                                               
+ [71] "    sigma_guess <- 1"                                                                                                                                                                                                                                             
+ [72] "    tau_guess <- 1"                                                                                                                                                                                                                                               
+ [73] "    if (family$family == \"gaussian\") {"                                                                                                                                                                                                                         
+ [74] "        assert_that(family$link == \"identity\")"                                                                                                                                                                                                                 
+ [75] "        if (is.null(y.aux)) {"                                                                                                                                                                                                                                    
+ [76] "            message(\"No standard error specified for normal data. Assuming standard error of 1 for all data items.\")"                                                                                                                                           
+ [77] "            y.aux <- rep(1, H)"                                                                                                                                                                                                                                   
+ [78] "        }"                                                                                                                                                                                                                                                        
+ [79] "        y_se <- y.aux"                                                                                                                                                                                                                                            
+ [80] "        y_n <- weights"                                                                                                                                                                                                                                           
+ [81] "        if (!is.null(y_se) & !is.null(y_n)) {"                                                                                                                                                                                                                    
+ [82] "            sigma_ref <- sqrt(sum(y_n) * 1/sum(1/y_se^2))"                                                                                                                                                                                                        
+ [83] "            sigma_guess <- sigma_ref"                                                                                                                                                                                                                             
+ [84] "        }"                                                                                                                                                                                                                                                        
+ [85] "        else {"                                                                                                                                                                                                                                                   
+ [86] "            sigma_ref <- NULL"                                                                                                                                                                                                                                    
+ [87] "            sigma_guess <- tau_guess"                                                                                                                                                                                                                             
+ [88] "        }"                                                                                                                                                                                                                                                        
+ [89] "        if (n.groups.obs > 1) {"                                                                                                                                                                                                                                  
+ [90] "            tau_guess <- max(sigma_guess/10, sd(tapply(y, group.index, mean)))"                                                                                                                                                                                   
+ [91] "        }"                                                                                                                                                                                                                                                        
+ [92] "    }"                                                                                                                                                                                                                                                            
+ [93] "    if (family$family == \"binomial\") {"                                                                                                                                                                                                                         
+ [94] "        assert_that(family$link == \"logit\")"                                                                                                                                                                                                                    
+ [95] "        r <- y"                                                                                                                                                                                                                                                   
+ [96] "        nr <- y.aux"                                                                                                                                                                                                                                              
+ [97] "        r_n <- y + y.aux"                                                                                                                                                                                                                                         
+ [98] "        lodds <- log((y + 0.5)/(nr + 0.5))"                                                                                                                                                                                                                       
+ [99] "        p_bar <- mean(inv_logit(lodds))"                                                                                                                                                                                                                          
+[100] "        sigma_guess <- 1/sqrt(p_bar * (1 - p_bar))"                                                                                                                                                                                                               
+[101] "        if (n.groups.obs > 1) {"                                                                                                                                                                                                                                  
+[102] "            tau_guess <- max(sigma_guess/10, sd(tapply(lodds, group.index, mean)))"                                                                                                                                                                               
+[103] "        }"                                                                                                                                                                                                                                                        
+[104] "    }"                                                                                                                                                                                                                                                            
+[105] "    if (family$family == \"poisson\") {"                                                                                                                                                                                                                          
+[106] "        assert_that(family$link == \"log\")"                                                                                                                                                                                                                      
+[107] "        count <- y"                                                                                                                                                                                                                                               
+[108] "        sigma_guess <- 1/exp(mean(log(y + 0.5) - log_offset))"                                                                                                                                                                                                    
+[109] "        if (n.groups.obs > 1) {"                                                                                                                                                                                                                                  
+[110] "            tau_guess <- max(sigma_guess/10, sd(tapply(log(y + 0.5) - log_offset, group.index, mean)))"                                                                                                                                                           
+[111] "        }"                                                                                                                                                                                                                                                        
+[112] "        else {"                                                                                                                                                                                                                                                   
+[113] "            tau_guess <- sigma_guess"                                                                                                                                                                                                                             
+[114] "        }"                                                                                                                                                                                                                                                        
+[115] "    }"                                                                                                                                                                                                                                                            
+[116] "    ulabels <- labels"                                                                                                                                                                                                                                            
+[117] "    if (length(unique(ulabels)) != length(ulabels)) {"                                                                                                                                                                                                            
+[118] "        group_column <- names(model.part(f, data = mf, rhs = 2))[1]"                                                                                                                                                                                              
+[119] "        data_factors <- setdiff(names(.getXlevels(mt, mf)), group_column)"                                                                                                                                                                                        
+[120] "        if (!is.null(model.extract(mf, \"tau.strata\"))) {"                                                                                                                                                                                                       
+[121] "            group_column <- c(group_column, \"(tau.strata)\")"                                                                                                                                                                                                    
+[122] "        }"                                                                                                                                                                                                                                                        
+[123] "        label_columns <- c(group_column, data_factors)"                                                                                                                                                                                                           
+[124] "        if (length(label_columns) > 1) {"                                                                                                                                                                                                                         
+[125] "            ulabels <- do.call(paste, c(mf[, label_columns], list(sep = \"/\")))"                                                                                                                                                                                 
+[126] "        }"                                                                                                                                                                                                                                                        
+[127] "        if (length(unique(ulabels)) != length(ulabels)) {"                                                                                                                                                                                                        
+[128] "            for (l in unique(labels)) {"                                                                                                                                                                                                                          
+[129] "                ind <- labels == l"                                                                                                                                                                                                                               
+[130] "                if (sum(ind) > 1) {"                                                                                                                                                                                                                              
+[131] "                  ulabels[ind] <- paste(ulabels[ind], seq(1, sum(ind)), sep = \"/\")"                                                                                                                                                                             
+[132] "                }"                                                                                                                                                                                                                                                
+[133] "            }"                                                                                                                                                                                                                                                    
+[134] "        }"                                                                                                                                                                                                                                                        
+[135] "    }"                                                                                                                                                                                                                                                            
+[136] "    tau.strata.factor <- model.extract(mf, \"tau.strata\")"                                                                                                                                                                                                       
+[137] "    if (is.null(tau.strata.factor)) {"                                                                                                                                                                                                                            
+[138] "        tau.strata.factor <- rep(1, H)"                                                                                                                                                                                                                           
+[139] "    }"                                                                                                                                                                                                                                                            
+[140] "    else {"                                                                                                                                                                                                                                                       
+[141] "        for (g in levels(group.factor)) {"                                                                                                                                                                                                                        
+[142] "            gind <- group.factor == g"                                                                                                                                                                                                                            
+[143] "            if (length(unique(tau.strata.factor[gind])) != 1) {"                                                                                                                                                                                                  
+[144] "                stop(\"Found multiple tau strata defined for group\", g, \"!\\nEach tau stratum must correspond to a unique group.\")"                                                                                                                            
+[145] "            }"                                                                                                                                                                                                                                                    
+[146] "        }"                                                                                                                                                                                                                                                        
+[147] "    }"                                                                                                                                                                                                                                                            
+[148] "    if (!is.factor(tau.strata.factor)) {"                                                                                                                                                                                                                         
+[149] "        tau.strata.factor <- factor(tau.strata.factor)"                                                                                                                                                                                                           
+[150] "    }"                                                                                                                                                                                                                                                            
+[151] "    tau.strata.index <- as.integer(tau.strata.factor)"                                                                                                                                                                                                            
+[152] "    n.tau.strata <- max(nlevels(tau.strata.factor), tau.strata.pred)"                                                                                                                                                                                             
+[153] "    tau.strata.index <- array(as.integer(tau.strata.factor))"                                                                                                                                                                                                     
+[154] "    X <- model.matrix(f, mf, rhs = 1, contrasts.arg = contrasts)"                                                                                                                                                                                                 
+[155] "    est_strat <- function(alpha) {"                                                                                                                                                                                                                               
+[156] "        z <- qnorm(1 - alpha/2)"                                                                                                                                                                                                                                  
+[157] "        theta_resp.strat <- switch(family$family, gaussian = cbind(y, y_se, y - z * y_se, y + z * y_se), binomial = cbind(r/r_n, "                                                                                                                                
+[158] "            sqrt(r/(r_n) * (1 - r/r_n)/r_n), BinaryExactCI(r, r_n, alpha, drop = FALSE)), poisson = cbind(count/exp(log_offset), "                                                                                                                                
+[159] "            sqrt(count/exp(2 * log_offset)), do.call(cbind, lapply(c(low = alpha/2, high = 1 - alpha/2), qgamma, shape = count + "                                                                                                                                
+[160] "                0.5 * (count == 0), rate = exp(log_offset)))))"                                                                                                                                                                                                   
+[161] "        dimnames(theta_resp.strat) <- list(ulabels, c(\"mean\", \"se\", paste0(c(100 * alpha/2, 100 * (1 - alpha/2)), \"%\")))"                                                                                                                                   
+[162] "        theta_resp.strat"                                                                                                                                                                                                                                         
+[163] "    }"                                                                                                                                                                                                                                                            
+[164] "    theta_resp.strat <- est_strat(0.05)"                                                                                                                                                                                                                          
+[165] "    theta.strat <- family$linkfun(theta_resp.strat)"                                                                                                                                                                                                              
+[166] "    fit.pooled <- if (family$family == \"gaussian\") {"                                                                                                                                                                                                           
+[167] "        glm.fit(X, y, weights = as.vector(1/y_se^2), offset = log_offset, family = family)"                                                                                                                                                                       
+[168] "    }"                                                                                                                                                                                                                                                            
+[169] "    else {"                                                                                                                                                                                                                                                       
+[170] "        glm.fit(X, model.response(mf), weights = as.vector(weights), offset = as.vector(log_offset), family = family)"                                                                                                                                            
+[171] "    }"                                                                                                                                                                                                                                                            
+[172] "    theta.pooled <- fit.pooled$fitted.values"                                                                                                                                                                                                                     
+[173] "    theta_resp.pooled <- family$linkinv(fit.pooled$fitted.values)"                                                                                                                                                                                                
+[174] "    mX <- NCOL(X)"                                                                                                                                                                                                                                                
+[175] "    if (missing(beta.prior)) {"                                                                                                                                                                                                                                   
+[176] "        beta.prior <- .gmap_default_beta_prior(family$family, tau_guess)"                                                                                                                                                                                         
+[177] "        message(paste(\"Assuming default prior dispersion for beta:\", paste(beta.prior, collapse = \", \")))"                                                                                                                                                    
+[178] "    }"                                                                                                                                                                                                                                                            
+[179] "    if (NCOL(beta.prior) == 1) {"                                                                                                                                                                                                                                 
+[180] "        if (length(beta.prior) != 1) {"                                                                                                                                                                                                                           
+[181] "            assert_that(length(beta.prior) == mX)"                                                                                                                                                                                                                
+[182] "        }"                                                                                                                                                                                                                                                        
+[183] "        else {"                                                                                                                                                                                                                                                   
+[184] "            beta.prior <- rep(beta.prior, mX)"                                                                                                                                                                                                                    
+[185] "        }"                                                                                                                                                                                                                                                        
+[186] "        beta.prior.location <- rep(0, mX)"                                                                                                                                                                                                                        
+[187] "        message(\"Assuming default prior location   for beta: \", paste(beta.prior.location, collapse = \", \"))"                                                                                                                                                 
+[188] "        if (mX > 1) {"                                                                                                                                                                                                                                            
+[189] "            warning(\"Check default prior location for intercept and regression coefficients!\")"                                                                                                                                                                 
+[190] "        }"                                                                                                                                                                                                                                                        
+[191] "        beta.prior <- cbind(mean = beta.prior.location, sd = beta.prior)"                                                                                                                                                                                         
+[192] "    }"                                                                                                                                                                                                                                                            
+[193] "    if (!is.matrix(beta.prior)) {"                                                                                                                                                                                                                                
+[194] "        beta.prior <- matrix(beta.prior, mX, 2, byrow = TRUE, list(NULL, c(\"mean\", \"sd\")))"                                                                                                                                                                   
+[195] "    }"                                                                                                                                                                                                                                                            
+[196] "    tau.dist <- match.arg(tau.dist)"                                                                                                                                                                                                                              
+[197] "    if (missing(tau.prior)) {"                                                                                                                                                                                                                                    
+[198] "        stop(\"tau.prior must be set. This parameter is problem specific. Please consult documentation for details.\")"                                                                                                                                           
+[199] "        tau.prior <- switch(tau.dist, Fixed = c(1, 0), HalfNormal = c(0, 1), TruncNormal = c(0, 1), Uniform = c(0, 1), Gamma = c(1, "                                                                                                                             
+[200] "            1), InvGamma = c(2, 1), LogNormal = c(0, 1), TruncCauchy = c(0, 1), Exp = c(1, 0))"                                                                                                                                                                   
+[201] "        tau.prior <- matrix(tau.prior, nrow = 1, ncol = 2)"                                                                                                                                                                                                       
+[202] "    }"                                                                                                                                                                                                                                                            
+[203] "    assert_that(is.numeric(tau.prior))"                                                                                                                                                                                                                           
+[204] "    if (NCOL(tau.prior) == 1) {"                                                                                                                                                                                                                                  
+[205] "        if (n.tau.strata == 1 & length(tau.prior) == 2) {"                                                                                                                                                                                                        
+[206] "            tau.prior <- matrix(tau.prior, nrow = 1, ncol = 2)"                                                                                                                                                                                                   
+[207] "        }"                                                                                                                                                                                                                                                        
+[208] "        if (n.tau.strata > 1 & !is.matrix(tau.prior) & tau.dist %in% c(\"LogNormal\", \"Gamma\", \"InvGamma\")) {"                                                                                                                                                
+[209] "            stop(\"Random effects dispersion distribution LogNormal, Gamma and InvGamma require matrix for tau.prior.\")"                                                                                                                                         
+[210] "        }"                                                                                                                                                                                                                                                        
+[211] "        if (!is.matrix(tau.prior)) {"                                                                                                                                                                                                                             
+[212] "            if (tau.dist %in% c(\"Fixed\", \"Exp\")) {"                                                                                                                                                                                                           
+[213] "                tau.prior <- cbind(tau.prior, 0)"                                                                                                                                                                                                                 
+[214] "            }"                                                                                                                                                                                                                                                    
+[215] "            else {"                                                                                                                                                                                                                                               
+[216] "                tau.prior <- cbind(0, tau.prior)"                                                                                                                                                                                                                 
+[217] "            }"                                                                                                                                                                                                                                                    
+[218] "        }"                                                                                                                                                                                                                                                        
+[219] "    }"                                                                                                                                                                                                                                                            
+[220] "    if (NROW(tau.prior) < n.tau.strata) {"                                                                                                                                                                                                                        
+[221] "        stop(\"Multiple tau.strata defined, but tau.prior parameter not set for all strata.\")"                                                                                                                                                                   
+[222] "    }"                                                                                                                                                                                                                                                            
+[223] "    if (NROW(tau.prior) > n.tau.strata) {"                                                                                                                                                                                                                        
+[224] "        stop(\"More tau priors defined than tau.strata defined.\")"                                                                                                                                                                                               
+[225] "    }"                                                                                                                                                                                                                                                            
+[226] "    tau_prior_dist <- switch(tau.dist, Fixed = -1, HalfNormal = 0, TruncNormal = 1, Uniform = 2, Gamma = 3, InvGamma = 4, "                                                                                                                                       
+[227] "        LogNormal = 5, TruncCauchy = 6, Exp = 7)"                                                                                                                                                                                                                 
+[228] "    if (tau.dist == \"HalfNormal\") {"                                                                                                                                                                                                                            
+[229] "        assert_that(all(tau.prior[, 1] == 0))"                                                                                                                                                                                                                    
+[230] "    }"                                                                                                                                                                                                                                                            
+[231] "    REdist <- match.arg(REdist)"                                                                                                                                                                                                                                  
+[232] "    re_dist <- ifelse(REdist == \"normal\", 0, 1)"                                                                                                                                                                                                                
+[233] "    re_dist_t_df <- t.df"                                                                                                                                                                                                                                         
+[234] "    link <- switch(family$family, gaussian = 1, binomial = 2, poisson = 3)"                                                                                                                                                                                       
+[235] "    ncp <- getOption(\"RBesT.MC.ncp\", 3)"                                                                                                                                                                                                                        
+[236] "    assert_integerish(ncp, lower = 0, upper = 3, any.missing = FALSE, len = 1)"                                                                                                                                                                                   
+[237] "    ncp <- as.integer(ncp)"                                                                                                                                                                                                                                       
+[238] "    use_s2z <- getOption(\"RBesT.MC.s2z\", TRUE)"                                                                                                                                                                                                                 
+[239] "    assert_flag(use_s2z)"                                                                                                                                                                                                                                         
+[240] "    assert_logical(prior_PD, FALSE, len = 1)"                                                                                                                                                                                                                     
+[241] "    group.stratum <- rep(tau.strata.pred, n.groups)"                                                                                                                                                                                                              
+[242] "    for (i in seq_len(H)) {"                                                                                                                                                                                                                                      
+[243] "        group.stratum[group.index[i]] <- tau.strata.index[i]"                                                                                                                                                                                                     
+[244] "    }"                                                                                                                                                                                                                                                            
+[245] "    quadrature <- .gmap_quadrature_approximation(family = family$family, y = y, y.se = y_se, r = r, n = r_n, count = count, "                                                                                                                                     
+[246] "        log.offset = log_offset, X = X, beta.prior = beta.prior, group.index = group.index, group.stratum = group.stratum, "                                                                                                                                      
+[247] "        tau.dist = tau.dist, tau.prior = tau.prior, prior_PD = prior_PD, t.df = if (REdist == \"t\") "                                                                                                                                                            
+[248] "            t.df"                                                                                                                                                                                                                                                 
+[249] "        else Inf)"                                                                                                                                                                                                                                                
+[250] "    if (!quadrature$ok) {"                                                                                                                                                                                                                                        
+[251] "        warning(\"Quadrature-based initialization failed (\", quadrature$reason, \"); using heuristic sampler-scaling estimates and the non-centered Stan model parametrization for any automatic centering policy.\")"                                           
+[252] "    }"                                                                                                                                                                                                                                                            
+[253] "    nInf <- 0.9 * (sigma_guess/tau_guess)^2"                                                                                                                                                                                                                      
+[254] "    if (n.groups > 1) {"                                                                                                                                                                                                                                          
+[255] "        ms <- square_root_gamma_stats((n.groups - 1)/2, 2 * tau_guess^2/(n.groups - 1))"                                                                                                                                                                          
+[256] "        ms[2] <- sqrt(1 + 2/(n.groups - 1)) * ms[2]"                                                                                                                                                                                                              
+[257] "        heuristic_tau_raw_guess <- c(log(ms[1]) - log(sqrt((1 + ms[2]^2/ms[1]^2))), sqrt(log(1 + ms[2]^2/ms[1]^2)))"                                                                                                                                              
+[258] "    }"                                                                                                                                                                                                                                                            
+[259] "    else {"                                                                                                                                                                                                                                                       
+[260] "        heuristic_tau_raw_guess <- c(log(tau_guess), 1)"                                                                                                                                                                                                          
+[261] "    }"                                                                                                                                                                                                                                                            
+[262] "    heuristic_beta_scale <- sigma_guess/sqrt(nInf)"                                                                                                                                                                                                               
+[263] "    tau_ok <- quadrature$ok && tau.dist != \"Fixed\" && all(is.finite(quadrature$log.tau.location)) && all(is.finite(quadrature$log.tau.scale)) && "                                                                                                              
+[264] "        all(quadrature$log.tau.scale > 0)"                                                                                                                                                                                                                        
+[265] "    beta_ok <- quadrature$ok && all(is.finite(quadrature$beta.scale)) && all(quadrature$beta.scale > 0)"                                                                                                                                                          
+[266] "    group_ok <- quadrature$ok && all(is.finite(quadrature$group.scale)) && all(quadrature$group.scale > 0) && all(is.finite(quadrature$group.location))"                                                                                                          
+[267] "    tau_raw_guess <- if (tau_ok) {"                                                                                                                                                                                                                               
+[268] "        rbind(location = quadrature$log.tau.location, scale = quadrature$log.tau.scale)"                                                                                                                                                                          
+[269] "    }"                                                                                                                                                                                                                                                            
+[270] "    else {"                                                                                                                                                                                                                                                       
+[271] "        rbind(location = rep(heuristic_tau_raw_guess[1], n.tau.strata), scale = rep(heuristic_tau_raw_guess[2], n.tau.strata))"                                                                                                                                   
+[272] "    }"                                                                                                                                                                                                                                                            
+[273] "    beta_raw_guess <- rbind(mean = fit.pooled$coefficients, sd = if (beta_ok) "                                                                                                                                                                                   
+[274] "        quadrature$beta.scale"                                                                                                                                                                                                                                    
+[275] "    else rep(heuristic_beta_scale, mX))"                                                                                                                                                                                                                          
+[276] "    group_scale_guess <- as.array(if (group_ok) "                                                                                                                                                                                                                 
+[277] "        quadrature$group.scale"                                                                                                                                                                                                                                   
+[278] "    else rep(heuristic_beta_scale, n.groups))"                                                                                                                                                                                                                    
+[279] "    group_location_guess <- as.array(if (group_ok) "                                                                                                                                                                                                              
+[280] "        quadrature$group.location"                                                                                                                                                                                                                                
+[281] "    else numeric(n.groups))"                                                                                                                                                                                                                                      
+[282] "    re_center <- numeric(n.groups)"                                                                                                                                                                                                                               
+[283] "    re_param <- ncp"                                                                                                                                                                                                                                              
+[284] "    if (ncp == 2L) {"                                                                                                                                                                                                                                             
+[285] "        re_param <- 1L"                                                                                                                                                                                                                                           
+[286] "        if (H > 1 && quadrature$ok && any(quadrature$group.information > 0)) {"                                                                                                                                                                                   
+[287] "            informative <- quadrature$group.information > 0"                                                                                                                                                                                                      
+[288] "            if (min(quadrature$center[informative]) > 400/401) {"                                                                                                                                                                                                 
+[289] "                re_param <- 0L"                                                                                                                                                                                                                                   
+[290] "            }"                                                                                                                                                                                                                                                    
+[291] "        }"                                                                                                                                                                                                                                                        
+[292] "    }"                                                                                                                                                                                                                                                            
+[293] "    else if (ncp == 3) {"                                                                                                                                                                                                                                         
+[294] "        if (quadrature$ok && any(quadrature$center > 0)) {"                                                                                                                                                                                                       
+[295] "            re_param <- 2L"                                                                                                                                                                                                                                       
+[296] "            re_center <- quadrature$center"                                                                                                                                                                                                                       
+[297] "        }"                                                                                                                                                                                                                                                        
+[298] "        else {"                                                                                                                                                                                                                                                   
+[299] "            re_param <- 1L"                                                                                                                                                                                                                                       
+[300] "        }"                                                                                                                                                                                                                                                        
+[301] "    }"                                                                                                                                                                                                                                                            
+[302] "    if (re_param == 0L && !has_intercept) {"                                                                                                                                                                                                                      
+[303] "        re_param <- 2L"                                                                                                                                                                                                                                           
+[304] "        re_center[] <- 1"                                                                                                                                                                                                                                         
+[305] "    }"                                                                                                                                                                                                                                                            
+[306] "    re_center <- as.array(re_center)"                                                                                                                                                                                                                             
+[307] "    fitData <- list(\"H\", \"X\", \"mX\", \"has_intercept\", \"use_s2z\", \"link\", \"y\", \"y_se\", \"r\", \"r_n\", \"count\", \"log_offset\", \"tau_prior_dist\", "                                                                                             
+[308] "        \"re_dist\", \"re_dist_t_df\", \"group.index\", \"n.groups\", \"tau.strata.index\", \"n.tau.strata\", \"tau.strata.pred\", \"beta.prior\", "                                                                                                              
+[309] "        \"tau.prior\", \"re_param\", \"re_center\", \"tau_raw_guess\", \"beta_raw_guess\", \"group_scale_guess\", \"group_location_guess\", "                                                                                                                     
+[310] "        \"prior_PD\")"                                                                                                                                                                                                                                            
+[311] "    dataL <- mget(unlist(fitData), envir = as.environment(-1))"                                                                                                                                                                                                   
+[312] "    dataL$prior_PD <- as.integer(dataL$prior_PD)"                                                                                                                                                                                                                 
+[313] "    dataL$has_intercept <- as.integer(dataL$has_intercept)"                                                                                                                                                                                                       
+[314] "    dataL$use_s2z <- as.integer(dataL$use_s2z)"                                                                                                                                                                                                                   
+[315] "    names(dataL) <- gsub(\"\\\\.\", \"_\", names(dataL))"                                                                                                                                                                                                         
+[316] "    rescale <- getOption(\"RBesT.MC.rescale\", TRUE)"                                                                                                                                                                                                             
+[317] "    control <- .gmap_sampler_control(use_s2z)"                                                                                                                                                                                                                    
+[318] "    verbose <- getOption(\"RBesT.verbose\", FALSE)"                                                                                                                                                                                                               
+[319] "    assert_flag(rescale)"                                                                                                                                                                                                                                         
+[320] "    assert_number(init, lower = 0, finite = TRUE)"                                                                                                                                                                                                                
+[321] "    if (!rescale) {"                                                                                                                                                                                                                                              
+[322] "        dataL$tau_raw_guess[2, ] <- 1"                                                                                                                                                                                                                            
+[323] "        dataL$beta_raw_guess[2, ] <- 1"                                                                                                                                                                                                                           
+[324] "        dataL$group_scale_guess[] <- 1"                                                                                                                                                                                                                           
+[325] "    }"                                                                                                                                                                                                                                                            
+[326] "    exclude_pars <- c(\"beta_raw\", \"tau_raw\", \"xi_eta\", \"beta_param\", \"s2z_quad\", \"s2z_log_det\")"                                                                                                                                                      
+[327] "    if (!has_intercept) {"                                                                                                                                                                                                                                        
+[328] "        exclude_pars <- c(exclude_pars, \"theta_pred\", \"theta_resp_pred\")"                                                                                                                                                                                     
+[329] "    }"                                                                                                                                                                                                                                                            
+[330] "    if (verbose) {"                                                                                                                                                                                                                                               
+[331] "        exclude_pars <- c()"                                                                                                                                                                                                                                      
+[332] "    }"                                                                                                                                                                                                                                                            
+[333] "    save_warmup <- getOption(\"RBesT.MC.save_warmup\", FALSE)"                                                                                                                                                                                                    
+[334] "    thin_input <- thin"                                                                                                                                                                                                                                           
+[335] "    build_gmap_output <- function(draws, draws_warmup, draws_diag, draws_warmup_diag, metadata_mcmc, beta, tau, Rhat.max, "                                                                                                                                       
+[336] "        thin, backend) {"                                                                                                                                                                                                                                         
+[337] "        Out <- list(theta.strat = theta.strat, theta_resp.strat = theta_resp.strat, theta.pooled = theta.pooled, theta_resp.pooled = theta_resp.pooled, "                                                                                                         
+[338] "            n.tau.strata = n.tau.strata, sigma_ref = sigma_ref, tau.strata.pred = tau.strata.pred, has_intercept = has_intercept, "                                                                                                                               
+[339] "            tau = tau, beta = beta, REdist = REdist, t.df = t.df, X = X, Rhat.max = Rhat.max, thin = thin, call = call, family = family, "                                                                                                                        
+[340] "            formula = f, model = mf, terms = mt, xlevels = .getXlevels(mt, mf), group.factor = group.factor, tau.strata.factor = tau.strata.factor, "                                                                                                             
+[341] "            data = data, log_offset = log_offset, est_strat = est_strat, draws = draws, draws_warmup = draws_warmup, draws_diag = draws_diag, "                                                                                                                   
+[342] "            draws_warmup_diag = draws_warmup_diag, metadata_mcmc = metadata_mcmc, backend = backend, fit = NULL, fit.data = dataL)"                                                                                                                               
+[343] "        structure(Out, class = c(\"gMAP\"))"                                                                                                                                                                                                                      
+[344] "    }"                                                                                                                                                                                                                                                            
+[345] "    if (chains == 0) {"                                                                                                                                                                                                                                           
+[346] "        beta <- rep(NA_real_, ncol(X))"                                                                                                                                                                                                                           
+[347] "        tau <- rep(NA_real_, n.tau.strata)"                                                                                                                                                                                                                       
+[348] "        names(beta) <- colnames(X)"                                                                                                                                                                                                                               
+[349] "        names(tau) <- paste0(\"tau\", seq_len(n.tau.strata))"                                                                                                                                                                                                     
+[350] "        metadata_mcmc <- list(iter = as.integer(iter), warmup = as.integer(warmup), warmup_saved = 0L, chains = 0L, n_save_per_chain = 0L, "                                                                                                                      
+[351] "            post_warmup_saved = 0L, thin_input = as.integer(thin_input), thin_post = 1L, save_warmup = FALSE)"                                                                                                                                                    
+[352] "        return(build_gmap_output(draws = .gmap_empty_draws_array(n_theta = nrow(theta_resp.strat), n_beta = ncol(X), n_tau = n.tau.strata, "                                                                                                                      
+[353] "            has_intercept = has_intercept), draws_warmup = NULL, draws_diag = .gmap_empty_diag_draws_array(), draws_warmup_diag = NULL, "                                                                                                                         
+[354] "            metadata_mcmc = metadata_mcmc, beta = beta, tau = tau, Rhat.max = NA_real_, thin = 1L, backend = \"none\"))"                                                                                                                                          
+[355] "    }"                                                                                                                                                                                                                                                            
+[356] "    stan_msg <- capture.output(fit <- rstan::sampling(stanmodels$gMAP, data = dataL, warmup = warmup, iter = iter, chains = chains, "                                                                                                                             
+[357] "        cores = cores, thin = thin, init = init, refresh = 0, control = control, algorithm = \"NUTS\", open_progress = FALSE, "                                                                                                                                   
+[358] "        pars = exclude_pars, include = FALSE, save_warmup = save_warmup))"                                                                                                                                                                                        
+[359] "    if (attributes(fit)$mode != 0) {"                                                                                                                                                                                                                             
+[360] "        stop(\"Stan sampler did not run successfully!\")"                                                                                                                                                                                                         
+[361] "    }"                                                                                                                                                                                                                                                            
+[362] "    if (verbose) {"                                                                                                                                                                                                                                               
+[363] "        cat(paste(c(stan_msg, \"\"), collapse = \"\\n\"))"                                                                                                                                                                                                        
+[364] "    }"                                                                                                                                                                                                                                                            
+[365] "    draws <- .gmap_extract_draws_array(fit, inc_warmup = FALSE)"                                                                                                                                                                                                  
+[366] "    draws_diag <- .gmap_extract_diag_draws_array(fit, inc_warmup = FALSE)"                                                                                                                                                                                        
+[367] "    draws_warmup <- NULL"                                                                                                                                                                                                                                         
+[368] "    draws_warmup_diag <- NULL"                                                                                                                                                                                                                                    
+[369] "    if (save_warmup) {"                                                                                                                                                                                                                                           
+[370] "        draws_all <- .gmap_extract_draws_array(fit, inc_warmup = TRUE)"                                                                                                                                                                                           
+[371] "        n_warmup <- fit@sim$warmup2[[1]]"                                                                                                                                                                                                                         
+[372] "        if (n_warmup > 0) {"                                                                                                                                                                                                                                      
+[373] "            draws_warmup <- posterior::subset_draws(draws_all, iteration = seq_len(n_warmup))"                                                                                                                                                                    
+[374] "        }"                                                                                                                                                                                                                                                        
+[375] "        draws_warmup_diag <- .gmap_extract_diag_draws_array(fit, inc_warmup = TRUE)"                                                                                                                                                                              
+[376] "        if (!is.null(draws_warmup_diag) && n_warmup > 0) {"                                                                                                                                                                                                       
+[377] "            draws_warmup_diag <- posterior::subset_draws(draws_warmup_diag, iteration = seq_len(n_warmup))"                                                                                                                                                       
+[378] "        }"                                                                                                                                                                                                                                                        
+[379] "    }"                                                                                                                                                                                                                                                            
+[380] "    metadata_mcmc <- .gmap_mcmc_metadata(fit, thin_input = thin_input, save_warmup = save_warmup)"                                                                                                                                                                
+[381] "    beta_summary <- .gmap_summary(list(draws = draws), variables = posterior::variables(posterior::subset_draws(draws, variable = \"beta\")))"                                                                                                                    
+[382] "    tau_summary <- .gmap_summary(list(draws = draws), variables = posterior::variables(posterior::subset_draws(draws, variable = \"tau\")))"                                                                                                                      
+[383] "    beta <- beta_summary[, \"mean\"]"                                                                                                                                                                                                                             
+[384] "    tau <- tau_summary[, \"mean\"]"                                                                                                                                                                                                                               
+[385] "    names(beta) <- colnames(X)"                                                                                                                                                                                                                                   
+[386] "    names(tau) <- paste0(\"tau\", seq(n.tau.strata))"                                                                                                                                                                                                             
+[387] "    sampler_summary <- .gmap_sampler_summary(list(draws = draws), variables = c(posterior::variables(posterior::subset_draws(draws, "                                                                                                                             
+[388] "        variable = \"beta\")), posterior::variables(posterior::subset_draws(draws, variable = \"tau\")), \"lp__\"))"                                                                                                                                              
+[389] "    Rhat.max <- max(sampler_summary$rhat, na.rm = TRUE)"                                                                                                                                                                                                          
+[390] "    if (Rhat.max > 1.1) {"                                                                                                                                                                                                                                        
+[391] "        warning(\"Maximal Rhat > 1.1. Consider increasing RBesT.MC.warmup MCMC parameter.\")"                                                                                                                                                                     
+[392] "    }"                                                                                                                                                                                                                                                            
+[393] "    Neff.min <- min(sampler_summary$ess_bulk, na.rm = TRUE)"                                                                                                                                                                                                      
+[394] "    if (Neff.min < 1000) {"                                                                                                                                                                                                                                       
+[395] "        message(\"Final MCMC sample equivalent to less than 1000 independent draws.\\nPlease consider increasing the MCMC simulation size.\")"                                                                                                                    
+[396] "    }"                                                                                                                                                                                                                                                            
+[397] "    thin <- 1"                                                                                                                                                                                                                                                    
+[398] "    n_divergent <- .gmap_divergence_count(list(draws_diag = draws_diag))"                                                                                                                                                                                         
+[399] "    if (n_divergent > 0) {"                                                                                                                                                                                                                                       
+[400] "        warning(paste(\"In total\", n_divergent, \"divergent transitions occured during the sampling phase.\\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\\noptions(RBesT.MC.control=list(adapt_delta=0.99))\"))"
+[401] "    }"                                                                                                                                                                                                                                                            
+[402] "    build_gmap_output(draws = draws, draws_warmup = draws_warmup, draws_diag = draws_diag, draws_warmup_diag = draws_warmup_diag, "                                                                                                                               
+[403] "        metadata_mcmc = metadata_mcmc, beta = beta, tau = tau, Rhat.max = Rhat.max, thin = thin, backend = \"rstan\")"                                                                                                                                            
+[404] "}"                                                                                                                                                                                                                                                                
+
+
+=== RBesT::: ess.betaMix ===
+ [1] "function (mix, method = c(\"elir\", \"moment\", \"morita\"), ..., s = 100) "                                                                                                                                                           
+ [2] "{"                                                                                                                                                                                                                                     
+ [3] "    method <- match.arg(method)"                                                                                                                                                                                                       
+ [4] "    call_arg_names <- names(match.call())"                                                                                                                                                                                             
+ [5] "    family_arg_is_set <- \"family\" %in% call_arg_names"                                                                                                                                                                               
+ [6] "    assert_that(!family_arg_is_set, msg = \"Argument family is only supported for normal mixtures.\")"                                                                                                                                 
+ [7] "    if (method == \"elir\") {"                                                                                                                                                                                                         
+ [8] "        if (!test_numeric(mix[2, ], lower = 1, finite = TRUE, any.missing = FALSE) || !test_numeric(mix[3, ], lower = 1, "                                                                                                             
+ [9] "            finite = TRUE, any.missing = FALSE)) {"                                                                                                                                                                                    
+[10] "            stop(\"At least one parameter of the beta mixtures is less than 1.\\n\", \"This leads to an ill-defined elir ess since the defining integral diverges.\\n\", "                                                             
+[11] "                \"Consider constraining all parameters to be greater than 1 (use constrain_gt1=TRUE argument for EM fitting functions).\")"                                                                                            
+[12] "        }"                                                                                                                                                                                                                             
+[13] "        elir <- integrate_density(mix, lir(mix, betaMixInfo, bernoulliFisherInfo_inverse))"                                                                                                                                            
+[14] "        if (elir < 0) {"                                                                                                                                                                                                               
+[15] "            warning(\"Negative ESS elir found indicating unstable integration of the elir ratio.\\nConsider estimating the ESS elir on the logit scale for the respective transformed density and use the family=binomial argument.\")"
+[16] "        }"                                                                                                                                                                                                                             
+[17] "        return(elir)"                                                                                                                                                                                                                  
+[18] "    }"                                                                                                                                                                                                                                 
+[19] "    if (method == \"moment\") {"                                                                                                                                                                                                       
+[20] "        smix <- summary(mix)"                                                                                                                                                                                                          
+[21] "        res <- sum(ms2beta(smix[\"mean\"], smix[\"sd\"]))"                                                                                                                                                                             
+[22] "        names(res) <- NULL"                                                                                                                                                                                                            
+[23] "        return(res)"                                                                                                                                                                                                                   
+[24] "    }"                                                                                                                                                                                                                                 
+[25] "    locEst <- calc_loc(mix, \"mode\")"                                                                                                                                                                                                 
+[26] "    deriv2.prior <- betaMixInfo(mix, locEst)"                                                                                                                                                                                          
+[27] "    alphaP0 <- locEst/s"                                                                                                                                                                                                               
+[28] "    betaP0 <- (1 - locEst)/s"                                                                                                                                                                                                          
+[29] "    info.prior0 <- betaInfo(locEst, alphaP0, betaP0)"                                                                                                                                                                                  
+[30] "    if (any(rowSums(mix[2:3, , drop = FALSE]) < 10/s)) {"                                                                                                                                                                              
+[31] "        warning(\"Some of the mixture components have a scale which is large compared to the rescaling factor s. Consider increasing s.\")"                                                                                            
+[32] "    }"                                                                                                                                                                                                                                 
+[33] "    pd0 <- dmix(preddist(mix, n = 1), 0)"                                                                                                                                                                                              
+[34] "    Einfo <- binomialInfo(0, locEst, 1) * pd0 + binomialInfo(1, locEst, 1) * (1 - pd0)"                                                                                                                                                
+[35] "    return(unname((deriv2.prior - info.prior0)/Einfo))"                                                                                                                                                                                
+[36] "}"                                                                                                                                                                                                                                     
+
+=== RBesT::: ess.normMix ===
+ [1] "function (mix, method = c(\"elir\", \"moment\", \"morita\"), ..., family = gaussian, sigma, s = 100) "               
+ [2] "{"                                                                                                                   
+ [3] "    method <- match.arg(method)"                                                                                     
+ [4] "    if (is.character(family)) {"                                                                                     
+ [5] "        family <- get(family, mode = \"function\", envir = parent.frame())"                                          
+ [6] "    }"                                                                                                               
+ [7] "    if (is.function(family)) {"                                                                                      
+ [8] "        family <- family()"                                                                                          
+ [9] "    }"                                                                                                               
+[10] "    if (is.null(family$family)) {"                                                                                   
+[11] "        print(family)"                                                                                               
+[12] "        stop(\"'family' not recognized\")"                                                                           
+[13] "    }"                                                                                                               
+[14] "    is_gaussian_family <- family$family == \"gaussian\""                                                             
+[15] "    if (!is_gaussian_family) {"                                                                                      
+[16] "        assert_that(family$dispersion == 1, msg = \"Only dispersion unity is supported for non-gaussian families.\")"
+[17] "    }"                                                                                                               
+[18] "    normTransformedFisherInfo_inverse <- make_normTransformedFisherInfo_inverse(family)"                             
+[19] "    if (!is_gaussian_family) {"                                                                                      
+[20] "        sigma <- 1"                                                                                                  
+[21] "    }"                                                                                                               
+[22] "    else {"                                                                                                          
+[23] "        if (missing(sigma)) {"                                                                                       
+[24] "            sigma <- RBesT::sigma(mix)"                                                                              
+[25] "            message(\"Using default prior reference scale \", sigma)"                                                
+[26] "        }"                                                                                                           
+[27] "    }"                                                                                                               
+[28] "    assert_number(sigma, lower = 0)"                                                                                 
+[29] "    tauSq <- sigma^2"                                                                                                
+[30] "    mu <- mix[2, ]"                                                                                                  
+[31] "    sigma <- mix[3, ]"                                                                                               
+[32] "    sigmaSq <- sigma^2"                                                                                              
+[33] "    if (method == \"elir\") {"                                                                                       
+[34] "        elir <- integrate_density(mix, lir(mix, normMixInfo, normTransformedFisherInfo_inverse))"                    
+[35] "        if (is_gaussian_family) {"                                                                                   
+[36] "            elir <- elir * tauSq"                                                                                    
+[37] "        }"                                                                                                           
+[38] "        return(elir)"                                                                                                
+[39] "    }"                                                                                                               
+[40] "    if (method == \"moment\") {"                                                                                     
+[41] "        smix <- summary(mix)"                                                                                        
+[42] "        if (is_gaussian_family && family$link == \"identity\") {"                                                    
+[43] "            expected_info <- 1"                                                                                      
+[44] "        }"                                                                                                           
+[45] "        else {"                                                                                                      
+[46] "            expected_info <- integrate_density(mix, normTransformedFisherInfo_inverse)"                              
+[47] "        }"                                                                                                           
+[48] "        if (is_gaussian_family) {"                                                                                   
+[49] "            expected_info <- tauSq * expected_info"                                                                  
+[50] "        }"                                                                                                           
+[51] "        res <- expected_info/smix[\"sd\"]^2"                                                                         
+[52] "        return(unname(res))"                                                                                         
+[53] "    }"                                                                                                               
+[54] "    locEst <- calc_loc(mix, \"mode\")"                                                                               
+[55] "    deriv2.prior <- normMixInfo(mix, locEst)"                                                                        
+[56] "    muP0 <- locEst"                                                                                                  
+[57] "    sigmaP0Sq <- s * max(sigmaSq)"                                                                                   
+[58] "    info.prior0 <- normInfo(locEst, muP0, sqrt(sigmaP0Sq))"                                                          
+[59] "    mode_info <- 1/normTransformedFisherInfo_inverse(locEst)"                                                        
+[60] "    if (is_gaussian_family) {"                                                                                       
+[61] "        mode_info <- mode_info/tauSq"                                                                                
+[62] "    }"                                                                                                               
+[63] "    return(unname((deriv2.prior - info.prior0)/mode_info))"                                                          
+[64] "}"                                                                                                                   
+
+=== RBesT::: robustify.betaMix ===
+ [1] "function (priormix, weight, mean, n = 1, ...) "                       "{"                                                                   
+ [3] "    assert_number(weight, lower = 0, upper = 1)"                      "    assert_number(n, lower = 0, finite = TRUE)"                      
+ [5] "    if (missing(mean)) {"                                             "        message(\"Using default mean for robust component of 1/2.\")"
+ [7] "        mean <- 1/2"                                                  "    }"                                                               
+ [9] "    assert_number(mean, lower = 0, upper = 1)"                        "    rob <- mixbeta(robust = c(1, mean, n + 1), param = \"mn\")"      
+[11] "    mixcombine(priormix, rob, weight = c(1 - weight, weight))"        "}"                                                                   
+
+=== RBesT::: robustify.normMix ===
+ [1] "function (priormix, weight, mean, n = 1, ..., sigma) "                                                                  
+ [2] "{"                                                                                                                      
+ [3] "    assert_number(weight, lower = 0, upper = 1)"                                                                        
+ [4] "    assert_number(n, lower = 0, finite = TRUE)"                                                                         
+ [5] "    if (missing(mean)) {"                                                                                               
+ [6] "        s <- summary(priormix)"                                                                                         
+ [7] "        message(paste(\"Using default mean for robust component; the mean of the prior which is\", s[\"mean\"], \".\"))"
+ [8] "        mean <- s[\"mean\"]"                                                                                            
+ [9] "    }"                                                                                                                  
+[10] "    assert_number(mean, finite = TRUE)"                                                                                 
+[11] "    if (missing(sigma)) {"                                                                                              
+[12] "        message(\"Using default prior reference scale \", RBesT::sigma(priormix))"                                      
+[13] "        sigma <- RBesT::sigma(priormix)"                                                                                
+[14] "    }"                                                                                                                  
+[15] "    rob <- mixnorm(robust = c(1, mean, n), param = \"mn\", sigma = sigma)"                                              
+[16] "    mixcombine(priormix, rob, weight = c(1 - weight, weight))"                                                          
+[17] "}"                                                                                                                      
+
+=== RBesT::: postmix.betaMix ===
+ [1] "function (priormix, data, n, r, ...) "                                                                                     
+ [2] "{"                                                                                                                         
+ [3] "    if (!missing(data)) {"                                                                                                 
+ [4] "        assert_that(all(data %in% c(0, 1)))"                                                                               
+ [5] "        r <- sum(data)"                                                                                                    
+ [6] "        n <- length(data)"                                                                                                 
+ [7] "    }"                                                                                                                     
+ [8] "    w <- log(priormix[1, , drop = FALSE]) + dBetaBinomial(r, n, priormix[2, , drop = FALSE], priormix[3, , drop = FALSE], "
+ [9] "        log = TRUE)"                                                                                                       
+[10] "    priormix[1, ] <- exp(w - matrixStats::logSumExp(w))"                                                                   
+[11] "    priormix[2, ] <- priormix[2, , drop = FALSE] + r"                                                                      
+[12] "    priormix[3, ] <- priormix[3, , drop = FALSE] + n - r"                                                                  
+[13] "    class(priormix) <- c(\"betaMix\", \"mix\")"                                                                            
+[14] "    priormix"                                                                                                              
+[15] "}"                                                                                                                         
+
+=== RBesT::: postmix.normMix ===
+ [1] "function (priormix, data, n, m, se, ...) "                                                                                                                            
+ [2] "{"                                                                                                                                                                    
+ [3] "    if (!missing(data)) {"                                                                                                                                            
+ [4] "        m <- mean(data)"                                                                                                                                              
+ [5] "        n <- length(data)"                                                                                                                                            
+ [6] "        se <- sd(data)/sqrt(n)"                                                                                                                                       
+ [7] "    }"                                                                                                                                                                
+ [8] "    else {"                                                                                                                                                           
+ [9] "        if (missing(m) & (missing(n) | missing(se))) {"                                                                                                               
+[10] "            stop(\"Either raw data or summary data (m and se) must be given.\")"                                                                                      
+[11] "        }"                                                                                                                                                            
+[12] "        if (!missing(se) & !missing(n)) {"                                                                                                                            
+[13] "            sigma(priormix) <- se * sqrt(n)"                                                                                                                          
+[14] "            message(paste0(\"Updating reference scale to \", sigma(priormix), \".\\nIt is recommended to use the sigma command instead.\\nSee ?sigma or ?mixnorm.\"))"
+[15] "        }"                                                                                                                                                            
+[16] "        if (missing(se) & !missing(n)) {"                                                                                                                             
+[17] "            message(\"Using default prior reference scale \", sigma(priormix))"                                                                                       
+[18] "            se <- sigma(priormix)/sqrt(n)"                                                                                                                            
+[19] "        }"                                                                                                                                                            
+[20] "    }"                                                                                                                                                                
+[21] "    dataPrec <- 1/se^2"                                                                                                                                               
+[22] "    if (isTRUE(dataPrec == 0)) {"                                                                                                                                     
+[23] "        return(priormix)"                                                                                                                                             
+[24] "    }"                                                                                                                                                                
+[25] "    priorPrec <- 1/priormix[3, , drop = FALSE]^2"                                                                                                                     
+[26] "    postPrec <- priorPrec + dataPrec"                                                                                                                                 
+[27] "    sigmaPred <- sqrt(priormix[3, , drop = FALSE]^2 + se^2)"                                                                                                          
+[28] "    lw <- log(priormix[1, , drop = FALSE]) + dnorm(m, priormix[2, , drop = FALSE], sigmaPred, log = TRUE)"                                                            
+[29] "    priormix[1, ] <- exp(lw - matrixStats::logSumExp(lw))"                                                                                                            
+[30] "    priormix[2, ] <- (priormix[2, , drop = FALSE] * priorPrec + m * dataPrec)/postPrec"                                                                               
+[31] "    priormix[3, ] <- 1/sqrt(postPrec)"                                                                                                                                
+[32] "    class(priormix) <- c(\"normMix\", \"mix\")"                                                                                                                       
+[33] "    priormix"                                                                                                                                                         
+[34] "}"                                                                                                                                                                    
+
+=== RBesT::: summary.betaMix ===
+ [1] "function (object, probs = c(0.025, 0.5, 0.975), ...) "                        
+ [2] "{"                                                                            
+ [3] "    p <- object[1, ]"                                                         
+ [4] "    a <- object[2, ]"                                                         
+ [5] "    b <- object[3, ]"                                                         
+ [6] "    m <- a/(a + b)"                                                           
+ [7] "    v <- m * (1 - m)/(a + b + 1)"                                             
+ [8] "    m2 <- v + m^2"                                                            
+ [9] "    mmix <- sum(p * m)"                                                       
+[10] "    vmix <- sum(p * (m2 - (mmix)^2))"                                         
+[11] "    q <- c()"                                                                 
+[12] "    if (length(probs) != 0) {"                                                
+[13] "        q <- qmix.betaMix(object, p = probs)"                                 
+[14] "        names(q) <- paste(format(probs * 100, digits = 2), \"%\", sep = \"\")"
+[15] "    }"                                                                        
+[16] "    c(mean = mmix, sd = sqrt(vmix), q)"                                       
+[17] "}"                                                                            
+
+=== RBesT::: summary.normMix ===
+ [1] "function (object, probs = c(0.025, 0.5, 0.975), ...) "                        
+ [2] "{"                                                                            
+ [3] "    p <- object[1, ]"                                                         
+ [4] "    m <- object[2, ]"                                                         
+ [5] "    v <- object[3, ]^2"                                                       
+ [6] "    m2 <- v + m^2"                                                            
+ [7] "    mmix <- sum(p * m)"                                                       
+ [8] "    vmix <- sum(p * (m2 - (mmix)^2))"                                         
+ [9] "    q <- c()"                                                                 
+[10] "    if (length(probs) != 0) {"                                                
+[11] "        q <- qmix.normMix(object, p = probs)"                                 
+[12] "        names(q) <- paste(format(probs * 100, digits = 2), \"%\", sep = \"\")"
+[13] "    }"                                                                        
+[14] "    c(mean = mmix, sd = sqrt(vmix), q)"                                       
+[15] "}"                                                                            
+
+=== AS reference smoke ===
+$status
+[1] "OK"
+
+$output_directory
+[1] "C:\\Users\\User\\AppData\\Local\\Temp\\RtmpsnFNJD\\mapriors-AS-smoke-498c481f1101"
+
+$result
+$result$id
+[1] "AS"
+
+$result$status
+[1] "OK"
+
+$result$configuration_sha256
+[1] "35ef7fe9ae104216c8b18b9a3a9c96fb9d31c16b37b80ebdad4733c512284447"
+
+$result$seed
+[1] 36001
+
+$result$data
+    study  r   n
+1 Study 1 23 107
+2 Study 2 12  44
+3 Study 3 19  51
+4 Study 4  9  39
+5 Study 5 39 139
+6 Study 6  6  20
+7 Study 7  9  78
+8 Study 8 10  35
+
+$result$data_derivation
+NULL
+
+$result$predictive_source
+[1] "stan theta_resp_pred"
+
+$result$smoke_only
+[1] TRUE
+
+$result$priors
+$result$priors$tau
+$result$priors$tau$distribution
+[1] "HalfNormal"
+
+$result$priors$tau$scale
+[1] 1
+
+
+$result$priors$beta
+$result$priors$beta$distribution
+[1] "normal"
+
+$result$priors$beta$mean
+[1] 0
+
+$result$priors$beta$sd
+[1] 2
+
+
+
+$result$sigma
+NULL
+
+$result$diagnostics
+$result$diagnostics$rhat
+$result$diagnostics$rhat$beta
+[1] 1.0034162201160317
+
+$result$diagnostics$rhat$tau
+[1] 0.9991895758959749
+
+$result$diagnostics$rhat$predictive
+[1] 1.0033260196185572
+
+
+$result$diagnostics$divergences
+[1] 0
+
+$result$diagnostics$divergences_by_chain
+[1] 0
+
+$result$diagnostics$retained_per_chain
+[1] 1000
+
+$result$diagnostics$chains
+[1] 1
+
+$result$diagnostics$predictive_source
+[1] "stan theta_resp_pred"
+
+$result$diagnostics$predictive_parameters
+[1] "theta_pred"      "theta_resp_pred"
+
+$result$diagnostics$oracle_ok
+[1] TRUE
+
+
+$result$B1
+$result$B1$predictive
+$result$B1$predictive$mean
+$result$B1$predictive$mean$value
+[1] 0.25719823563594929
+
+$result$B1$predictive$mean$mcse
+[1] 0.0028292794336009322
+
+
+$result$B1$predictive$sd
+$result$B1$predictive$sd$value
+[1] 0.082325769781484121
+
+$result$B1$predictive$sd$mcse
+[1] 0.0030260835612437396
+
+
+$result$B1$predictive$q2.5
+$result$B1$predictive$q2.5$value
+[1] 0.11273281875753832
+
+$result$B1$predictive$q2.5$mcse
+[1] 0.0090925677619824868
+
+
+$result$B1$predictive$q50
+$result$B1$predictive$q50$value
+[1] 0.24923264367642242
+
+$result$B1$predictive$q50$mcse
+[1] 0.0026747795509698691
+
+
+$result$B1$predictive$q97.5
+$result$B1$predictive$q97.5$value
+[1] 0.45618690569595688
+
+$result$B1$predictive$q97.5$mcse
+[1] 0.010325153152610816
+
+
+
+$result$B1$tau
+$result$B1$tau$mean
+$result$B1$tau$mean$value
+[1] 0.36639065371210816
+
+$result$B1$tau$mean$mcse
+[1] 0.0079419989173022832
+
+
+$result$B1$tau$median
+$result$B1$tau$median$value
+[1] 0.33936119129109266
+
+$result$B1$tau$median$mcse
+[1] 0.0088885123077230843
+
+
+
+$result$B1$beta
+$result$B1$beta$mean
+$result$B1$beta$mean$value
+[1] -1.0997414892786921
+
+$result$B1$beta$mean$mcse
+[1] 0.0058839527803734182
+
+
+$result$B1$beta$sd
+$result$B1$beta$sd$value
+[1] 0.18223238486058013
+
+$result$B1$beta$sd$mcse
+[1] 0.0050290230362991881
+
+
+
+
+$result$automixfit
+$result$automixfit$family
+[1] "beta"
+
+$result$automixfit$components
+$result$automixfit$components[[1]]
+$result$automixfit$components[[1]]$w
+[1] 0.65397845998896553
+
+$result$automixfit$components[[1]]$a
+[1] 18.810105827215612
+
+$result$automixfit$components[[1]]$b
+[1] 57.275363931704746
+
+
+$result$automixfit$components[[2]]
+$result$automixfit$components[[2]]$w
+[1] 0.34602154001103536
+
+$result$automixfit$components[[2]]$a
+[1] 3.3790296102924602
+
+$result$automixfit$components[[2]]$b
+[1] 8.8883556815757778
+
+
+
+$result$automixfit$sigma
+NULL
+
+
+$result$A1
+$result$A1$applicable
+[1] TRUE
+
+$result$A1$yi
+[1] -1.29532258291416391 -0.98082925301172641 -0.52129692363328606 -1.20397280432593590 -0.94160853985844506 -0.84729786038720356 -2.03688192726103967
+[8] -0.91629073187415511
+
+$result$A1$vi
+[1] 0.055383022774327127 0.114583333333333343 0.083881578947368418 0.144444444444444459 0.035641025641025642 0.238095238095238138 0.125603864734299520
+[8] 0.139999999999999986
+
+$result$A1$mu
+[1] -1.0849328503987088
+
+$result$A1$se
+[1] 0.15181770811452672
+
+$result$A1$tau2
+[1] 0.083433581900878989
+
+$result$A1$QE
+[1] 12.981423705171938
+
+
+$result$A2
+$result$A2$MAP
+$result$A2$MAP$mixture
+$result$A2$MAP$mixture$family
+[1] "beta"
+
+$result$A2$MAP$mixture$components
+$result$A2$MAP$mixture$components[[1]]
+$result$A2$MAP$mixture$components[[1]]$w
+[1] 0.65397845998896553
+
+$result$A2$MAP$mixture$components[[1]]$a
+[1] 18.810105827215612
+
+$result$A2$MAP$mixture$components[[1]]$b
+[1] 57.275363931704746
+
+
+$result$A2$MAP$mixture$components[[2]]
+$result$A2$MAP$mixture$components[[2]]$w
+[1] 0.34602154001103536
+
+$result$A2$MAP$mixture$components[[2]]$a
+[1] 3.3790296102924602
+
+$result$A2$MAP$mixture$components[[2]]$b
+[1] 8.8883556815757778
+
+
+
+$result$A2$MAP$mixture$sigma
+NULL
+
+
+$result$A2$MAP$grid
+ [1] 0.025000000000000001 0.072500000000000009 0.119999999999999996 0.167500000000000010 0.214999999999999997 0.262500000000000011 0.310000000000000053
+ [8] 0.357500000000000040 0.405000000000000027 0.452500000000000013 0.500000000000000000 0.547499999999999987 0.595000000000000084 0.642500000000000071
+[15] 0.690000000000000058 0.737500000000000044 0.785000000000000031 0.832500000000000018 0.880000000000000004 0.927499999999999991 0.974999999999999978
+
+$result$A2$MAP$density
+ [1] 3.6344104274211343e-02 3.0881006999423954e-01 7.6423468173299225e-01 2.4410124924449632e+00 5.7163256025144857e+00 5.8979942954337474e+00
+ [7] 3.1479929770203676e+00 1.2621134853871268e+00 6.1871975790254519e-01 3.8038582833691648e-01 2.3334623406216232e-01 1.3168354004944469e-01
+[13] 6.6919481211222653e-02 3.0027880742413214e-02 1.1556197925150060e-02 3.6459016078609586e-03 8.7588393653377083e-04 1.4056014995727858e-04
+[19] 1.1552990397366217e-05 2.4586534087482230e-07 6.2336189197595798e-11
+
+$result$A2$MAP$cdf
+ [1] 0.00028173230623261103 0.00765497536368813739 0.03197339189698666234 0.09889732713582763401 0.29414236117115538649 0.58865373882946325779
+ [7] 0.80588428743999240833 0.90414522330730950905 0.94584569799743567486 0.96894269470361427121 0.98331192226688468594 0.99182011668211889077
+[13] 0.99640750170694925014 0.99861897217413808647 0.99955087410344656274 0.99988268468384156051 0.99997736836871742305 0.99999721965079046981
+[19] 0.99999983881936060914 0.99999999795645211353 0.99999999999982447374
+
+$result$A2$MAP$summary
+$result$A2$MAP$summary$mean
+[1] 0.25698977722704891
+
+$result$A2$MAP$summary$sd
+[1] 0.083451909212609046
+
+
+$result$A2$MAP$quantiles
+$result$A2$MAP$quantiles$q2.5
+[1] 0.11001993892305287
+
+$result$A2$MAP$quantiles$q50
+[1] 0.24805383284543375
+
+$result$A2$MAP$quantiles$q97.5
+[1] 0.46981680563980877
+
+
+$result$A2$MAP$postmix
+$result$A2$MAP$postmix$new_data
+$result$A2$MAP$postmix$new_data$r
+[1] 12
+
+$result$A2$MAP$postmix$new_data$n
+[1] 40
+
+
+$result$A2$MAP$postmix$mixture
+$result$A2$MAP$postmix$mixture$family
+[1] "beta"
+
+$result$A2$MAP$postmix$mixture$components
+$result$A2$MAP$postmix$mixture$components[[1]]
+$result$A2$MAP$postmix$mixture$components[[1]]$w
+[1] 0.72998784232659064
+
+$result$A2$MAP$postmix$mixture$components[[1]]$a
+[1] 30.810105827215612
+
+$result$A2$MAP$postmix$mixture$components[[1]]$b
+[1] 85.275363931704746
+
+
+$result$A2$MAP$postmix$mixture$components[[2]]
+$result$A2$MAP$postmix$mixture$components[[2]]$w
+[1] 0.27001215767340914
+
+$result$A2$MAP$postmix$mixture$components[[2]]$a
+[1] 15.379029610292459
+
+$result$A2$MAP$postmix$mixture$components[[2]]$b
+[1] 36.888355681575774
+
+
+
+$result$A2$MAP$postmix$mixture$sigma
+NULL
+
+
+
+$result$A2$MAP$ess
+$result$A2$MAP$ess$moment
+[1] 26.418145903383454
+
+$result$A2$MAP$ess$morita
+[1] 63.482399752955359
+
+$result$A2$MAP$ess$elir
+[1] 38.690977388342532
+
+
+
+$result$A2$robust
+$result$A2$robust[[1]]
+$result$A2$robust[[1]]$weight
+[1] 0.10000000000000001
+
+$result$A2$robust[[1]]$result
+$result$A2$robust[[1]]$result$mixture
+$result$A2$robust[[1]]$result$mixture$family
+[1] "beta"
+
+$result$A2$robust[[1]]$result$mixture$components
+$result$A2$robust[[1]]$result$mixture$components[[1]]
+$result$A2$robust[[1]]$result$mixture$components[[1]]$w
+[1] 0.58858061399006845
+
+$result$A2$robust[[1]]$result$mixture$components[[1]]$a
+[1] 18.810105827215612
+
+$result$A2$robust[[1]]$result$mixture$components[[1]]$b
+[1] 57.275363931704746
+
+
+$result$A2$robust[[1]]$result$mixture$components[[2]]
+$result$A2$robust[[1]]$result$mixture$components[[2]]$w
+[1] 0.31141938600993158
+
+$result$A2$robust[[1]]$result$mixture$components[[2]]$a
+[1] 3.3790296102924602
+
+$result$A2$robust[[1]]$result$mixture$components[[2]]$b
+[1] 8.8883556815757778
+
+
+$result$A2$robust[[1]]$result$mixture$components[[3]]
+$result$A2$robust[[1]]$result$mixture$components[[3]]$w
+[1] 0.099999999999999922
+
+$result$A2$robust[[1]]$result$mixture$components[[3]]$a
+[1] 1
+
+$result$A2$robust[[1]]$result$mixture$components[[3]]$b
+[1] 1
+
+
+
+$result$A2$robust[[1]]$result$mixture$sigma
+NULL
+
+
+$result$A2$robust[[1]]$result$grid
+ [1] 0.025000000000000001 0.072500000000000009 0.119999999999999996 0.167500000000000010 0.214999999999999997 0.262500000000000011 0.310000000000000053
+ [8] 0.357500000000000040 0.405000000000000027 0.452500000000000013 0.500000000000000000 0.547499999999999987 0.595000000000000084 0.642500000000000071
+[15] 0.690000000000000058 0.737500000000000044 0.785000000000000031 0.832500000000000018 0.880000000000000004 0.927499999999999991 0.974999999999999978
+
+$result$A2$robust[[1]]$result$density
+ [1] 0.13270969384679013 0.37792906299481527 0.78781121355969230 2.29691124320046480 5.24469304226303290 5.40819486589036735 2.93319367931832886
+ [8] 1.23590213684841288 0.65684778211229011 0.44234724550322441 0.31001161065594579 0.21851518604450001 0.16022753309010024 0.12702509266817177
+[15] 0.11040057813263500 0.10328131144707481 0.10078829554288031 0.10012650413496148 0.10001039769135757 0.10000022127880671 0.10000000005610252
+
+$result$A2$robust[[1]]$result$cdf
+ [1] 0.0027535590756093478 0.0141394778273193130 0.0407760527072879644 0.1057575944222447911 0.2862281250540396060 0.5560383649465164835 0.7562958586959925844
+ [8] 0.8494807009765776851 0.8917611281976912663 0.9172984252332521127 0.9349807300401954402 0.9473881050139061344 0.9562667515362535120 0.9630070749567234412
+[15] 0.9685957866931009796 0.9736444162154566095 0.9784796315318448068 0.9832474976857106252 0.9879998549374237049 0.9927499981608060020 0.9974999999998411804
+
+$result$A2$robust[[1]]$result$summary
+$result$A2$robust[[1]]$result$summary$mean
+[1] 0.28129079950434377
+
+$result$A2$robust[[1]]$result$summary$sd
+[1] 0.14112402177848524
+
+
+$result$A2$robust[[1]]$result$quantiles
+$result$A2$robust[[1]]$result$quantiles$q2.5
+[1] 0.096025959637041816
+
+$result$A2$robust[[1]]$result$quantiles$q50
+[1] 0.25248144909010006
+
+$result$A2$robust[[1]]$result$quantiles$q97.5
+[1] 0.7506932098624155
+
+
+$result$A2$robust[[1]]$result$postmix
+$result$A2$robust[[1]]$result$postmix$new_data
+$result$A2$robust[[1]]$result$postmix$new_data$r
+[1] 12
+
+$result$A2$robust[[1]]$result$postmix$new_data$n
+[1] 40
+
+
+$result$A2$robust[[1]]$result$postmix$mixture
+$result$A2$robust[[1]]$result$postmix$mixture$family
+[1] "beta"
+
+$result$A2$robust[[1]]$result$postmix$mixture$components
+$result$A2$robust[[1]]$result$postmix$mixture$components[[1]]
+$result$A2$robust[[1]]$result$postmix$mixture$components[[1]]$w
+[1] 0.70614950776212759
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[1]]$a
+[1] 30.810105827215612
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[1]]$b
+[1] 85.275363931704746
+
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[2]]
+$result$A2$robust[[1]]$result$postmix$mixture$components[[2]]$w
+[1] 0.26119469554886654
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[2]]$a
+[1] 15.379029610292459
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[2]]$b
+[1] 36.888355681575774
+
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[3]]
+$result$A2$robust[[1]]$result$postmix$mixture$components[[3]]$w
+[1] 0.032655796689006075
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[3]]$a
+[1] 13
+
+$result$A2$robust[[1]]$result$postmix$mixture$components[[3]]$b
+[1] 29
+
+
+
+$result$A2$robust[[1]]$result$postmix$mixture$sigma
+NULL
+
+
+
+$result$A2$robust[[1]]$result$ess
+$result$A2$robust[[1]]$result$ess$moment
+[1] 9.1509536036733241
+
+$result$A2$robust[[1]]$result$ess$morita
+[1] 58.587102881530434
+
+$result$A2$robust[[1]]$result$ess$elir
+[1] 32.47252288844998
+
+
+
+
+$result$A2$robust[[2]]
+$result$A2$robust[[2]]$weight
+[1] 0.20000000000000001
+
+$result$A2$robust[[2]]$result
+$result$A2$robust[[2]]$result$mixture
+$result$A2$robust[[2]]$result$mixture$family
+[1] "beta"
+
+$result$A2$robust[[2]]$result$mixture$components
+$result$A2$robust[[2]]$result$mixture$components[[1]]
+$result$A2$robust[[2]]$result$mixture$components[[1]]$w
+[1] 0.52318276799117203
+
+$result$A2$robust[[2]]$result$mixture$components[[1]]$a
+[1] 18.810105827215612
+
+$result$A2$robust[[2]]$result$mixture$components[[1]]$b
+[1] 57.275363931704746
+
+
+$result$A2$robust[[2]]$result$mixture$components[[2]]
+$result$A2$robust[[2]]$result$mixture$components[[2]]$w
+[1] 0.27681723200882807
+
+$result$A2$robust[[2]]$result$mixture$components[[2]]$a
+[1] 3.3790296102924602
+
+$result$A2$robust[[2]]$result$mixture$components[[2]]$b
+[1] 8.8883556815757778
+
+
+$result$A2$robust[[2]]$result$mixture$components[[3]]
+$result$A2$robust[[2]]$result$mixture$components[[3]]$w
+[1] 0.19999999999999984
+
+$result$A2$robust[[2]]$result$mixture$components[[3]]$a
+[1] 1
+
+$result$A2$robust[[2]]$result$mixture$components[[3]]$b
+[1] 1
+
+
+
+$result$A2$robust[[2]]$result$mixture$sigma
+NULL
+
+
+$result$A2$robust[[2]]$result$grid
+ [1] 0.025000000000000001 0.072500000000000009 0.119999999999999996 0.167500000000000010 0.214999999999999997 0.262500000000000011 0.310000000000000053
+ [8] 0.357500000000000040 0.405000000000000027 0.452500000000000013 0.500000000000000000 0.547499999999999987 0.595000000000000084 0.642500000000000071
+[15] 0.690000000000000058 0.737500000000000044 0.785000000000000031 0.832500000000000018 0.880000000000000004 0.927499999999999991 0.974999999999999978
+
+$result$A2$robust[[2]]$result$density
+ [1] 0.22907528341936889 0.44704805599539132 0.81138774538639313 2.15280999395596861 4.77306048201158362 4.91839543634699350 2.71839438161629232
+ [8] 1.20969078830970034 0.69497580632203548 0.50430866266953278 0.38667698724972954 0.30534683203955554 0.25353558496897793 0.22402230459393041
+[15] 0.20924495834011986 0.20291672128628860 0.20070070714922686 0.20011244811996567 0.20000924239231774 0.20000019669227254 0.20000000004986879
+
+$result$A2$robust[[2]]$result$cdf
+ [1] 0.0052253858449860854 0.0206239802909504930 0.0495787135175892943 0.1126178617086620315 0.2783138889369241031 0.5234229910635701533 0.7067074299519934266
+ [8] 0.7948161786458469713 0.8376765583979478569 0.8656541557628906203 0.8866495378135070826 0.9029560933456943772 0.9161260013655586620 0.9273951777393097951
+[15] 0.9376406992827565068 0.9474061477470724357 0.9569818946949731897 0.9664977757206316689 0.9759998710554876888 0.9854999983651610007 0.9949999999998588862
+
+$result$A2$robust[[2]]$result$summary
+$result$A2$robust[[2]]$result$summary$mean
+[1] 0.30559182178163891
+
+$result$A2$robust[[2]]$result$summary$sd
+[1] 0.17800752379378768
+
+
+$result$A2$robust[[2]]$result$quantiles
+$result$A2$robust[[2]]$result$quantiles$q2.5
+[1] 0.081704454498958176
+
+$result$A2$robust[[2]]$result$quantiles$q50
+[1] 0.25781046264000734
+
+$result$A2$robust[[2]]$result$quantiles$q97.5
+[1] 0.87500241045410232
+
+
+$result$A2$robust[[2]]$result$postmix
+$result$A2$robust[[2]]$result$postmix$new_data
+$result$A2$robust[[2]]$result$postmix$new_data$r
+[1] 12
+
+$result$A2$robust[[2]]$result$postmix$new_data$n
+[1] 40
+
+
+$result$A2$robust[[2]]$result$postmix$mixture
+$result$A2$robust[[2]]$result$postmix$mixture$family
+[1] "beta"
+
+$result$A2$robust[[2]]$result$postmix$mixture$components
+$result$A2$robust[[2]]$result$postmix$mixture$components[[1]]
+$result$A2$robust[[2]]$result$postmix$mixture$components[[1]]$w
+[1] 0.67845514131537044
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[1]]$a
+[1] 30.810105827215612
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[1]]$b
+[1] 85.275363931704746
+
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[2]]
+$result$A2$robust[[2]]$result$postmix$mixture$components[[2]]$w
+[1] 0.25095094187777262
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[2]]$a
+[1] 15.379029610292459
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[2]]$b
+[1] 36.888355681575774
+
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[3]]
+$result$A2$robust[[2]]$result$postmix$mixture$components[[3]]$w
+[1] 0.070593916806856991
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[3]]$a
+[1] 13
+
+$result$A2$robust[[2]]$result$postmix$mixture$components[[3]]$b
+[1] 29
+
+
+
+$result$A2$robust[[2]]$result$postmix$mixture$sigma
+NULL
+
+
+
+$result$A2$robust[[2]]$result$ess
+$result$A2$robust[[2]]$result$ess$moment
+[1] 5.6969928722471579
+
+$result$A2$robust[[2]]$result$ess$morita
+[1] 54.078978196708675
+
+$result$A2$robust[[2]]$result$ess$elir
+[1] 27.140021230334824
+
+
+
+
+$result$A2$robust[[3]]
+$result$A2$robust[[3]]$weight
+[1] 0.5
+
+$result$A2$robust[[3]]$result
+$result$A2$robust[[3]]$result$mixture
+$result$A2$robust[[3]]$result$mixture$family
+[1] "beta"
+
+$result$A2$robust[[3]]$result$mixture$components
+$result$A2$robust[[3]]$result$mixture$components[[1]]
+$result$A2$robust[[3]]$result$mixture$components[[1]]$w
+[1] 0.3269892299944826
+
+$result$A2$robust[[3]]$result$mixture$components[[1]]$a
+[1] 18.810105827215612
+
+$result$A2$robust[[3]]$result$mixture$components[[1]]$b
+[1] 57.275363931704746
+
+
+$result$A2$robust[[3]]$result$mixture$components[[2]]
+$result$A2$robust[[3]]$result$mixture$components[[2]]$w
+[1] 0.17301077000551759
+
+$result$A2$robust[[3]]$result$mixture$components[[2]]$a
+[1] 3.3790296102924602
+
+$result$A2$robust[[3]]$result$mixture$components[[2]]$b
+[1] 8.8883556815757778
+
+
+$result$A2$robust[[3]]$result$mixture$components[[3]]
+$result$A2$robust[[3]]$result$mixture$components[[3]]$w
+[1] 0.49999999999999978
+
+$result$A2$robust[[3]]$result$mixture$components[[3]]$a
+[1] 1
+
+$result$A2$robust[[3]]$result$mixture$components[[3]]$b
+[1] 1
+
+
+
+$result$A2$robust[[3]]$result$mixture$sigma
+NULL
+
+
+$result$A2$robust[[3]]$result$grid
+ [1] 0.025000000000000001 0.072500000000000009 0.119999999999999996 0.167500000000000010 0.214999999999999997 0.262500000000000011 0.310000000000000053
+ [8] 0.357500000000000040 0.405000000000000027 0.452500000000000013 0.500000000000000000 0.547499999999999987 0.595000000000000084 0.642500000000000071
+[15] 0.690000000000000058 0.737500000000000044 0.785000000000000031 0.832500000000000018 0.880000000000000004 0.927499999999999991 0.974999999999999978
+
+$result$A2$robust[[3]]$result$density
+ [1] 0.51817205213710549 0.65440503499711955 0.88211734086649574 1.72050624622248094 3.35816280125724065 3.44899714771687149 2.07399648851018270
+ [8] 1.13105674269356271 0.80935987895127226 0.69019291416845796 0.61667311703108096 0.56584177002472213 0.53345974060561108 0.51501394037120640
+[15] 0.50577809896257475 0.50182295080393025 0.50043794196826663 0.50007028007497845 0.50000577649519851 0.50000012293267027 0.50000000003116785
+
+$result$A2$robust[[3]]$result$cdf
+ [1] 0.012640866153116301 0.040077487681844048 0.075986695948493305 0.133198663567913766 0.254571180585577539 0.425576869414731385 0.557942143719995953
+ [8] 0.630822611653654497 0.675422848998717518 0.710721347351806809 0.741655961133442010 0.769660058341059106 0.795703750853474334 0.820559486087068635
+[15] 0.844775437051722866 0.868691342341920469 0.892488684184358338 0.916248609825394800 0.939999919409679752 0.963749998978225553 0.987499999999911671
+
+$result$A2$robust[[3]]$result$summary
+$result$A2$robust[[3]]$result$summary$mean
+[1] 0.37849488861352426
+
+$result$A2$robust[[3]]$result$summary$sd
+[1] 0.24476982929953062
+
+
+$result$A2$robust[[3]]$result$quantiles
+$result$A2$robust[[3]]$result$quantiles$q2.5
+[1] 0.047821207725879604
+
+$result$A2$robust[[3]]$result$quantiles$q50
+[1] 0.28617817285699265
+
+$result$A2$robust[[3]]$result$quantiles$q97.5
+[1] 0.95000109477158978
+
+
+$result$A2$robust[[3]]$result$postmix
+$result$A2$robust[[3]]$result$postmix$new_data
+$result$A2$robust[[3]]$result$postmix$new_data$r
+[1] 12
+
+$result$A2$robust[[3]]$result$postmix$new_data$n
+[1] 40
+
+
+$result$A2$robust[[3]]$result$postmix$mixture
+$result$A2$robust[[3]]$result$postmix$mixture$family
+[1] "beta"
+
+$result$A2$robust[[3]]$result$postmix$mixture$components
+$result$A2$robust[[3]]$result$postmix$mixture$components[[1]]
+$result$A2$robust[[3]]$result$postmix$mixture$components[[1]]$w
+[1] 0.5598822899254754
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[1]]$a
+[1] 30.810105827215612
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[1]]$b
+[1] 85.275363931704746
+
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[2]]
+$result$A2$robust[[3]]$result$postmix$mixture$components[[2]]$w
+[1] 0.20709252453313109
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[2]]$a
+[1] 15.379029610292459
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[2]]$b
+[1] 36.888355681575774
+
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[3]]
+$result$A2$robust[[3]]$result$postmix$mixture$components[[3]]$w
+[1] 0.23302518554139343
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[3]]$a
+[1] 13
+
+$result$A2$robust[[3]]$result$postmix$mixture$components[[3]]$b
+[1] 29
+
+
+
+$result$A2$robust[[3]]$result$postmix$mixture$sigma
+NULL
+
+
+
+$result$A2$robust[[3]]$result$ess
+$result$A2$robust[[3]]$result$ess$moment
+[1] 2.9263494859520565
+
+$result$A2$robust[[3]]$result$ess$morita
+[1] 41.615539860783279
+
+$result$A2$robust[[3]]$result$ess$elir
+[1] 13.410837990129854
+
+
+
+
+
+
+$result$warnings
+character(0)
+
+$result$runtime_seconds
+[1] 1.5800000000000001
+
+
+
+=== AS fit structure and actual sampling arguments ===
+$class
+[1] "gMAP"
+
+$names
+ [1] "theta.strat"       "theta_resp.strat"  "theta.pooled"      "theta_resp.pooled" "n.tau.strata"      "sigma_ref"         "tau.strata.pred"  
+ [8] "has_intercept"     "tau"               "beta"              "REdist"            "t.df"              "X"                 "Rhat.max"         
+[15] "thin"              "call"              "family"            "formula"           "model"             "terms"             "xlevels"          
+[22] "group.factor"      "tau.strata.factor" "data"              "log_offset"        "est_strat"         "draws"             "draws_warmup"     
+[29] "draws_diag"        "draws_warmup_diag" "metadata_mcmc"     "backend"           "fit"               "fit.data"         
+
+$fit_slot_class
+NULL
+
+$stanfit_count
+[1] 0
+
+$extract_dim
+[1] 1000    1   13
+
+$parameter_names
+ [1] "theta[1]"        "theta[2]"        "theta[3]"        "theta[4]"        "theta[5]"        "theta[6]"        "theta[7]"        "theta[8]"       
+ [9] "tau[1]"          "beta[1]"         "theta_pred"      "theta_resp_pred" "lp__"           
+
+$metadata_mcmc
+$metadata_mcmc$iter
+[1] 1500
+
+$metadata_mcmc$warmup
+[1] 500
+
+$metadata_mcmc$warmup_saved
+[1] 0
+
+$metadata_mcmc$chains
+[1] 1
+
+$metadata_mcmc$n_save_per_chain
+[1] 1000
+
+$metadata_mcmc$post_warmup_saved
+[1] 1000
+
+$metadata_mcmc$thin_input
+[1] 1
+
+$metadata_mcmc$thin_post
+[1] 1
+
+$metadata_mcmc$save_warmup
+[1] FALSE
+
+
+$backend
+[1] "rstan"
+
+
+=== data AS ===
+$names
+[1] "study" "n"     "r"    
+
+$nrow
+[1] 8
+
+
+=== data colitis ===
+$names
+[1] "study" "n"     "r"    
+
+$nrow
+[1] 4
+
+
+=== data transplant ===
+$names
+[1] "study" "n"     "r"    
+
+$nrow
+[1] 11
+
+
+=== data crohn ===
+$names
+[1] "study" "n"     "y"    
+
+$nrow
+[1] 6
+
+
+=== crohn weights TRUE ===
+$weights
+[1]  74 166 328  20  25  58
+
+$data
+     study   y                  se   n
+1  Gastr06 -51 10.2297922094560967  74
+2  AIMed07 -49  6.8301246262157287 166
+3   NEJM07 -36  4.8589871472932478 328
+4 Gastr01a -47 19.6773982019981482  20
+5  APhTh04 -90 17.6000000000000014  25
+6 Gastr01b -54 11.5549660916555847  58
+
+$seed
+[1] 36004
+
+$fit
+$fit$class
+[1] "gMAP"
+
+$fit$names
+ [1] "theta.strat"       "theta_resp.strat"  "theta.pooled"      "theta_resp.pooled" "n.tau.strata"      "sigma_ref"         "tau.strata.pred"  
+ [8] "has_intercept"     "tau"               "beta"              "REdist"            "t.df"              "X"                 "Rhat.max"         
+[15] "thin"              "call"              "family"            "formula"           "model"             "terms"             "xlevels"          
+[22] "group.factor"      "tau.strata.factor" "data"              "log_offset"        "est_strat"         "draws"             "draws_warmup"     
+[29] "draws_diag"        "draws_warmup_diag" "metadata_mcmc"     "backend"           "fit"               "fit.data"         
+
+$fit$fit_slot_class
+NULL
+
+$fit$stanfit_count
+[1] 0
+
+$fit$extract_dim
+[1] 1000    1   11
+
+$fit$parameter_names
+ [1] "theta[1]"        "theta[2]"        "theta[3]"        "theta[4]"        "theta[5]"        "theta[6]"        "tau[1]"          "beta[1]"        
+ [9] "theta_pred"      "theta_resp_pred" "lp__"           
+
+$fit$metadata_mcmc
+$fit$metadata_mcmc$iter
+[1] 1500
+
+$fit$metadata_mcmc$warmup
+[1] 500
+
+$fit$metadata_mcmc$warmup_saved
+[1] 0
+
+$fit$metadata_mcmc$chains
+[1] 1
+
+$fit$metadata_mcmc$n_save_per_chain
+[1] 1000
+
+$fit$metadata_mcmc$post_warmup_saved
+[1] 1000
+
+$fit$metadata_mcmc$thin_input
+[1] 1
+
+$fit$metadata_mcmc$thin_post
+[1] 1
+
+$fit$metadata_mcmc$save_warmup
+[1] FALSE
+
+
+$fit$backend
+[1] "rstan"
+
+
+$beta
+$beta$mean
+[1] -49.73089494987606
+
+$beta$sd
+[1] 8.5027559395220109
+
+
+$tau
+$tau$mean
+[1] 14.421671891820726
+
+$tau$sd
+[1] 9.4777610668451331
+
+
+$predictive_parameter
+[1] "theta_resp_pred"
+
+$predictive
+$predictive$mean
+[1] -49.064877126898971
+
+$predictive$sd
+[1] 19.819317902876186
+
+
+
+=== crohn weights FALSE ===
+$weights
+NULL
+
+$data
+     study   y                  se   n
+1  Gastr06 -51 10.2297922094560967  74
+2  AIMed07 -49  6.8301246262157287 166
+3   NEJM07 -36  4.8589871472932478 328
+4 Gastr01a -47 19.6773982019981482  20
+5  APhTh04 -90 17.6000000000000014  25
+6 Gastr01b -54 11.5549660916555847  58
+
+$seed
+[1] 36004
+
+$fit
+$fit$class
+[1] "gMAP"
+
+$fit$names
+ [1] "theta.strat"       "theta_resp.strat"  "theta.pooled"      "theta_resp.pooled" "n.tau.strata"      "sigma_ref"         "tau.strata.pred"  
+ [8] "has_intercept"     "tau"               "beta"              "REdist"            "t.df"              "X"                 "Rhat.max"         
+[15] "thin"              "call"              "family"            "formula"           "model"             "terms"             "xlevels"          
+[22] "group.factor"      "tau.strata.factor" "data"              "log_offset"        "est_strat"         "draws"             "draws_warmup"     
+[29] "draws_diag"        "draws_warmup_diag" "metadata_mcmc"     "backend"           "fit"               "fit.data"         
+
+$fit$fit_slot_class
+NULL
+
+$fit$stanfit_count
+[1] 0
+
+$fit$extract_dim
+[1] 1000    1   11
+
+$fit$parameter_names
+ [1] "theta[1]"        "theta[2]"        "theta[3]"        "theta[4]"        "theta[5]"        "theta[6]"        "tau[1]"          "beta[1]"        
+ [9] "theta_pred"      "theta_resp_pred" "lp__"           
+
+$fit$metadata_mcmc
+$fit$metadata_mcmc$iter
+[1] 1500
+
+$fit$metadata_mcmc$warmup
+[1] 500
+
+$fit$metadata_mcmc$warmup_saved
+[1] 0
+
+$fit$metadata_mcmc$chains
+[1] 1
+
+$fit$metadata_mcmc$n_save_per_chain
+[1] 1000
+
+$fit$metadata_mcmc$post_warmup_saved
+[1] 1000
+
+$fit$metadata_mcmc$thin_input
+[1] 1
+
+$fit$metadata_mcmc$thin_post
+[1] 1
+
+$fit$metadata_mcmc$save_warmup
+[1] FALSE
+
+
+$fit$backend
+[1] "rstan"
+
+
+$beta
+$beta$mean
+[1] -49.73089494987606
+
+$beta$sd
+[1] 8.5027559395220109
+
+
+$tau
+$tau$mean
+[1] 14.421671891820726
+
+$tau$sd
+[1] 9.4777610668451331
+
+
+$predictive_parameter
+[1] "theta_resp_pred"
+
+$predictive
+$predictive$mean
+[1] -49.064877126898971
+
+$predictive$sd
+[1] 19.819317902876186
+
+
+
+=== beta_post ===
+[[1]]
+[[1]]$w
+[1] 1
+
+[[1]]$a
+[1] 14
+
+[[1]]$b
+[1] 31
+
+
+
+=== normal_post ===
+[[1]]
+[[1]]$w
+[1] 1
+
+[[1]]$m
+[1] 0.5
+
+[[1]]$s
+[1] 0.70710678118654746
+
+
+
+=== beta_moment ===
+[1] 4.9999999999999982
+
+=== normal_moment ===
+[1] 4
+
+=== beta_post_moment ===
+[1] 44.99999999999995
+
+=== normal_post_moment ===
+[1] 8.0000000000000018
+
+=== beta_robust ===
+[[1]]
+[[1]]$w
+[1] 0.80000000000000004
+
+[[1]]$a
+[1] 10
+
+[[1]]$b
+[1] 30
+
+
+[[2]]
+[[2]]$w
+[1] 0.20000000000000001
+
+[[2]]$a
+[1] 1
+
+[[2]]$b
+[1] 1
+
+
+
+=== normal_robust ===
+[[1]]
+[[1]]$w
+[1] 0.80000000000000004
+
+[[1]]$m
+[1] 0
+
+[[1]]$s
+[1] 1
+
+
+[[2]]
+[[2]]$w
+[1] 0.20000000000000001
+
+[[2]]$m
+[1] 0
+
+[[2]]$s
+[1] 2
+
+
+
+=== beta_single construct ===
+Univariate beta mixture
+Mixture Components:
+  comp1
+w  1   
+a 10   
+b 30   
+
+=== beta_single_morita ===
+[1] 39.990368937358852
+
+=== beta_single_elir ===
+[1] 40.000000000092548
+
+=== beta_single_quantiles ===
+[1] 0.13037679923558729 0.24580106752001279 0.39326154067846764
+
+=== beta_single_summary ===
+$mean
+[1] 0.25
+
+$sd
+[1] 0.067625222600057447
+
+
+=== beta_single class/summary/sigma ===
+$class
+[1] "betaMix" "mix"    
+
+$rows
+[1] "w" "a" "b"
+
+$summary
+[1] " Named num [1:5] 0.25 0.0676 0.1304 0.2458 0.3933"                        " - attr(*, \"names\")= chr [1:5] \"mean\" \"sd\" \" 2.5%\" \"50.0%\" ..."
+
+$sigma
+NULL
+
+
+=== beta_mixture construct ===
+Univariate beta mixture
+Mixture Components:
+  comp1                comp2               
+w  0.69999999999999996  0.29999999999999999
+a 10.00000000000000000  3.00000000000000000
+b 30.00000000000000000  3.00000000000000000
+
+=== beta_mixture_morita ===
+[1] 31.070877001067732
+
+=== beta_mixture_elir ===
+[1] 22.637871660833348
+
+=== beta_mixture_quantiles ===
+[1] 0.13247866024218347 0.27435700535023572 0.77023362321825384
+
+=== beta_mixture_summary ===
+$mean
+[1] 0.32499999999999996
+
+$sd
+[1] 0.16443997453928549
+
+
+=== beta_mixture class/summary/sigma ===
+$class
+[1] "betaMix" "mix"    
+
+$rows
+[1] "w" "a" "b"
+
+$summary
+[1] " Named num [1:5] 0.325 0.164 0.132 0.274 0.77"                            " - attr(*, \"names\")= chr [1:5] \"mean\" \"sd\" \" 2.5%\" \"50.0%\" ..."
+
+$sigma
+NULL
+
+
+=== normal_single construct ===
+Univariate normal mixture
+Reference scale: 2
+Mixture Components:
+  comp1
+w 1    
+m 0    
+s 1    
+
+=== normal_single_morita ===
+[1] 3.96
+
+=== normal_single_elir ===
+[1] 4.0000000000000018
+
+=== normal_single_quantiles ===
+[1] -1.9599639845400538  0.0000000000000000  1.9599639845400536
+
+=== normal_single_summary ===
+$mean
+[1] 0
+
+$sd
+[1] 1
+
+
+=== normal_single class/summary/sigma ===
+$class
+[1] "normMix" "mix"    
+
+$rows
+[1] "w" "m" "s"
+
+$summary
+[1] " Named num [1:5] 0 1 -1.96 0 1.96"                                        " - attr(*, \"names\")= chr [1:5] \"mean\" \"sd\" \" 2.5%\" \"50.0%\" ..."
+
+$sigma
+[1] 2
+
+
+=== normal_mixture construct ===
+Univariate normal mixture
+Reference scale: 2
+Mixture Components:
+  comp1               comp2              
+w 0.80000000000000004 0.20000000000000001
+m 0.00000000000000000 1.00000000000000000
+s 1.00000000000000000 3.00000000000000000
+
+=== normal_mixture_morita ===
+[1] 3.7316815586965468
+
+=== normal_mixture_elir ===
+[1] 2.6145471667132383
+
+=== normal_mixture_quantiles ===
+[1] -2.677177385998007697  0.075893498589222147  4.451300802801656964
+
+=== normal_mixture_summary ===
+$mean
+[1] 0.20000000000000001
+
+$sd
+[1] 1.6613247725836151
+
+
+=== normal_mixture class/summary/sigma ===
+$class
+[1] "normMix" "mix"    
+
+$rows
+[1] "w" "m" "s"
+
+$summary
+[1] " Named num [1:5] 0.2 1.6613 -2.6772 0.0759 4.4513"                        " - attr(*, \"names\")= chr [1:5] \"mean\" \"sd\" \" 2.5%\" \"50.0%\" ..."
+
+$sigma
+[1] 2
+
+
+=== version RBesT ===
+$version
+[1] "1.12-0"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/RBesT"
+
+
+=== version rstan ===
+$version
+[1] "2.32.7"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/rstan"
+
+
+=== version StanHeaders ===
+$version
+[1] "2.39.1"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/StanHeaders"
+
+
+=== version posterior ===
+$version
+[1] "1.7.0"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/posterior"
+
+
+=== version rstantools ===
+$version
+[1] "2.7.1"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/rstantools"
+
+
+=== version RcppParallel ===
+$version
+[1] "6.2.1"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/RcppParallel"
+
+
+=== version BH ===
+$version
+[1] "1.90.0-1"
+
+$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/BH"
+
+
+=== version jsonlite ===
+$version
+[1] "2.0.0"
+
+$path
+[1] "C:/Program Files/R/R-4.6.0/library/jsonlite"
+
+
+=== version metafor ===
+$version
+[1] "5.2-1"
+
+$path
+[1] "C:/Program Files/R/R-4.6.0/library/metafor"
+
+
+=== provenance ===
+$RNGkind
+[1] "Mersenne-Twister" "Inversion"        "Rejection"       
+
+$sessionInfo
+ [1] "R version 4.6.0 (2026-04-24 ucrt)"                                                                                                                      
+ [2] "Platform: x86_64-w64-mingw32/x64"                                                                                                                       
+ [3] "Running under: Windows 11 x64 (build 22631)"                                                                                                            
+ [4] ""                                                                                                                                                       
+ [5] "Matrix products: default"                                                                                                                               
+ [6] "  LAPACK version 3.12.1"                                                                                                                                
+ [7] ""                                                                                                                                                       
+ [8] "locale:"                                                                                                                                                
+ [9] "[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8"                            
+[10] "[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    "                                                                    
+[11] ""                                                                                                                                                       
+[12] "time zone: Europe/London"                                                                                                                               
+[13] "tzcode source: internal"                                                                                                                                
+[14] ""                                                                                                                                                       
+[15] "attached base packages:"                                                                                                                                
+[16] "[1] stats     graphics  grDevices utils     datasets  methods   base     "                                                                              
+[17] ""                                                                                                                                                       
+[18] "other attached packages:"                                                                                                                               
+[19] "[1] RBesT_1.12-0"                                                                                                                                       
+[20] ""                                                                                                                                                       
+[21] "loaded via a namespace (and not attached):"                                                                                                             
+[22] " [1] tensorA_0.36.2.1     generics_0.1.4       lattice_0.22-9       digest_0.6.39        magrittr_2.0.5       grid_4.6.0           RColorBrewer_1.1-3  "
+[23] " [8] mvtnorm_1.4-2        jsonlite_2.0.0       Matrix_1.7-5         pkgbuild_1.4.8       backports_1.5.1      Formula_1.2-6        gridExtra_2.3.1     "
+[24] "[15] QuickJSR_1.11.0      scales_1.4.0         numDeriv_2016.8-1.1  codetools_0.2-20     abind_1.4-8          Rdpack_2.6.6         cli_3.6.6           "
+[25] "[22] rlang_1.3.0          rbibutils_2.4.1      StanHeaders_2.39.1   tools_4.6.0          rstan_2.32.7         inline_0.3.21        parallel_4.6.0      "
+[26] "[29] rstantools_2.7.1     checkmate_2.3.4      metafor_5.2-1        dplyr_1.2.1          ggplot2_4.0.3        mathjaxr_2.0-0       assertthat_0.2.1    "
+[27] "[36] vctrs_0.7.3          posterior_1.7.0      R6_2.6.1             matrixStats_1.5.0    stats4_4.6.0         lifecycle_1.0.5      pkgconfig_2.0.3     "
+[28] "[43] RcppParallel_6.2.1   pillar_1.11.1        gtable_0.3.6         loo_2.10.1           glue_1.8.1           Rcpp_1.1.2           statmod_1.5.2       "
+[29] "[50] tibble_3.3.1         tidyselect_1.2.1     farver_2.1.2         nlme_3.1-169         compiler_4.6.0       S7_0.2.2             metadat_1.6-0       "
+[30] "[57] distributional_0.9.0"                                                                                                                              
+
+$libPaths
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib" "C:/Program Files/R/R-4.6.0/library"   
+
+$packages
+$packages$RBesT
+$packages$RBesT$version
+[1] "1.12-0"
+
+$packages$RBesT$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/RBesT"
+
+
+$packages$rstan
+$packages$rstan$version
+[1] "2.32.7"
+
+$packages$rstan$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/rstan"
+
+
+$packages$StanHeaders
+$packages$StanHeaders$version
+[1] "2.39.1"
+
+$packages$StanHeaders$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/StanHeaders"
+
+
+$packages$posterior
+$packages$posterior$version
+[1] "1.7.0"
+
+$packages$posterior$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/posterior"
+
+
+$packages$rstantools
+$packages$rstantools$version
+[1] "2.7.1"
+
+$packages$rstantools$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/rstantools"
+
+
+$packages$RcppParallel
+$packages$RcppParallel$version
+[1] "6.2.1"
+
+$packages$RcppParallel$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/RcppParallel"
+
+
+$packages$BH
+$packages$BH$version
+[1] "1.90.0-1"
+
+$packages$BH$path
+[1] "C:/Users/User/lanes/p36-mapriors/Rlib/BH"
+
+
+$packages$jsonlite
+$packages$jsonlite$version
+[1] "2.0.0"
+
+$packages$jsonlite$path
+[1] "C:/Program Files/R/R-4.6.0/library/jsonlite"
+
+
+$packages$metafor
+$packages$metafor$version
+[1] "5.2-1"
+
+$packages$metafor$path
+[1] "C:/Program Files/R/R-4.6.0/library/metafor"
+
+
+

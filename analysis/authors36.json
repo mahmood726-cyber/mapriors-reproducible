@@ -1,0 +1,67 @@
+{
+ "people": {
+  "MA": {
+   "name": "Mahmood Ahmad",
+   "affiliations": [
+    "Tahir Heart Institute, Rabwah, Pakistan"
+   ],
+   "orcid": "0000-0001-9107-3704",
+   "series_tier": "lead"
+  },
+  "IA": {
+   "name": "Irfan Ahmad",
+   "affiliations": [
+    "University of East London, London, UK [AUTHOR TO CONFIRM: department]"
+   ],
+   "orcid": null,
+   "series_tier": "T"
+  },
+  "IMM": {
+   "name": "Idah Mokeira Mirera",
+   "affiliations": [
+    "Kenya Methodist University, Meru, Kenya [AUTHOR TO CONFIRM: department/campus]"
+   ],
+   "orcid": null,
+   "series_tier": "P"
+  },
+  "LK": {
+   "name": "Laiba Khan",
+   "affiliations": [
+    "Royal Free Hospital [AUTHOR TO CONFIRM: full affiliation, e.g. department, trust, city]"
+   ],
+   "orcid": null,
+   "series_tier": "P"
+  },
+  "AW": {
+   "name": "Andrew Woo",
+   "affiliations": [
+    "City St George's, University of London, London, UK [AUTHOR TO CONFIRM: school/department]"
+   ],
+   "orcid": null,
+   "series_tier": "corr"
+  }
+ },
+ "paper": {
+  "paper": 36,
+  "pool_id": "mapriors",
+  "title": "Meta-analytic-predictive priors and dynamic borrowing in the browser, validated against RBesT",
+  "dictation": "2026-11-06",
+  "authors": [
+   "MA",
+   "IA",
+   "IMM",
+   "LK",
+   "AW"
+  ],
+  "corresponding": "AW",
+  "clinician": "No",
+  "staff_slot": "[CITY ST GEORGE'S STAFF CO-AUTHOR: TO FIND — add only if City St George's pays this paper's fee]",
+  "credit": {
+   "MA": "Conceptualization, Methodology, Software, Validation, Formal analysis, Writing – original draft, Writing – review & editing.",
+   "AW": "Validation (testing the app), Writing – review & editing (proofreading and checking references). [ASSIGNED: to be done before submission]",
+   "IA": "Validation (testing the app against the paper's worked example), Writing – review & editing (checking references). [ASSIGNED: to be done before submission]",
+   "IMM": "Writing – review & editing (proofreading). [ASSIGNED: to be done before submission]",
+   "LK": "Writing – review & editing (proofreading). [ASSIGNED: to be done before submission]"
+  }
+ }
+}

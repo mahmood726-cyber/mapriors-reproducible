@@ -1,0 +1,51 @@
+{
+  "R": "4.6.0",
+  "packages": [
+    {
+      "package": "RBesT",
+      "version": "1.12-0",
+      "path": "C:/Users/User/lanes/p36-mapriors/Rlib/RBesT"
+    },
+    {
+      "package": "metafor",
+      "version": "5.2-1",
+      "path": "C:/Program Files/R/R-4.6.0/library/metafor"
+    },
+    {
+      "package": "jsonlite",
+      "version": "2.0.0",
+      "path": "C:/Program Files/R/R-4.6.0/library/jsonlite"
+    },
+    {
+      "package": "rstan",
+      "version": "2.32.7",
+      "path": "C:/Users/User/lanes/p36-mapriors/Rlib/rstan"
+    },
+    {
+      "package": "StanHeaders",
+      "version": "2.39.1",
+      "path": "C:/Users/User/lanes/p36-mapriors/Rlib/StanHeaders"
+    },
+    {
+      "package": "posterior",
+      "version": "1.7.0",
+      "path": "C:/Users/User/lanes/p36-mapriors/Rlib/posterior"
+    }
+  ],
+  "manifest_sha256": "cc3d5cec7e525fb9b5c8448058b44de7561ca15bc0ef8deef788fc3e9ba4e950",
+  "smoke_only": false,
+  "cores": 1,
+  "RBesT_MC_options": {
+    "RBesT.MC.chains": 4,
+    "RBesT.MC.iter": 22000,
+    "RBesT.MC.thin": 1,
+    "RBesT.MC.warmup": 2000
+  },
+  "mcmc": {
+    "chains": 4,
+    "warmup": 2000,
+    "iter": 22000,
+    "retained_per_chain": 20000,
+    "thin": 1
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "device_scale": 2,
+  "hidden_items": [],
+  "text": {
+    "metricsGrid": "RBesT-model posterior: beta ~ N(0, 2?); tau ~ HalfNormal(1). Vague weight 0.2.\n\nDistribution (response scale)\tMean\tSD\tLower\tUpper\nPredictive (quadrature)\t0.258278\t0.0874142\t0.110851\t0.471436\nMAP mixture\t0.258326\t0.0874839\t0.110866\t0.469616\nRobust mixture\t0.306661\t0.179261\t0.0850661\t0.875146\n\nQuadrature row: 95% interval; mixture rows: 95% intervals. beta posterior mean / SD: -1.10371 / 0.189341; tau mean / median: 0.379461 / 0.352858. Quadrature converged at order 256 (change 3.0189184485607257e-12).",
+    "densityLegend": "Blue: fitted MAP (3 components); orange: robust mixture. Response scale.",
+    "essContent": "Mixture\tMoment\tMorita*\tELIR*\nMAP\t24.0337\t87.2984\t36.6550\nRobust\t5.61658\t74.5195\t25.7632\n\n* Morita (s = 100) and ELIR follow the RBesT 1.12-0 ess() definitions. Moment ESS drives the supplementary sample-size calculation.",
+    "interpContent": "MAP mixture: [{\"w\":0.5823728851472567,\"a\":6.589224580876047,\"b\":19.30662886491931},{\"w\":0.31761933907517154,\"a\":35.7797796213612,\"b\":109.03779922685852},{\"w\":0.10000777577757168,\"a\":2.1737563784227776,\"b\":4.6911969923451675}]\n\nRobust mixture: [{\"w\":0.4658983081178054,\"a\":6.589224580876047,\"b\":19.30662886491931},{\"w\":0.25409547126013726,\"a\":35.7797796213612,\"b\":109.03779922685852},{\"w\":0.08000622062205735,\"a\":2.1737563784227776,\"b\":4.6911969923451675},{\"w\":0.2,\"a\":1,\"b\":1}]\n\nThe remaining comparison, power-prior, commensurate-prior, conflict, animation and operating-characteristic tools retain their quick normal approximations. They are exploratory and are not RBesT gMAP/postmix results."
+  },
+  "clips": {
+    "Figure1A": {
+      "x": 112,
+      "y": 83,
+      "width": 1161,
+      "height": 1187,
+      "scale": 1
+    },
+    "Figure1B": {
+      "x": 112,
+      "y": 1291,
+      "width": 1161,
+      "height": 1811,
+      "scale": 1
+    }
+  },
+  "schema_version": 1,
+  "captured_at": "2026-10-31T13:35:40.952Z",
+  "page": "allmeta/mapriors/index.html",
+  "page_sha256": "e6e0148e64b492b565c1727fcdafa22e7adc90d4275e32bbaabb1edc17bf6137",
+  "reference_sha256": "00931c11e90c22df2a2624cadc87c9deb517a4a8609bc7bd15ff94382331b144",
+  "edge_version": {
+    "protocolVersion": "1.3",
+    "product": "Edg/155.0.4283.62",
+    "revision": "@aa3a7406ba8c53a83536df539f07124d73c899bd",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0",
+    "jsVersion": "15.5.9.7"
+  },
+  "data": [
+    {
+      "trial": "AS study 1",
+      "events": 23,
+      "n": 107
+    },
+    {
+      "trial": "AS study 2",
+      "events": 12,
+      "n": 44
+    },
+    {
+      "trial": "AS study 3",
+      "events": 19,
+      "n": 51
+    },
+    {
+      "trial": "AS study 4",
+      "events": 9,
+      "n": 39
+    },
+    {
+      "trial": "AS study 5",
+      "events": 39,
+      "n": 139
+    },
+    {
+      "trial": "AS study 6",
+      "events": 6,
+      "n": 20
+    },
+    {
+      "trial": "AS study 7",
+      "events": 9,
+      "n": 78
+    },
+    {
+      "trial": "AS study 8",
+      "events": 10,
+      "n": 35
+    }
+  ],
+  "settings": {
+    "endpoint": "binary",
+    "tau_scale": 1,
+    "beta_mean": 0,
+    "beta_sd": 2,
+    "vague_weight": 0.2,
+    "confidence": 0.95
+  },
+  "png_sha256": {
+    "Figure1A": "c8da5b2bfad09a4bf6188706867d44d8a594c51aae4b634c62219085447b9578",
+    "Figure1B": "9a77cf0116cf3f2f33bcffc0a5aed9bdf28661a24a8d310458fb988007df8b05"
+  }
+}

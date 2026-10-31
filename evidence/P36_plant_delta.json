@@ -1,0 +1,70 @@
+{
+ "PD1": {
+  "target_check": "A2.MAP.density[5]",
+  "baseline_passed": 27098,
+  "baseline_total": 28874,
+  "plant_passed": 27097,
+  "plant_total": 28874,
+  "n_flipped_pass_to_fail": 1,
+  "n_flipped_fail_to_pass": 0,
+  "target_flipped": true,
+  "non_target_flips_outside_planted_config": [],
+  "target_rows": [
+   {
+    "config": "AS",
+    "scope": "A",
+    "quantity": "A2.MAP.density[5]",
+    "app": "5.984181363544024",
+    "R": "5.98418130370208",
+    "mcse": "",
+    "tolerance": "5.984181303702081e-9",
+    "diff": "5.9841943844674e-8",
+    "pass": "false",
+    "baseline_pass": "true"
+   }
+  ],
+  "detected": true,
+  "index": 5,
+  "original_value": 5.984181303702211,
+  "perturbed_value": 5.984181363544024
+ },
+ "PD2": {
+  "target_check": "Gate.configuration",
+  "baseline_passed": 27098,
+  "baseline_total": 28874,
+  "plant_passed": 26758,
+  "plant_total": 28874,
+  "n_flipped_pass_to_fail": 340,
+  "n_flipped_fail_to_pass": 0,
+  "target_flipped": true,
+  "non_target_flips_outside_planted_config": [],
+  "target_rows": [
+   {
+    "config": "bin_k3_p0.20_s0.3",
+    "scope": "A",
+    "quantity": "Gate.configuration",
+    "app": "0",
+    "R": "1",
+    "mcse": "",
+    "tolerance": "0",
+    "diff": "1",
+    "pass": "false",
+    "baseline_pass": "true"
+   }
+  ],
+  "detected": true
+ },
+ "PD3": {
+  "target_check": "B1.predictive.mean",
+  "baseline_passed": 27098,
+  "baseline_total": 28874,
+  "plant_passed": 27098,
+  "plant_total": 28874,
+  "n_flipped_pass_to_fail": 0,
+  "n_flipped_fail_to_pass": 0,
+  "target_flipped": false,
+  "non_target_flips_outside_planted_config": [],
+  "target_rows": [],
+  "detected": false
+ }
+}

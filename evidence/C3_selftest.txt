@@ -1,0 +1,18 @@
+COMMAND: node --max-old-space-size=128 validation/gate/selftest.js
+CWD: C:\Users\User\lanes\p36-mapriors
+EXIT: 0
+PASS identical 3-config pair passes
+PASS PREREG max(1,abs(R)): 2e-9 relative change at 1e-9 PASSES
+PASS 2e-9 absolute change at 1e-9 fails
+PASS missing quantity fails
+PASS NaN fails
+PASS dropped configuration fails
+PASS B1 3.9 MCSE passes
+PASS B1 4.1 MCSE fails
+PASS production requires 85, never fixture override
+PASS oracle failures counted separately
+PASS missing reference quantity cannot remove check
+PASS negative/missing MCSE fails
+PASS B2 boundaries
+PASS all A1 and A2 preregistered tolerance boundaries
+SELFTEST 14/14 PASS; requested tiny-relative failure conflicts with binding PREREG and is not asserted.

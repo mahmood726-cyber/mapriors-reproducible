@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this archive when using the validation tooling."
+type: software
+title: "Meta-analytic-predictive priors and dynamic borrowing in the browser, validated against RBesT"
+version: "<ALLMETA_RELEASE>"
+doi: "<ALLMETA_RELEASE_DOI>"
+license: MIT
+authors:
+  - name: "Mahmood Ahmad"
+    orcid: "https://orcid.org/0000-0001-9107-3704"
+  - name: "Irfan Ahmad"
+  - name: "Idah Mokeira Mirera"
+  - name: "Laiba Khan"
+  - name: "Andrew Woo"

@@ -1,0 +1,91 @@
+{
+  "id": "cont_k2_m5_s0.0",
+  "status": "ORACLE_FAILURE",
+  "configuration_sha256": "ae2f464d092fa7b1d9905ddd82eb38ea42ac0e5458ad9dba0fe4c82a0c83f75f",
+  "data": [
+    {
+      "y": 5,
+      "se": 0.14142135623731,
+      "n": 50,
+      "study": 1
+    },
+    {
+      "y": 5,
+      "se": 0.14142135623731,
+      "n": 50,
+      "study": 2
+    }
+  ],
+  "data_derivation": null,
+  "predictive_source": "stan theta_resp_pred",
+  "A1": {
+    "applicable": true,
+    "yi": [5, 5],
+    "vi": [0.02, 0.02],
+    "mu": 5,
+    "se": 0.1,
+    "tau2": 0,
+    "QE": 0
+  },
+  "diagnostics": {
+    "rhat": {
+      "beta": 1.00003460672672,
+      "tau": 1.00014318555287,
+      "predictive": 1.0000458170182
+    },
+    "divergences": 2,
+    "divergences_by_chain": [2, 0, 0, 0],
+    "retained_per_chain": 20000,
+    "chains": 4,
+    "predictive_source": "stan theta_resp_pred",
+    "predictive_parameters": ["theta_pred", "theta_resp_pred"],
+    "oracle_ok": false
+  },
+  "B1": {
+    "predictive": {
+      "mean": {
+        "value": 4.99798757751057,
+        "mcse": 0.00153453488194971
+      },
+      "sd": {
+        "value": 0.427656692680373,
+        "mcse": 0.00260445434391761
+      },
+      "q2.5": {
+        "value": 4.0831844687662,
+        "mcse": 0.00962263659900708
+      },
+      "q50": {
+        "value": 4.9983832620627,
+        "mcse": 0.000956538249305083
+      },
+      "q97.5": {
+        "value": 5.91226076213695,
+        "mcse": 0.00837052104326119
+      }
+    },
+    "tau": {
+      "mean": {
+        "value": 0.245916131311876,
+        "mcse": 0.000932318391306734
+      },
+      "median": {
+        "value": 0.175185089939716,
+        "mcse": 0.00109015630106631
+      }
+    },
+    "beta": {
+      "mean": {
+        "value": 4.99686713321564,
+        "mcse": 0.000953393364819771
+      },
+      "sd": {
+        "value": 0.260438442762086,
+        "mcse": 0.00155016452487108
+      }
+    }
+  },
+  "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+  "warnings": ["There were 2 divergent transitions after warmup. See\nhttps://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup\nto find out why this is a problem and how to eliminate them.", "Examine the pairs() plot to diagnose sampling problems\n", "In total 2 divergent transitions occured during the sampling phase.\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\noptions(RBesT.MC.control=list(adapt_delta=0.99))"],
+  "runtime_seconds": 10.1400000000001
+}

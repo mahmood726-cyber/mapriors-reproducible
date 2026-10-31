@@ -1,0 +1,4602 @@
+{
+  "schema_version": 1,
+  "count": 85,
+  "canonicalization": "UTF-8 Python json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True,allow_nan=False); configuration hash excludes its sha256; list hash includes configuration hashes; indices are 1-based",
+  "sha256": "cc3d5cec7e525fb9b5c8448058b44de7561ca15bc0ef8deef788fc3e9ba4e950",
+  "configurations": [
+    {
+      "id": "AS",
+      "family": "binary",
+      "source": "2a",
+      "data": null,
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 1,
+      "seed": 36001,
+      "dataset": "AS",
+      "sha256": "35ef7fe9ae104216c8b18b9a3a9c96fb9d31c16b37b80ebdad4733c512284447"
+    },
+    {
+      "id": "colitis",
+      "family": "binary",
+      "source": "2a",
+      "data": null,
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 2,
+      "seed": 36002,
+      "dataset": "colitis",
+      "sha256": "d49c0294f93cda88a98237ab4e71a9716e1ea0b5264a002409b7c2ff44897d4e"
+    },
+    {
+      "id": "transplant",
+      "family": "binary",
+      "source": "2a",
+      "data": null,
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 3,
+      "seed": 36003,
+      "dataset": "transplant",
+      "sha256": "8694b3aa6768d89dd69617437cf4c42225ba97bfb12c65ad66d5bae55b44fa02"
+    },
+    {
+      "id": "crohn",
+      "family": "continuous",
+      "source": "2a",
+      "data": null,
+      "sigma": 88,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 44.0
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 88
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 4,
+      "seed": 36004,
+      "dataset": "crohn",
+      "sha256": "2859bc4e4510eb17b4ddaac09f9365be43e9f81606a4f0a690280f37420367bd"
+    },
+    {
+      "id": "bin_k1_p0.05_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 5,
+      "seed": 36005,
+      "generator": {
+        "k": 1,
+        "p0": 0.05,
+        "s": 0
+      },
+      "sha256": "d65a41710aa6c3fefc7a00839cad84602a6995dd58ac40ce046fbb56bb448e15"
+    },
+    {
+      "id": "bin_k1_p0.05_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 6,
+      "seed": 36006,
+      "generator": {
+        "k": 1,
+        "p0": 0.05,
+        "s": 0.3
+      },
+      "sha256": "de1648b2ccf7c8d0dc3deea237b28d95889f4cdeaf39bc31e4437ad789aeac44"
+    },
+    {
+      "id": "bin_k1_p0.05_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 7,
+      "seed": 36007,
+      "generator": {
+        "k": 1,
+        "p0": 0.05,
+        "s": 1.5
+      },
+      "sha256": "80c179bf95da38deb3631be23e76e4145f89259a48f0977888aac4c662acdd76"
+    },
+    {
+      "id": "bin_k1_p0.20_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 8,
+      "seed": 36008,
+      "generator": {
+        "k": 1,
+        "p0": 0.2,
+        "s": 0
+      },
+      "sha256": "b7bf185d65ea9c89f08a6c4e49ffd017a2cab6254d34f964ed628b058b034adc"
+    },
+    {
+      "id": "bin_k1_p0.20_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 9,
+      "seed": 36009,
+      "generator": {
+        "k": 1,
+        "p0": 0.2,
+        "s": 0.3
+      },
+      "sha256": "104ba9236185d3b81b3d095b81cb5b6cd271857ed86ba7968217a860c90a7fc1"
+    },
+    {
+      "id": "bin_k1_p0.20_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 10,
+      "seed": 36010,
+      "generator": {
+        "k": 1,
+        "p0": 0.2,
+        "s": 1.5
+      },
+      "sha256": "ff612ee054d2f885b3043aec143d5ce24454986ab0721c7fd8ce4ce15d8db73d"
+    },
+    {
+      "id": "bin_k1_p0.50_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 11,
+      "seed": 36011,
+      "generator": {
+        "k": 1,
+        "p0": 0.5,
+        "s": 0
+      },
+      "sha256": "89a261184a3146a034135a8ac0e197ae4761b033a92aa2a7da53b1d2e504b86a"
+    },
+    {
+      "id": "bin_k1_p0.50_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 12,
+      "seed": 36012,
+      "generator": {
+        "k": 1,
+        "p0": 0.5,
+        "s": 0.3
+      },
+      "sha256": "e1fd5b9363202fdc6c8e7a7511c7c70250f6983e349ea12a632f872d37be64fd"
+    },
+    {
+      "id": "bin_k1_p0.50_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50
+        ],
+        "n": [
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 13,
+      "seed": 36013,
+      "generator": {
+        "k": 1,
+        "p0": 0.5,
+        "s": 1.5
+      },
+      "sha256": "3a2296034505306ffd73161f5042572d1ab79ec05524b5eb2e70297765cb07f8"
+    },
+    {
+      "id": "bin_k2_p0.05_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5,
+          5
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 14,
+      "seed": 36014,
+      "generator": {
+        "k": 2,
+        "p0": 0.05,
+        "s": 0
+      },
+      "sha256": "6292e5b3d891a3bf73d06491245fa643d7b4e864422a9d8ac6ccebdf1d28e974"
+    },
+    {
+      "id": "bin_k2_p0.05_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          4,
+          6
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 15,
+      "seed": 36015,
+      "generator": {
+        "k": 2,
+        "p0": 0.05,
+        "s": 0.3
+      },
+      "sha256": "beebf8ed0ac4f859f55efc455b417a08b780287db351149f4422ae5e8430c46d"
+    },
+    {
+      "id": "bin_k2_p0.05_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          2,
+          13
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 16,
+      "seed": 36016,
+      "generator": {
+        "k": 2,
+        "p0": 0.05,
+        "s": 1.5
+      },
+      "sha256": "6147220afa91e53e00d7a8b4fccae22ce58cf1b6076dfec3b9db3331b5ae2f9d"
+    },
+    {
+      "id": "bin_k2_p0.20_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20,
+          20
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 17,
+      "seed": 36017,
+      "generator": {
+        "k": 2,
+        "p0": 0.2,
+        "s": 0
+      },
+      "sha256": "d378290f95da3fe60f5870d13d9df51dc3ee5f2659f9a3f0338f75e8a07bf5ea"
+    },
+    {
+      "id": "bin_k2_p0.20_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          17,
+          23
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 18,
+      "seed": 36018,
+      "generator": {
+        "k": 2,
+        "p0": 0.2,
+        "s": 0.3
+      },
+      "sha256": "1c93d29be6370c2a84cbe136d918bf778947c35aebef9b82a449070bbcf832db"
+    },
+    {
+      "id": "bin_k2_p0.20_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          8,
+          41
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 19,
+      "seed": 36019,
+      "generator": {
+        "k": 2,
+        "p0": 0.2,
+        "s": 1.5
+      },
+      "sha256": "650338d38d9d4ec79c81be1d11f3b76bf0d4f682015c64277fe211c9b08c4223"
+    },
+    {
+      "id": "bin_k2_p0.50_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50,
+          50
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 20,
+      "seed": 36020,
+      "generator": {
+        "k": 2,
+        "p0": 0.5,
+        "s": 0
+      },
+      "sha256": "b0a5bb7aecf5df8b82e2957f57311d693f620efebaa22203b1346f23afe4a53c"
+    },
+    {
+      "id": "bin_k2_p0.50_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          45,
+          55
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 21,
+      "seed": 36021,
+      "generator": {
+        "k": 2,
+        "p0": 0.5,
+        "s": 0.3
+      },
+      "sha256": "c81bdb83e9090654d021220f16c9bddc1f5a3f749f1f37113be5837908ab3087"
+    },
+    {
+      "id": "bin_k2_p0.50_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          27,
+          73
+        ],
+        "n": [
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 22,
+      "seed": 36022,
+      "generator": {
+        "k": 2,
+        "p0": 0.5,
+        "s": 1.5
+      },
+      "sha256": "d3fc815f8a15cbeaf660a710d38413577f4d79ccddef0affc1d140f3d30084c8"
+    },
+    {
+      "id": "bin_k3_p0.05_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5,
+          5,
+          5
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 23,
+      "seed": 36023,
+      "generator": {
+        "k": 3,
+        "p0": 0.05,
+        "s": 0
+      },
+      "sha256": "47ba8c63fa3e2ad19bb101fa4fd6d0ff5e37fcd26ee23d517e65ba2366fa701c"
+    },
+    {
+      "id": "bin_k3_p0.05_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          4,
+          5,
+          7
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 24,
+      "seed": 36024,
+      "generator": {
+        "k": 3,
+        "p0": 0.05,
+        "s": 0.3
+      },
+      "sha256": "06663d777cb8924c1ae543b6407a0bc5ebec5766d200e07d558f04585ea1df4d"
+    },
+    {
+      "id": "bin_k3_p0.05_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          1,
+          5,
+          18
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 25,
+      "seed": 36025,
+      "generator": {
+        "k": 3,
+        "p0": 0.05,
+        "s": 1.5
+      },
+      "sha256": "3a7fc07857c962bc772c6137b0bb62c9cbc7e09db8ce488027f04e54585e11b9"
+    },
+    {
+      "id": "bin_k3_p0.20_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20,
+          20,
+          20
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 26,
+      "seed": 36026,
+      "generator": {
+        "k": 3,
+        "p0": 0.2,
+        "s": 0
+      },
+      "sha256": "7b863b0854d07d2607593183282d37b280d12f29caa141d712bffcffb5a7e34c"
+    },
+    {
+      "id": "bin_k3_p0.20_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          16,
+          20,
+          25
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 27,
+      "seed": 36027,
+      "generator": {
+        "k": 3,
+        "p0": 0.2,
+        "s": 0.3
+      },
+      "sha256": "cdd4d1e4925f49f1e30324bb1f087c62491fb66d60e1a790558f044d1cc8647d"
+    },
+    {
+      "id": "bin_k3_p0.20_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          6,
+          20,
+          52
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 28,
+      "seed": 36028,
+      "generator": {
+        "k": 3,
+        "p0": 0.2,
+        "s": 1.5
+      },
+      "sha256": "861ec3b61d88037fa3a99af8b89a0a79f011635ad914a97d92ae74d27a78809f"
+    },
+    {
+      "id": "bin_k3_p0.50_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50,
+          50,
+          50
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 29,
+      "seed": 36029,
+      "generator": {
+        "k": 3,
+        "p0": 0.5,
+        "s": 0
+      },
+      "sha256": "6ca4b380ef98030eda7b7a9a89a48db2648247af6ca2dd8e05a5e326632fac73"
+    },
+    {
+      "id": "bin_k3_p0.50_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          43,
+          50,
+          57
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 30,
+      "seed": 36030,
+      "generator": {
+        "k": 3,
+        "p0": 0.5,
+        "s": 0.3
+      },
+      "sha256": "58d700fe5119babf26d99222304806d38ff3d2f3c1103f6762f5f687de384c72"
+    },
+    {
+      "id": "bin_k3_p0.50_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          19,
+          50,
+          81
+        ],
+        "n": [
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 31,
+      "seed": 36031,
+      "generator": {
+        "k": 3,
+        "p0": 0.5,
+        "s": 1.5
+      },
+      "sha256": "68ebec1ceabd8c355f4b0278a781294c0b3102a54b77feb6cacdac474d3fdc65"
+    },
+    {
+      "id": "bin_k5_p0.05_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 32,
+      "seed": 36032,
+      "generator": {
+        "k": 5,
+        "p0": 0.05,
+        "s": 0
+      },
+      "sha256": "5a536b64afba010d02c781253d65819a2dea66d91bff59e4023849520d8d0a54"
+    },
+    {
+      "id": "bin_k5_p0.05_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 33,
+      "seed": 36033,
+      "generator": {
+        "k": 5,
+        "p0": 0.05,
+        "s": 0.3
+      },
+      "sha256": "b12c2e8c44679519be22414087910b476e94e725032f373bf1ed3b36d43eb864"
+    },
+    {
+      "id": "bin_k5_p0.05_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          1,
+          2,
+          5,
+          10,
+          26
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 34,
+      "seed": 36034,
+      "generator": {
+        "k": 5,
+        "p0": 0.05,
+        "s": 1.5
+      },
+      "sha256": "98a40a351afd9fecb91a7d64a14c26348d3914f7a585d0df37c2fb78fc6330b1"
+    },
+    {
+      "id": "bin_k5_p0.20_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 35,
+      "seed": 36035,
+      "generator": {
+        "k": 5,
+        "p0": 0.2,
+        "s": 0
+      },
+      "sha256": "ee41ad74fdf29da37f54018db10f89e413212df2836fc6818cd8d0a26dbb532b"
+    },
+    {
+      "id": "bin_k5_p0.20_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          15,
+          18,
+          20,
+          23,
+          27
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 36,
+      "seed": 36036,
+      "generator": {
+        "k": 5,
+        "p0": 0.2,
+        "s": 0.3
+      },
+      "sha256": "561202f19f5f67720c399e7f369e5dd6f4090c9061ce966047e18ad5f66fbe22"
+    },
+    {
+      "id": "bin_k5_p0.20_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          4,
+          10,
+          20,
+          35,
+          63
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 37,
+      "seed": 36037,
+      "generator": {
+        "k": 5,
+        "p0": 0.2,
+        "s": 1.5
+      },
+      "sha256": "5903c03586f32ae26970a22db5fc7eb1a0e6ea7e4d709cc5c10767818d30e394"
+    },
+    {
+      "id": "bin_k5_p0.50_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 38,
+      "seed": 36038,
+      "generator": {
+        "k": 5,
+        "p0": 0.5,
+        "s": 0
+      },
+      "sha256": "a3f076f74fb24bdaa9e949cff52d089f6d2954addd6f26c8fe92666279d75ee8"
+    },
+    {
+      "id": "bin_k5_p0.50_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          41,
+          46,
+          50,
+          54,
+          59
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 39,
+      "seed": 36039,
+      "generator": {
+        "k": 5,
+        "p0": 0.5,
+        "s": 0.3
+      },
+      "sha256": "39ce9acb9896fa2a159669d47ea553ad7d637097964fcf501a8d44332c8c3ce8"
+    },
+    {
+      "id": "bin_k5_p0.50_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          13,
+          31,
+          50,
+          69,
+          87
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 40,
+      "seed": 36040,
+      "generator": {
+        "k": 5,
+        "p0": 0.5,
+        "s": 1.5
+      },
+      "sha256": "86677b1033fe4280bfa91e595e3e5ff7d6840cc19517537f5e081c67c6525d87"
+    },
+    {
+      "id": "bin_k10_p0.05_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 41,
+      "seed": 36041,
+      "generator": {
+        "k": 10,
+        "p0": 0.05,
+        "s": 0
+      },
+      "sha256": "764741770aeddbdecc7814361e3ca5a16d3b254247bfb3846edf731e1859bd1a"
+    },
+    {
+      "id": "bin_k10_p0.05_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          8
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 42,
+      "seed": 36042,
+      "generator": {
+        "k": 10,
+        "p0": 0.05,
+        "s": 0.3
+      },
+      "sha256": "5aa0227feb748ff249f62b40c8f1872a204f288dd74453b15695599d758a1266"
+    },
+    {
+      "id": "bin_k10_p0.05_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          9,
+          13,
+          20,
+          38
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 43,
+      "seed": 36043,
+      "generator": {
+        "k": 10,
+        "p0": 0.05,
+        "s": 1.5
+      },
+      "sha256": "3af185f732755ab8a35d34dd5fe02ec2972441557a91af735e1ec6f774c3c4fe"
+    },
+    {
+      "id": "bin_k10_p0.20_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 44,
+      "seed": 36044,
+      "generator": {
+        "k": 10,
+        "p0": 0.2,
+        "s": 0
+      },
+      "sha256": "87b720ae3d86e5e4cedd6c0e4e34d8657a60271a549a9ba8718097dd6be14e8f"
+    },
+    {
+      "id": "bin_k10_p0.20_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          13,
+          15,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          25,
+          29
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 45,
+      "seed": 36045,
+      "generator": {
+        "k": 10,
+        "p0": 0.2,
+        "s": 0.3
+      },
+      "sha256": "c017aaa5f1affa9cd8a9c70ec8b9c1fc16b04d1ab992ca4962d61cb8e0705717"
+    },
+    {
+      "id": "bin_k10_p0.20_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          2,
+          5,
+          8,
+          12,
+          17,
+          23,
+          31,
+          41,
+          54,
+          75
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 46,
+      "seed": 36046,
+      "generator": {
+        "k": 10,
+        "p0": 0.2,
+        "s": 1.5
+      },
+      "sha256": "fc138f9d3ef46786bd3e152676943771677c0e87f3d9410eb3d21d795db063f8"
+    },
+    {
+      "id": "bin_k10_p0.50_s0.0",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 47,
+      "seed": 36047,
+      "generator": {
+        "k": 10,
+        "p0": 0.5,
+        "s": 0
+      },
+      "sha256": "9411512eccd1a2cfac4476b3e6d59db7d177fa82c8b46c57ce470446cd740b62"
+    },
+    {
+      "id": "bin_k10_p0.50_s0.3",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          38,
+          42,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          58,
+          62
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 48,
+      "seed": 36048,
+      "generator": {
+        "k": 10,
+        "p0": 0.5,
+        "s": 0.3
+      },
+      "sha256": "097616f620492a89b5a5d810a2a0dbc730001f6d2ce9e7a8ccb8711d6df74130"
+    },
+    {
+      "id": "bin_k10_p0.50_s1.5",
+      "family": "binary",
+      "source": "2b",
+      "data": {
+        "r": [
+          8,
+          17,
+          27,
+          36,
+          45,
+          55,
+          64,
+          73,
+          83,
+          92
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 49,
+      "seed": 36049,
+      "generator": {
+        "k": 10,
+        "p0": 0.5,
+        "s": 1.5
+      },
+      "sha256": "990e11c7c578a408009ddd15ae9d9161081f5580d14a13e485c0eda27665f5cc"
+    },
+    {
+      "id": "cont_k1_m0_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0
+        ],
+        "se": [
+          0.1414213562373095
+        ],
+        "n": [
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 50,
+      "seed": 36050,
+      "generator": {
+        "k": 1,
+        "m0": 0,
+        "s": 0
+      },
+      "sha256": "5e3551398ca2dbdb9805f9fcc2b34fb6f2b47ff1bc8f7aeb07f6a852980512e9"
+    },
+    {
+      "id": "cont_k1_m0_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0
+        ],
+        "se": [
+          0.1414213562373095
+        ],
+        "n": [
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 51,
+      "seed": 36051,
+      "generator": {
+        "k": 1,
+        "m0": 0,
+        "s": 0.2
+      },
+      "sha256": "8721b57864ca673f97e26661a33aab3eb1f0aa4be7888f700f4cab4e16bd8093"
+    },
+    {
+      "id": "cont_k1_m0_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0
+        ],
+        "se": [
+          0.1414213562373095
+        ],
+        "n": [
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 52,
+      "seed": 36052,
+      "generator": {
+        "k": 1,
+        "m0": 0,
+        "s": 1.0
+      },
+      "sha256": "08462e0e849dc284f73ff7fe40fda160557f54a6a8bef955b891412c2e4d7f28"
+    },
+    {
+      "id": "cont_k1_m5_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0
+        ],
+        "se": [
+          0.1414213562373095
+        ],
+        "n": [
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 53,
+      "seed": 36053,
+      "generator": {
+        "k": 1,
+        "m0": 5,
+        "s": 0
+      },
+      "sha256": "784b3b24122c7bb079d37e485a57e8ead6aae086d26e4507cb6cd26ce110e2f6"
+    },
+    {
+      "id": "cont_k1_m5_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0
+        ],
+        "se": [
+          0.1414213562373095
+        ],
+        "n": [
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 54,
+      "seed": 36054,
+      "generator": {
+        "k": 1,
+        "m0": 5,
+        "s": 0.2
+      },
+      "sha256": "95572e35a518cae64d2bd20d51810a96feac1874d2832984ddd4700039e79512"
+    },
+    {
+      "id": "cont_k1_m5_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0
+        ],
+        "se": [
+          0.1414213562373095
+        ],
+        "n": [
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 55,
+      "seed": 36055,
+      "generator": {
+        "k": 1,
+        "m0": 5,
+        "s": 1.0
+      },
+      "sha256": "4e45c6d4062a4629858a91bbcedfec9e5caae1ded4064822a95913c794cc00a3"
+    },
+    {
+      "id": "cont_k2_m0_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0,
+          0.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 56,
+      "seed": 36056,
+      "generator": {
+        "k": 2,
+        "m0": 0,
+        "s": 0
+      },
+      "sha256": "024018211223e9438e9463202b66c785e70a8372a031b0cb834c112ad68c5e4a"
+    },
+    {
+      "id": "cont_k2_m0_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -0.13489795003921634,
+          0.13489795003921634
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 57,
+      "seed": 36057,
+      "generator": {
+        "k": 2,
+        "m0": 0,
+        "s": 0.2
+      },
+      "sha256": "9dbb5a322c84ce6fd0b8076989457a63e71af1ee86004bc80d47fa06defbd225"
+    },
+    {
+      "id": "cont_k2_m0_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -0.6744897501960817,
+          0.6744897501960817
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 58,
+      "seed": 36058,
+      "generator": {
+        "k": 2,
+        "m0": 0,
+        "s": 1.0
+      },
+      "sha256": "a222610fc204d8cdb2f5c671bb071031a59ff7116f87761ce50a476feca12924"
+    },
+    {
+      "id": "cont_k2_m5_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0,
+          5.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 59,
+      "seed": 36059,
+      "generator": {
+        "k": 2,
+        "m0": 5,
+        "s": 0
+      },
+      "sha256": "ae2f464d092fa7b1d9905ddd82eb38ea42ac0e5458ad9dba0fe4c82a0c83f75f"
+    },
+    {
+      "id": "cont_k2_m5_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          4.865102049960783,
+          5.134897950039217
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 60,
+      "seed": 36060,
+      "generator": {
+        "k": 2,
+        "m0": 5,
+        "s": 0.2
+      },
+      "sha256": "3ce640cc6242375e422ebb8bba0efd3a4e54927e4754d61dce8e329762288f95"
+    },
+    {
+      "id": "cont_k2_m5_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          4.325510249803918,
+          5.674489750196082
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 61,
+      "seed": 36061,
+      "generator": {
+        "k": 2,
+        "m0": 5,
+        "s": 1.0
+      },
+      "sha256": "386ad9a285fa0845ca2e8aceaa3c51c8d00943e57e5816077df59ac30290b1a4"
+    },
+    {
+      "id": "cont_k3_m0_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 62,
+      "seed": 36062,
+      "generator": {
+        "k": 3,
+        "m0": 0,
+        "s": 0
+      },
+      "sha256": "9bd80f5b55cd94e8eab0405ac785e4a27356074b76e8a5aa14896f5f8003e9cd"
+    },
+    {
+      "id": "cont_k3_m0_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -0.1934843132203403,
+          0.0,
+          0.1934843132203403
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 63,
+      "seed": 36063,
+      "generator": {
+        "k": 3,
+        "m0": 0,
+        "s": 0.2
+      },
+      "sha256": "9c002406e185b1dd4bab19de0e2a4da5a2f04e54ae7d96a2db0c97ef1a167607"
+    },
+    {
+      "id": "cont_k3_m0_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -0.9674215661017014,
+          0.0,
+          0.9674215661017014
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 64,
+      "seed": 36064,
+      "generator": {
+        "k": 3,
+        "m0": 0,
+        "s": 1.0
+      },
+      "sha256": "454fe04f6711e6b6aff90d3549eaaa9bcb5dfb3b5a5d076fa3ac4f75323584d6"
+    },
+    {
+      "id": "cont_k3_m5_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 65,
+      "seed": 36065,
+      "generator": {
+        "k": 3,
+        "m0": 5,
+        "s": 0
+      },
+      "sha256": "46f8f59577272355780a08a664f4349ea964ee29dbdcac639a32490571d9c8cc"
+    },
+    {
+      "id": "cont_k3_m5_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          4.80651568677966,
+          5.0,
+          5.19348431322034
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 66,
+      "seed": 36066,
+      "generator": {
+        "k": 3,
+        "m0": 5,
+        "s": 0.2
+      },
+      "sha256": "a0056440cbb30c491c2d080765982fd9f630e3c5004d21d31f30c5d11589d903"
+    },
+    {
+      "id": "cont_k3_m5_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          4.032578433898299,
+          5.0,
+          5.967421566101701
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 67,
+      "seed": 36067,
+      "generator": {
+        "k": 3,
+        "m0": 5,
+        "s": 1.0
+      },
+      "sha256": "74b237bc10577765119433f81cb9272dbc2538f942b20f2fad666f000bed8028"
+    },
+    {
+      "id": "cont_k5_m0_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 68,
+      "seed": 36068,
+      "generator": {
+        "k": 5,
+        "m0": 0,
+        "s": 0
+      },
+      "sha256": "787e551c2f4b36093ee9eb839c5f30130b76eb6338a01327252bfb58d5678e15"
+    },
+    {
+      "id": "cont_k5_m0_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -0.25631031310892016,
+          -0.10488010254160814,
+          0.0,
+          0.10488010254160814,
+          0.25631031310892016
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 69,
+      "seed": 36069,
+      "generator": {
+        "k": 5,
+        "m0": 0,
+        "s": 0.2
+      },
+      "sha256": "f45555b93a22ef8a6f175f4f9f904865c1f961e6f1444fa7b0a102c5841a9e88"
+    },
+    {
+      "id": "cont_k5_m0_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -1.2815515655446008,
+          -0.5244005127080407,
+          0.0,
+          0.5244005127080407,
+          1.2815515655446008
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 70,
+      "seed": 36070,
+      "generator": {
+        "k": 5,
+        "m0": 0,
+        "s": 1.0
+      },
+      "sha256": "c0cc486eea312b9a826b21afb7c11c685f4c107bb2a1e32edb6159169a51f554"
+    },
+    {
+      "id": "cont_k5_m5_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 71,
+      "seed": 36071,
+      "generator": {
+        "k": 5,
+        "m0": 5,
+        "s": 0
+      },
+      "sha256": "c9508f8fd073fd36b251e341c4a2a8c9e6c72800c450f0e119154ac44a0752d1"
+    },
+    {
+      "id": "cont_k5_m5_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          4.74368968689108,
+          4.895119897458392,
+          5.0,
+          5.104880102541608,
+          5.25631031310892
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 72,
+      "seed": 36072,
+      "generator": {
+        "k": 5,
+        "m0": 5,
+        "s": 0.2
+      },
+      "sha256": "ffbcc927dac3d2efa474236455928e4fd0da2e782a9496e6857936d84c921bb4"
+    },
+    {
+      "id": "cont_k5_m5_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          3.718448434455399,
+          4.4755994872919596,
+          5.0,
+          5.5244005127080404,
+          6.281551565544601
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 73,
+      "seed": 36073,
+      "generator": {
+        "k": 5,
+        "m0": 5,
+        "s": 1.0
+      },
+      "sha256": "b41155f38c56e665301546c918202972f075aac02c426f9568dff1fd11c1f3b6"
+    },
+    {
+      "id": "cont_k10_m0_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 74,
+      "seed": 36074,
+      "generator": {
+        "k": 10,
+        "m0": 0,
+        "s": 0
+      },
+      "sha256": "987427722b4b99572811cb75928eb100b0567e8c2de95e65212b0a3da7255bfa"
+    },
+    {
+      "id": "cont_k10_m0_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -0.32897072539029454,
+          -0.20728667789875788,
+          -0.13489795003921634,
+          -0.07706409328151353,
+          -0.0251322693710148,
+          0.02513226937101483,
+          0.07706409328151353,
+          0.13489795003921634,
+          0.20728667789875788,
+          0.3289707253902943
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 75,
+      "seed": 36075,
+      "generator": {
+        "k": 10,
+        "m0": 0,
+        "s": 0.2
+      },
+      "sha256": "2f3e50344da9b9854e5b3c2a4dd3f32b77057b900c2bf7c3cd3d7ee6dea915bc"
+    },
+    {
+      "id": "cont_k10_m0_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          -1.6448536269514726,
+          -1.0364333894937894,
+          -0.6744897501960817,
+          -0.3853204664075676,
+          -0.125661346855074,
+          0.12566134685507413,
+          0.3853204664075676,
+          0.6744897501960817,
+          1.0364333894937894,
+          1.6448536269514715
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 76,
+      "seed": 36076,
+      "generator": {
+        "k": 10,
+        "m0": 0,
+        "s": 1.0
+      },
+      "sha256": "4a99062e804c2d707bc62b01afbcc141da225aa156f39858068c9a23ffff64e1"
+    },
+    {
+      "id": "cont_k10_m5_s0.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 77,
+      "seed": 36077,
+      "generator": {
+        "k": 10,
+        "m0": 5,
+        "s": 0
+      },
+      "sha256": "1af986869d4ea5cadb6a06c09ff96407f9cf5670b91511afb91d4991d9dbf3a9"
+    },
+    {
+      "id": "cont_k10_m5_s0.2",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          4.6710292746097055,
+          4.792713322101243,
+          4.865102049960783,
+          4.922935906718487,
+          4.9748677306289855,
+          5.0251322693710145,
+          5.077064093281513,
+          5.134897950039217,
+          5.207286677898757,
+          5.3289707253902945
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 78,
+      "seed": 36078,
+      "generator": {
+        "k": 10,
+        "m0": 5,
+        "s": 0.2
+      },
+      "sha256": "e4a3250265d7c591744f1dfac3c433a865d5122a4261454bce0d9e30c8af53b5"
+    },
+    {
+      "id": "cont_k10_m5_s1.0",
+      "family": "continuous",
+      "source": "2b",
+      "data": {
+        "y": [
+          3.3551463730485276,
+          3.9635666105062106,
+          4.325510249803918,
+          4.614679533592432,
+          4.874338653144926,
+          5.1256613468550745,
+          5.385320466407568,
+          5.674489750196082,
+          6.036433389493789,
+          6.6448536269514715
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 79,
+      "seed": 36079,
+      "generator": {
+        "k": 10,
+        "m0": 5,
+        "s": 1.0
+      },
+      "sha256": "2391f2b53cfc41f03de43edea93fe72450093c5c1a8403c70c3bc0dea1da7d90"
+    },
+    {
+      "id": "P1",
+      "family": "binary",
+      "source": "2c",
+      "data": {
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 80,
+      "seed": 36080,
+      "sha256": "7b8d22c50025b747bcf6565569aa89a86e7b658ebfd0d5473a2f566d64fef9f5"
+    },
+    {
+      "id": "P2",
+      "family": "binary",
+      "source": "2c",
+      "data": {
+        "r": [
+          50,
+          50,
+          50
+        ],
+        "n": [
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 81,
+      "seed": 36081,
+      "sha256": "2fcf2aad4fe63e1c43c3a3ad4bccab0286a83f323c5992ab2974d0c51623a588"
+    },
+    {
+      "id": "P3",
+      "family": "binary",
+      "source": "2c",
+      "data": {
+        "r": [
+          1,
+          12,
+          15
+        ],
+        "n": [
+          5,
+          60,
+          70
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 82,
+      "seed": 36082,
+      "sha256": "288826e977b8a20301db64f2b666ec9a29e5f7acea5240495228b489c1825c14"
+    },
+    {
+      "id": "P4",
+      "family": "binary",
+      "source": "2c",
+      "data": {
+        "r": [
+          2,
+          5,
+          8,
+          12,
+          17,
+          23,
+          31,
+          41,
+          54,
+          75
+        ],
+        "n": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "sigma": null,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "fixed",
+        "value": 0.5
+      },
+      "postmix_new_data_rule": {
+        "rule": "round_0.3_n",
+        "r": 12,
+        "n": 40
+      },
+      "index": 83,
+      "seed": 36083,
+      "generator": {
+        "k": 10,
+        "p0": 0.2,
+        "s": 1.5
+      },
+      "resolution": "Unspecified p0 uses grid level 0.20; extreme s=1.5 as in 2b.",
+      "sha256": "a70bfe6b6c69f044f74f0b59866985722c20f563e4fccc48fdb2bd74064582c5"
+    },
+    {
+      "id": "P5",
+      "family": "continuous",
+      "source": "2c",
+      "data": {
+        "y": [
+          2
+        ],
+        "se": [
+          3
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 84,
+      "seed": 36084,
+      "resolution": "Unspecified sigma and priors inherit continuous grid sigma=1, HN(0.5), N(0,10).",
+      "sha256": "dc34732915071dec05c6e12598cf1caa3173372f53d192192f732745706d85bd"
+    },
+    {
+      "id": "P6",
+      "family": "continuous",
+      "source": "2c",
+      "data": {
+        "y": [
+          -4.934560880854418,
+          -3.109300168481368,
+          -2.0234692505882452,
+          -1.155961399222703,
+          -0.37698404056522195,
+          0.3769840405652224,
+          1.155961399222703,
+          2.0234692505882452,
+          3.109300168481368,
+          4.934560880854415
+        ],
+        "se": [
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095,
+          0.1414213562373095
+        ],
+        "n": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "sigma": 1,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 0.5
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 10
+        }
+      },
+      "robust_weights": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "robustify_mean_rule": {
+        "rule": "MAP_mean"
+      },
+      "postmix_new_data_rule": {
+        "rule": "MAP_mean_plus_0.5_sigma",
+        "n": 40
+      },
+      "index": 85,
+      "seed": 36085,
+      "generator": {
+        "k": 10,
+        "m0": 0,
+        "s": 3
+      },
+      "resolution": "Unspecified m0=0, sigma=1, n=50 and priors inherit grid.",
+      "sha256": "20ef293e9cacadc48d5f2ca17c41cb165f989c46942f8b3edd22069f87ff33bc"
+    }
+  ]
+}

@@ -1,0 +1,3827 @@
+{
+  "passed": 1770,
+  "total": 28874,
+  "ok": false,
+  "configurations": 85,
+  "expected_configurations": 85,
+  "scopes": {
+    "A": {
+      "passed": 1602,
+      "total": 27854,
+      "max_normalised_difference": 29.842006122195876,
+      "max_tolerance_ratio": 1983665143.9159558
+    },
+    "B": {
+      "passed": 168,
+      "total": 1020,
+      "max_normalised_difference": 13.60228920640993,
+      "max_tolerance_ratio": 401.6395716506142
+    }
+  },
+  "quantities": {
+    "Gate.manifest": {
+      "passed": 1,
+      "total": 1,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.versions": {
+      "passed": 1,
+      "total": 1,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.configuration": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.identity": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.reference_status": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.app_status": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A1_applicability": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A1.mu": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 4.35162770149501e-13,
+      "max_tolerance_ratio": 0.0000435162770149501
+    },
+    "A1.se": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 1.8157975123500592e-12,
+      "max_tolerance_ratio": 0.00018157975123500592
+    },
+    "A1.tau2": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 4.061487257622787e-12,
+      "max_tolerance_ratio": 0.00040614872576227867
+    },
+    "A1.QE": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 3.7837299494800354e-15,
+      "max_tolerance_ratio": 0.0000037837299494800356
+    },
+    "Gate.A2.MAP.grid": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.MAP.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.MAP.postmix.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[1].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[1].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[1].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[2].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[2].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[2].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[3].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[3].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[3].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.MAP.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.MAP.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.summary.mean": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.014440589394289589,
+      "max_tolerance_ratio": 14440589.394289589
+    },
+    "A2.MAP.summary.sd": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.5521460633644865,
+      "max_tolerance_ratio": 552146063.3644865
+    },
+    "A2.MAP.quantiles.q2.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.quantiles.q50": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.quantiles.q97.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.ess.moment": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.ess.morita": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 2.680572124368175,
+      "max_tolerance_ratio": 26805.721243681746
+    },
+    "A2.MAP.ess.elir": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.robust.0.1": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.grid": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].w": {
+      "passed": 0,
+      "total": 82,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.postmix.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].w": {
+      "passed": 0,
+      "total": 82,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.summary.mean": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.10269371641676676,
+      "max_tolerance_ratio": 102693716.41676675
+    },
+    "A2.robust.0.1.summary.sd": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 1.2416487717853533,
+      "max_tolerance_ratio": 1241648771.7853532
+    },
+    "A2.robust.0.1.quantiles.q2.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.quantiles.q50": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.quantiles.q97.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.ess.moment": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.ess.morita": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 7.733012258564799,
+      "max_tolerance_ratio": 77330.12258564799
+    },
+    "A2.robust.0.1.ess.elir": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.robust.0.2": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.grid": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].w": {
+      "passed": 0,
+      "total": 82,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.postmix.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].w": {
+      "passed": 0,
+      "total": 82,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.summary.mean": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.20239441459268145,
+      "max_tolerance_ratio": 202394414.59268144
+    },
+    "A2.robust.0.2.summary.sd": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 1.6457566485318207,
+      "max_tolerance_ratio": 1645756648.5318205
+    },
+    "A2.robust.0.2.quantiles.q2.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.quantiles.q50": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.quantiles.q97.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.ess.moment": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.ess.morita": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 13.60228920640993,
+      "max_tolerance_ratio": 136022.8920640993
+    },
+    "A2.robust.0.2.ess.elir": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.robust.0.5": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.grid": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].w": {
+      "passed": 0,
+      "total": 82,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.postmix.mixture.schema": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].w": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].w": {
+      "passed": 0,
+      "total": 82,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].a": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].b": {
+      "passed": 0,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].w": {
+      "passed": 0,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].a": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].b": {
+      "passed": 0,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].w": {
+      "passed": 0,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].a": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].b": {
+      "passed": 0,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].w": {
+      "passed": 0,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].a": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].b": {
+      "passed": 0,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[0]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[1]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[2]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[3]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[4]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[5]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[6]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[7]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[8]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[9]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[10]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[11]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[12]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[13]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[14]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[15]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[16]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[17]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[18]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[19]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[20]": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.summary.mean": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.501496509120426,
+      "max_tolerance_ratio": 501496509.1204259
+    },
+    "A2.robust.0.5.summary.sd": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 1.9836651439159558,
+      "max_tolerance_ratio": 1983665143.9159558
+    },
+    "A2.robust.0.5.quantiles.q2.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.quantiles.q50": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.quantiles.q97.5": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.ess.moment": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.ess.morita": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 29.842006122195876,
+      "max_tolerance_ratio": 298420.0612219588
+    },
+    "A2.robust.0.5.ess.elir": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "B1.predictive.mean": {
+      "passed": 36,
+      "total": 85,
+      "max_normalised_difference": 0.031475656882699474,
+      "max_tolerance_ratio": 20.3130098226938
+    },
+    "B1.predictive.sd": {
+      "passed": 1,
+      "total": 85,
+      "max_normalised_difference": 0.5521363624212732,
+      "max_tolerance_ratio": 52.79549242592273
+    },
+    "B1.predictive.q2.5": {
+      "passed": 3,
+      "total": 85,
+      "max_normalised_difference": 0.7005114277528766,
+      "max_tolerance_ratio": 48.21742061550639
+    },
+    "B1.predictive.q50": {
+      "passed": 41,
+      "total": 85,
+      "max_normalised_difference": 0.03368827980394634,
+      "max_tolerance_ratio": 19.492026536936926
+    },
+    "B1.predictive.q97.5": {
+      "passed": 2,
+      "total": 85,
+      "max_normalised_difference": 1.391033361018406,
+      "max_tolerance_ratio": 50.22678568558694
+    },
+    "B1.tau.mean": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.801895081673973,
+      "max_tolerance_ratio": 401.6395716506142
+    },
+    "B1.tau.median": {
+      "passed": 0,
+      "total": 85,
+      "max_normalised_difference": 0.66406161976304,
+      "max_tolerance_ratio": 317.9049094065339
+    },
+    "B1.beta.mean": {
+      "passed": 36,
+      "total": 85,
+      "max_normalised_difference": 0.2046254859778833,
+      "max_tolerance_ratio": 35.10470592920404
+    },
+    "B1.beta.sd": {
+      "passed": 3,
+      "total": 85,
+      "max_normalised_difference": 0.3309601510362249,
+      "max_tolerance_ratio": 52.4758260300317
+    },
+    "B2.mean": {
+      "passed": 39,
+      "total": 85,
+      "max_normalised_difference": 0.03184160903896398,
+      "max_tolerance_ratio": 12.101900258055261
+    },
+    "B2.sd": {
+      "passed": 5,
+      "total": 85,
+      "max_normalised_difference": 0.5521460633644865,
+      "max_tolerance_ratio": 16.9433097313161
+    },
+    "B2.ess_robust_0_2": {
+      "passed": 2,
+      "total": 85,
+      "max_normalised_difference": 13.60228920640993,
+      "max_tolerance_ratio": 136.02289206409927
+    },
+    "A2.MAP.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[1].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[1].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[2].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[2].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[3].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[3].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].m": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].s": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].m": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].s": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].m": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].s": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].m": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].s": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].m": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].s": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].m": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].s": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].m": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].s": {
+      "passed": 0,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].m": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].s": {
+      "passed": 0,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].m": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].s": {
+      "passed": 0,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].m": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].s": {
+      "passed": 0,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.sigma": {
+      "passed": 0,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    }
+  },
+  "oracle_failures": [
+    {
+      "id": "cont_k1_m5_s1.0",
+      "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00006136289547,
+          "tau": 1.00030178192935,
+          "predictive": 1.00004944298438
+        },
+        "divergences": 2,
+        "divergences_by_chain": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "retained_per_chain": 20000,
+        "chains": 4,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": [
+          "theta_pred",
+          "theta_resp_pred"
+        ],
+        "oracle_ok": false
+      }
+    },
+    {
+      "id": "cont_k2_m5_s0.0",
+      "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00003460672672,
+          "tau": 1.00014318555287,
+          "predictive": 1.0000458170182
+        },
+        "divergences": 2,
+        "divergences_by_chain": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "retained_per_chain": 20000,
+        "chains": 4,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": [
+          "theta_pred",
+          "theta_resp_pred"
+        ],
+        "oracle_ok": false
+      }
+    },
+    {
+      "id": "P5",
+      "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00008617746993,
+          "tau": 1.00007623466905,
+          "predictive": 1.00008847522981
+        },
+        "divergences": 4,
+        "divergences_by_chain": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "retained_per_chain": 20000,
+        "chains": 4,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": [
+          "theta_pred",
+          "theta_resp_pred"
+        ],
+        "oracle_ok": false
+      }
+    }
+  ],
+  "oracle_failure_count": 3,
+  "issues": [
+    "AS: Missing/mismatched evaluation grid",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched evaluation grid",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched evaluation grid",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched evaluation grid",
+    "AS: Missing/mismatched mixture components",
+    "AS: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched evaluation grid",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched evaluation grid",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched evaluation grid",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched evaluation grid",
+    "colitis: Missing/mismatched mixture components",
+    "colitis: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched evaluation grid",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched evaluation grid",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched evaluation grid",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched evaluation grid",
+    "transplant: Missing/mismatched mixture components",
+    "transplant: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched evaluation grid",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched evaluation grid",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched evaluation grid",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched evaluation grid",
+    "crohn: Missing/mismatched mixture components",
+    "crohn: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k1_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k2_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k3_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k5_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.05_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.20_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.0: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s0.3: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched evaluation grid",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "bin_k10_p0.50_s1.5: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Reference ORACLE_FAILURE",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k1_m5_s1.0: Missing/duplicate robust weight 0.1",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k1_m5_s1.0: Missing/duplicate robust weight 0.2",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k1_m5_s1.0: Missing/duplicate robust weight 0.5",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k2_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Reference ORACLE_FAILURE",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Missing/duplicate robust weight 0.1",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Missing/duplicate robust weight 0.2",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Missing/duplicate robust weight 0.5",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k3_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k5_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m0_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s0.2: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k10_m5_s1.0: Missing/mismatched mixture components",
+    "P1: Missing/mismatched evaluation grid",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched evaluation grid",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched evaluation grid",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched evaluation grid",
+    "P1: Missing/mismatched mixture components",
+    "P1: Missing/mismatched mixture components",
+    "P2: Missing/mismatched evaluation grid",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched evaluation grid",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched evaluation grid",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched evaluation grid",
+    "P2: Missing/mismatched mixture components",
+    "P2: Missing/mismatched mixture components",
+    "P3: Missing/mismatched evaluation grid",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched evaluation grid",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched evaluation grid",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched evaluation grid",
+    "P3: Missing/mismatched mixture components",
+    "P3: Missing/mismatched mixture components",
+    "P4: Missing/mismatched evaluation grid",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched evaluation grid",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched evaluation grid",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched evaluation grid",
+    "P4: Missing/mismatched mixture components",
+    "P4: Missing/mismatched mixture components",
+    "P5: Reference ORACLE_FAILURE",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P5: Missing/duplicate robust weight 0.1",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P5: Missing/duplicate robust weight 0.2",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P5: Missing/duplicate robust weight 0.5",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P6: Missing/mismatched evaluation grid",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched evaluation grid",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched evaluation grid",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched evaluation grid",
+    "P6: Missing/mismatched mixture components",
+    "P6: Missing/mismatched mixture components"
+  ],
+  "final_line": "ORIGINAL: scope A 1602/27854, scope B 168/1020, total 1770/28874 checks pass (configurations 85/85)"
+}

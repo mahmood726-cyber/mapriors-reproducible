@@ -1,0 +1,80 @@
+{
+  "id": "cont_k1_m5_s1.0",
+  "status": "ORACLE_FAILURE",
+  "configuration_sha256": "4e45c6d4062a4629858a91bbcedfec9e5caae1ded4064822a95913c794cc00a3",
+  "data": [
+    {
+      "y": 5,
+      "se": 0.14142135623731,
+      "n": 50,
+      "study": 1
+    }
+  ],
+  "data_derivation": null,
+  "predictive_source": "stan theta_resp_pred",
+  "A1": {
+    "applicable": false,
+    "reason": "PREREG A1 requires k >= 2"
+  },
+  "diagnostics": {
+    "rhat": {
+      "beta": 1.00006136289547,
+      "tau": 1.00030178192935,
+      "predictive": 1.00004944298438
+    },
+    "divergences": 2,
+    "divergences_by_chain": [2, 0, 0, 0],
+    "retained_per_chain": 20000,
+    "chains": 4,
+    "predictive_source": "stan theta_resp_pred",
+    "predictive_parameters": ["theta_pred", "theta_resp_pred"],
+    "oracle_ok": false
+  },
+  "B1": {
+    "predictive": {
+      "mean": {
+        "value": 4.98817121295755,
+        "mcse": 0.00265789024439979
+      },
+      "sd": {
+        "value": 0.720746955641217,
+        "mcse": 0.00373169399970573
+      },
+      "q2.5": {
+        "value": 3.40051376087242,
+        "mcse": 0.0153029603658994
+      },
+      "q50": {
+        "value": 4.99553603410121,
+        "mcse": 0.00175572931600998
+      },
+      "q97.5": {
+        "value": 6.5205434118281,
+        "mcse": 0.0125393737481221
+      }
+    },
+    "tau": {
+      "mean": {
+        "value": 0.399296013854564,
+        "mcse": 0.00160681587231814
+      },
+      "median": {
+        "value": 0.336313825940483,
+        "mcse": 0.00228498259058627
+      }
+    },
+    "beta": {
+      "mean": {
+        "value": 4.98886506467458,
+        "mcse": 0.00193561507271018
+      },
+      "sd": {
+        "value": 0.520410790084174,
+        "mcse": 0.00270228148020781
+      }
+    }
+  },
+  "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+  "warnings": ["Quadrature-based initialization failed (a tau stratum has fewer than two informative groups); using heuristic sampler-scaling estimates and the non-centered Stan model parametrization for any automatic centering policy.", "There were 2 divergent transitions after warmup. See\nhttps://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup\nto find out why this is a problem and how to eliminate them.", "Examine the pairs() plot to diagnose sampling problems\n", "In total 2 divergent transitions occured during the sampling phase.\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\noptions(RBesT.MC.control=list(adapt_delta=0.99))"],
+  "runtime_seconds": 6.70000000000005
+}

@@ -1,0 +1,2843 @@
+{
+  "passed": 27097,
+  "total": 28874,
+  "ok": false,
+  "configurations": 85,
+  "expected_configurations": 85,
+  "scopes": {
+    "A": {
+      "passed": 26124,
+      "total": 27854,
+      "max_normalised_difference": 0.22795615665186364,
+      "max_tolerance_ratio": 227956.15665186365
+    },
+    "B": {
+      "passed": 973,
+      "total": 1020,
+      "max_normalised_difference": 0.813101588572646,
+      "max_tolerance_ratio": 8.131015885726459
+    }
+  },
+  "quantities": {
+    "Gate.manifest": {
+      "passed": 1,
+      "total": 1,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.versions": {
+      "passed": 1,
+      "total": 1,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.configuration": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.identity": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.reference_status": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.app_status": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A1_applicability": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A1.mu": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 4.35162770149501e-13,
+      "max_tolerance_ratio": 0.0000435162770149501
+    },
+    "A1.se": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 1.8157975123500592e-12,
+      "max_tolerance_ratio": 0.00018157975123500592
+    },
+    "A1.tau2": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 4.061487257622787e-12,
+      "max_tolerance_ratio": 0.00040614872576227867
+    },
+    "A1.QE": {
+      "passed": 69,
+      "total": 69,
+      "max_normalised_difference": 3.7837299494800354e-15,
+      "max_tolerance_ratio": 0.0000037837299494800356
+    },
+    "Gate.A2.MAP.grid": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.MAP.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.MAP.postmix.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.6053824936079764e-13,
+      "max_tolerance_ratio": 0.00016053824936079764
+    },
+    "A2.MAP.postmix.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.7763896699496784e-15,
+      "max_tolerance_ratio": 0.0000037763896699496786
+    },
+    "A2.MAP.postmix.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.2821170532325614e-15,
+      "max_tolerance_ratio": 0.000003282117053232561
+    },
+    "A2.MAP.postmix.mixture.components[1].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 1.255662240851052e-13,
+      "max_tolerance_ratio": 0.0001255662240851052
+    },
+    "A2.MAP.postmix.mixture.components[1].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 3.255590283431781e-15,
+      "max_tolerance_ratio": 0.0000032555902834317808
+    },
+    "A2.MAP.postmix.mixture.components[1].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 4.8401055190512296e-15,
+      "max_tolerance_ratio": 0.000004840105519051229
+    },
+    "A2.MAP.postmix.mixture.components[2].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 1.1024514634527804e-13,
+      "max_tolerance_ratio": 0.00011024514634527803
+    },
+    "A2.MAP.postmix.mixture.components[2].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.44750150575008e-15,
+      "max_tolerance_ratio": 0.0000034475015057500797
+    },
+    "A2.MAP.postmix.mixture.components[2].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 1.4790622041050217e-15,
+      "max_tolerance_ratio": 0.0000014790622041050216
+    },
+    "A2.MAP.postmix.mixture.components[3].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 1.45328193923433e-13,
+      "max_tolerance_ratio": 0.000145328193923433
+    },
+    "A2.MAP.postmix.mixture.components[3].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 3.818688699925884e-15,
+      "max_tolerance_ratio": 0.000003818688699925883
+    },
+    "A2.MAP.postmix.mixture.components[3].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 3.755513073188541e-15,
+      "max_tolerance_ratio": 0.00000375551307318854
+    },
+    "Gate.A2.MAP.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.density[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.1179201772685266e-13,
+      "max_tolerance_ratio": 0.00021179201772685265
+    },
+    "A2.MAP.density[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.548796898379086e-13,
+      "max_tolerance_ratio": 0.0003548796898379086
+    },
+    "A2.MAP.density[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.221134979549381e-14,
+      "max_tolerance_ratio": 0.0000622113497954938
+    },
+    "A2.MAP.density[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.5923620586522974e-13,
+      "max_tolerance_ratio": 0.0002592362058652297
+    },
+    "A2.MAP.density[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.9266952413023853e-13,
+      "max_tolerance_ratio": 0.00039266952413023856
+    },
+    "A2.MAP.density[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.3572590144369487e-13,
+      "max_tolerance_ratio": 0.00013572590144369484
+    },
+    "A2.MAP.density[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.6513856183042786e-13,
+      "max_tolerance_ratio": 0.00016513856183042783
+    },
+    "A2.MAP.density[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.755824454632129e-14,
+      "max_tolerance_ratio": 0.00005755824454632129
+    },
+    "A2.MAP.density[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.559481123957353e-14,
+      "max_tolerance_ratio": 0.00004559481123957353
+    },
+    "A2.MAP.density[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.113181319036018e-13,
+      "max_tolerance_ratio": 0.0004113181319036018
+    },
+    "A2.MAP.density[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.410523977714757e-13,
+      "max_tolerance_ratio": 0.0007410523977714757
+    },
+    "A2.MAP.density[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.06220266131696e-13,
+      "max_tolerance_ratio": 0.00040622026613169594
+    },
+    "A2.MAP.density[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.923084885935321e-14,
+      "max_tolerance_ratio": 0.000049230848859353205
+    },
+    "A2.MAP.density[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.422853064552993e-14,
+      "max_tolerance_ratio": 0.00006422853064552993
+    },
+    "A2.MAP.density[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.943000035930423e-14,
+      "max_tolerance_ratio": 0.00006943000035930422
+    },
+    "A2.MAP.density[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2304135072407636e-13,
+      "max_tolerance_ratio": 0.00012304135072407633
+    },
+    "A2.MAP.density[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1446399383885364e-13,
+      "max_tolerance_ratio": 0.00011446399383885363
+    },
+    "A2.MAP.density[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.163336342344337e-15,
+      "max_tolerance_ratio": 0.000004163336342344337
+    },
+    "A2.MAP.density[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.105427357601002e-15,
+      "max_tolerance_ratio": 0.000007105427357601001
+    },
+    "A2.MAP.density[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.298917109073045e-15,
+      "max_tolerance_ratio": 0.000008298917109073045
+    },
+    "A2.MAP.density[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.0716831618068345e-14,
+      "max_tolerance_ratio": 0.000030716831618068336
+    },
+    "Gate.A2.MAP.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.cdf[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.218847493575595e-15,
+      "max_tolerance_ratio": 0.000004218847493575595
+    },
+    "A2.MAP.cdf[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0761170560490427e-14,
+      "max_tolerance_ratio": 0.000020761170560490427
+    },
+    "A2.MAP.cdf[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.659739592076221e-15,
+      "max_tolerance_ratio": 0.000008659739592076221
+    },
+    "A2.MAP.cdf[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5779044737485037e-14,
+      "max_tolerance_ratio": 0.000015779044737485037
+    },
+    "A2.MAP.cdf[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.393286066166183e-14,
+      "max_tolerance_ratio": 0.00008393286066166183
+    },
+    "A2.MAP.cdf[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.661338147750939e-15,
+      "max_tolerance_ratio": 0.000006661338147750939
+    },
+    "A2.MAP.cdf[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1171619185290638e-14,
+      "max_tolerance_ratio": 0.000011171619185290638
+    },
+    "A2.MAP.cdf[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.18789480661053e-15,
+      "max_tolerance_ratio": 0.00000818789480661053
+    },
+    "A2.MAP.cdf[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.385380947269368e-15,
+      "max_tolerance_ratio": 0.000004385380947269368
+    },
+    "A2.MAP.cdf[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.098321516541546e-14,
+      "max_tolerance_ratio": 0.00002098321516541546
+    },
+    "A2.MAP.cdf[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.346212196220222e-13,
+      "max_tolerance_ratio": 0.0003346212196220222
+    },
+    "A2.MAP.cdf[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.1744385725905886e-14,
+      "max_tolerance_ratio": 0.000041744385725905886
+    },
+    "A2.MAP.cdf[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1213252548714081e-14,
+      "max_tolerance_ratio": 0.000011213252548714081
+    },
+    "A2.MAP.cdf[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.661338147750939e-15,
+      "max_tolerance_ratio": 0.000006661338147750939
+    },
+    "A2.MAP.cdf[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.772360450213455e-15,
+      "max_tolerance_ratio": 0.000006772360450213455
+    },
+    "A2.MAP.cdf[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.106226635438361e-15,
+      "max_tolerance_ratio": 0.000006106226635438361
+    },
+    "A2.MAP.cdf[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.9968028886505635e-15,
+      "max_tolerance_ratio": 0.0000039968028886505635
+    },
+    "A2.MAP.cdf[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.886579864025407e-15,
+      "max_tolerance_ratio": 0.000002886579864025407
+    },
+    "A2.MAP.cdf[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.886579864025407e-15,
+      "max_tolerance_ratio": 0.000002886579864025407
+    },
+    "A2.MAP.cdf[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.1086244689504383e-15,
+      "max_tolerance_ratio": 0.0000031086244689504383
+    },
+    "A2.MAP.cdf[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.1086244689504383e-15,
+      "max_tolerance_ratio": 0.0000031086244689504383
+    },
+    "A2.MAP.summary.mean": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5989566882628104e-15,
+      "max_tolerance_ratio": 0.0000015989566882628103
+    },
+    "A2.MAP.summary.sd": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.243028233792302e-14,
+      "max_tolerance_ratio": 0.00005243028233792302
+    },
+    "A2.MAP.quantiles.q2.5": {
+      "passed": 7,
+      "total": 85,
+      "max_normalised_difference": 0.000030169931224155108,
+      "max_tolerance_ratio": 301.69931224155107
+    },
+    "A2.MAP.quantiles.q50": {
+      "passed": 25,
+      "total": 85,
+      "max_normalised_difference": 0.000029880232517362493,
+      "max_tolerance_ratio": 298.8023251736249
+    },
+    "A2.MAP.quantiles.q97.5": {
+      "passed": 12,
+      "total": 85,
+      "max_normalised_difference": 0.000029193983273723134,
+      "max_tolerance_ratio": 291.93983273723137
+    },
+    "A2.MAP.ess.moment": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1613490741147372e-12,
+      "max_tolerance_ratio": 0.001161349074114737
+    },
+    "A2.MAP.ess.morita": {
+      "passed": 81,
+      "total": 85,
+      "max_normalised_difference": 0.0002219748107675834,
+      "max_tolerance_ratio": 2.219748107675834
+    },
+    "A2.MAP.ess.elir": {
+      "passed": 42,
+      "total": 85,
+      "max_normalised_difference": 0.2249506463429419,
+      "max_tolerance_ratio": 224950.64634294194
+    },
+    "Gate.robust.0.1": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.grid": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.554312234475219e-14,
+      "max_tolerance_ratio": 0.00001554312234475219
+    },
+    "A2.robust.0.1.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].w": {
+      "passed": 82,
+      "total": 82,
+      "max_normalised_difference": 3.497202527569243e-15,
+      "max_tolerance_ratio": 0.0000034972025275692427
+    },
+    "A2.robust.0.1.mixture.components[1].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 3.497202527569243e-15,
+      "max_tolerance_ratio": 0.0000034972025275692427
+    },
+    "A2.robust.0.1.mixture.components[2].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 1.734723475976807e-15,
+      "max_tolerance_ratio": 0.0000017347234759768069
+    },
+    "A2.robust.0.1.mixture.components[3].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 1.9984014443252818e-15,
+      "max_tolerance_ratio": 0.0000019984014443252818
+    },
+    "A2.robust.0.1.mixture.components[4].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.postmix.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5787371410169726e-13,
+      "max_tolerance_ratio": 0.00015787371410169726
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.7763896699496784e-15,
+      "max_tolerance_ratio": 0.0000037763896699496786
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.2821170532325614e-15,
+      "max_tolerance_ratio": 0.000003282117053232561
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].w": {
+      "passed": 82,
+      "total": 82,
+      "max_normalised_difference": 1.076083666617933e-13,
+      "max_tolerance_ratio": 0.0001076083666617933
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.255590283431781e-15,
+      "max_tolerance_ratio": 0.0000032555902834317808
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 4.8401055190512296e-15,
+      "max_tolerance_ratio": 0.000004840105519051229
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 1.0388911952929902e-13,
+      "max_tolerance_ratio": 0.00010388911952929902
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 3.44750150575008e-15,
+      "max_tolerance_ratio": 0.0000034475015057500797
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 1.4790622041050217e-15,
+      "max_tolerance_ratio": 0.0000014790622041050216
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 2.6728619317850644e-14,
+      "max_tolerance_ratio": 0.000026728619317850644
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.818688699925884e-15,
+      "max_tolerance_ratio": 0.000003818688699925883
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.755513073188541e-15,
+      "max_tolerance_ratio": 0.00000375551307318854
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 1.5064338665382593e-14,
+      "max_tolerance_ratio": 0.000015064338665382591
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.1.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.density[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.9419804181085037e-13,
+      "max_tolerance_ratio": 0.00019419804181085035
+    },
+    "A2.robust.0.1.density[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.513727880360089e-13,
+      "max_tolerance_ratio": 0.00035137278803600887
+    },
+    "A2.robust.0.1.density[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.861471190686887e-14,
+      "max_tolerance_ratio": 0.00006861471190686887
+    },
+    "A2.robust.0.1.density[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.614854944568601e-13,
+      "max_tolerance_ratio": 0.0002614854944568601
+    },
+    "A2.robust.0.1.density[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.8579664622497085e-13,
+      "max_tolerance_ratio": 0.0003857966462249708
+    },
+    "A2.robust.0.1.density[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2072206181324473e-13,
+      "max_tolerance_ratio": 0.00012072206181324472
+    },
+    "A2.robust.0.1.density[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.588485213008388e-13,
+      "max_tolerance_ratio": 0.00015884852130083877
+    },
+    "A2.robust.0.1.density[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.847432464197438e-14,
+      "max_tolerance_ratio": 0.00005847432464197438
+    },
+    "A2.robust.0.1.density[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.689742665247306e-14,
+      "max_tolerance_ratio": 0.000046897426652473064
+    },
+    "A2.robust.0.1.density[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.9167790808926846e-13,
+      "max_tolerance_ratio": 0.0003916779080892685
+    },
+    "A2.robust.0.1.density[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.440564701452959e-13,
+      "max_tolerance_ratio": 0.0007440564701452958
+    },
+    "A2.robust.0.1.density[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.8600792840310096e-13,
+      "max_tolerance_ratio": 0.00038600792840310093
+    },
+    "A2.robust.0.1.density[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.892021838095064e-14,
+      "max_tolerance_ratio": 0.00004892021838095064
+    },
+    "A2.robust.0.1.density[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.518091080563669e-14,
+      "max_tolerance_ratio": 0.00006518091080563668
+    },
+    "A2.robust.0.1.density[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.572222325301688e-14,
+      "max_tolerance_ratio": 0.00006572222325301688
+    },
+    "A2.robust.0.1.density[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1449114031997634e-13,
+      "max_tolerance_ratio": 0.00011449114031997631
+    },
+    "A2.robust.0.1.density[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.0336176359260207e-13,
+      "max_tolerance_ratio": 0.00010336176359260207
+    },
+    "A2.robust.0.1.density[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.0627579929224191e-14,
+      "max_tolerance_ratio": 0.00001062757992922419
+    },
+    "A2.robust.0.1.density[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.609823385706477e-14,
+      "max_tolerance_ratio": 0.00001609823385706477
+    },
+    "A2.robust.0.1.density[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5765166949677223e-14,
+      "max_tolerance_ratio": 0.000015765166949677223
+    },
+    "A2.robust.0.1.density[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.982690678765271e-14,
+      "max_tolerance_ratio": 0.000029826906787652706
+    },
+    "Gate.A2.robust.0.1.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.cdf[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.829470157119431e-15,
+      "max_tolerance_ratio": 0.000004829470157119431
+    },
+    "A2.robust.0.1.cdf[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.7985612998927536e-14,
+      "max_tolerance_ratio": 0.000017985612998927536
+    },
+    "A2.robust.0.1.cdf[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.3988810110276972e-14,
+      "max_tolerance_ratio": 0.00001398881011027697
+    },
+    "A2.robust.0.1.cdf[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.687538997430238e-14,
+      "max_tolerance_ratio": 0.00001687538997430238
+    },
+    "A2.robust.0.1.cdf[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.716050021144838e-14,
+      "max_tolerance_ratio": 0.00007716050021144838
+    },
+    "A2.robust.0.1.cdf[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.887379141862766e-14,
+      "max_tolerance_ratio": 0.00001887379141862766
+    },
+    "A2.robust.0.1.cdf[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0095036745715333e-14,
+      "max_tolerance_ratio": 0.000020095036745715333
+    },
+    "A2.robust.0.1.cdf[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.9872992140790302e-14,
+      "max_tolerance_ratio": 0.000019872992140790302
+    },
+    "A2.robust.0.1.cdf[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.020605904817785e-14,
+      "max_tolerance_ratio": 0.00002020605904817785
+    },
+    "A2.robust.0.1.cdf[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0539125955565396e-14,
+      "max_tolerance_ratio": 0.000020539125955565396
+    },
+    "A2.robust.0.1.cdf[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.992051051364797e-13,
+      "max_tolerance_ratio": 0.0002992051051364797
+    },
+    "A2.robust.0.1.cdf[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.752553823233029e-14,
+      "max_tolerance_ratio": 0.00003752553823233029
+    },
+    "A2.robust.0.1.cdf[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.1760371282653068e-14,
+      "max_tolerance_ratio": 0.000021760371282653068
+    },
+    "A2.robust.0.1.cdf[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.19824158875781e-14,
+      "max_tolerance_ratio": 0.0000219824158875781
+    },
+    "A2.robust.0.1.cdf[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.2426505097428162e-14,
+      "max_tolerance_ratio": 0.000022426505097428162
+    },
+    "A2.robust.0.1.cdf[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.3092638912203256e-14,
+      "max_tolerance_ratio": 0.000023092638912203256
+    },
+    "A2.robust.0.1.cdf[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.3203661214665772e-14,
+      "max_tolerance_ratio": 0.000023203661214665772
+    },
+    "A2.robust.0.1.cdf[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.3647750424515834e-14,
+      "max_tolerance_ratio": 0.000023647750424515834
+    },
+    "A2.robust.0.1.cdf[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.2870594307278225e-14,
+      "max_tolerance_ratio": 0.000022870594307278225
+    },
+    "A2.robust.0.1.cdf[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.4091839634365897e-14,
+      "max_tolerance_ratio": 0.000024091839634365897
+    },
+    "A2.robust.0.1.cdf[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.3869795029440866e-14,
+      "max_tolerance_ratio": 0.000023869795029440866
+    },
+    "A2.robust.0.1.summary.mean": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.662137425588298e-15,
+      "max_tolerance_ratio": 0.000005662137425588298
+    },
+    "A2.robust.0.1.summary.sd": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.418687638008123e-14,
+      "max_tolerance_ratio": 0.00004418687638008123
+    },
+    "A2.robust.0.1.quantiles.q2.5": {
+      "passed": 5,
+      "total": 85,
+      "max_normalised_difference": 0.000029752737251698136,
+      "max_tolerance_ratio": 297.52737251698136
+    },
+    "A2.robust.0.1.quantiles.q50": {
+      "passed": 21,
+      "total": 85,
+      "max_normalised_difference": 0.000027737917671855072,
+      "max_tolerance_ratio": 277.37917671855075
+    },
+    "A2.robust.0.1.quantiles.q97.5": {
+      "passed": 11,
+      "total": 85,
+      "max_normalised_difference": 0.000030376150249700196,
+      "max_tolerance_ratio": 303.76150249700197
+    },
+    "A2.robust.0.1.ess.moment": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.43428957729955e-13,
+      "max_tolerance_ratio": 0.00024342895772995498
+    },
+    "A2.robust.0.1.ess.morita": {
+      "passed": 81,
+      "total": 85,
+      "max_normalised_difference": 0.00014077025165468713,
+      "max_tolerance_ratio": 1.407702516546871
+    },
+    "A2.robust.0.1.ess.elir": {
+      "passed": 45,
+      "total": 85,
+      "max_normalised_difference": 0.2266463762032283,
+      "max_tolerance_ratio": 226646.3762032283
+    },
+    "Gate.robust.0.2": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.grid": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2212453270876722e-14,
+      "max_tolerance_ratio": 0.000012212453270876722
+    },
+    "A2.robust.0.2.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].w": {
+      "passed": 82,
+      "total": 82,
+      "max_normalised_difference": 2.9976021664879227e-15,
+      "max_tolerance_ratio": 0.0000029976021664879227
+    },
+    "A2.robust.0.2.mixture.components[1].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 2.7755575615628914e-15,
+      "max_tolerance_ratio": 0.0000027755575615628914
+    },
+    "A2.robust.0.2.mixture.components[2].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 1.9984014443252818e-15,
+      "max_tolerance_ratio": 0.0000019984014443252818
+    },
+    "A2.robust.0.2.mixture.components[3].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 3.9968028886505635e-15,
+      "max_tolerance_ratio": 0.0000039968028886505635
+    },
+    "A2.robust.0.2.mixture.components[4].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.postmix.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.8673951274195133e-13,
+      "max_tolerance_ratio": 0.00018673951274195133
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.7763896699496784e-15,
+      "max_tolerance_ratio": 0.0000037763896699496786
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.2821170532325614e-15,
+      "max_tolerance_ratio": 0.000003282117053232561
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].w": {
+      "passed": 82,
+      "total": 82,
+      "max_normalised_difference": 9.067746553625966e-14,
+      "max_tolerance_ratio": 0.00009067746553625966
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.255590283431781e-15,
+      "max_tolerance_ratio": 0.0000032555902834317808
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 4.8401055190512296e-15,
+      "max_tolerance_ratio": 0.000004840105519051229
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 9.518774657379936e-14,
+      "max_tolerance_ratio": 0.00009518774657379936
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 3.44750150575008e-15,
+      "max_tolerance_ratio": 0.0000034475015057500797
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 1.4790622041050217e-15,
+      "max_tolerance_ratio": 0.0000014790622041050216
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 2.525757381022231e-14,
+      "max_tolerance_ratio": 0.00002525757381022231
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.818688699925884e-15,
+      "max_tolerance_ratio": 0.000003818688699925883
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.755513073188541e-15,
+      "max_tolerance_ratio": 0.00000375551307318854
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 3.089195566019498e-14,
+      "max_tolerance_ratio": 0.00003089195566019498
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.2.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.density[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.8179090569520636e-13,
+      "max_tolerance_ratio": 0.00018179090569520634
+    },
+    "A2.robust.0.2.density[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.4374887263963263e-13,
+      "max_tolerance_ratio": 0.0003437488726396326
+    },
+    "A2.robust.0.2.density[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.999343565589353e-14,
+      "max_tolerance_ratio": 0.000059993435655893515
+    },
+    "A2.robust.0.2.density[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.5429601068561993e-13,
+      "max_tolerance_ratio": 0.0002542960106856199
+    },
+    "A2.robust.0.2.density[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.7702726735240106e-13,
+      "max_tolerance_ratio": 0.000377027267352401
+    },
+    "A2.robust.0.2.density[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.145005430806434e-13,
+      "max_tolerance_ratio": 0.0001145005430806434
+    },
+    "A2.robust.0.2.density[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5753587587138953e-13,
+      "max_tolerance_ratio": 0.00015753587587138954
+    },
+    "A2.robust.0.2.density[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.395683899678261e-14,
+      "max_tolerance_ratio": 0.00005395683899678261
+    },
+    "A2.robust.0.2.density[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.242356551530536e-14,
+      "max_tolerance_ratio": 0.00004242356551530536
+    },
+    "A2.robust.0.2.density[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.6432889185020023e-13,
+      "max_tolerance_ratio": 0.0003643288918502002
+    },
+    "A2.robust.0.2.density[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.338063508651468e-13,
+      "max_tolerance_ratio": 0.0007338063508651468
+    },
+    "A2.robust.0.2.density[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.5797666772137087e-13,
+      "max_tolerance_ratio": 0.00035797666772137085
+    },
+    "A2.robust.0.2.density[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.8759654617157344e-14,
+      "max_tolerance_ratio": 0.00004875965461715734
+    },
+    "A2.robust.0.2.density[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.844090397330814e-14,
+      "max_tolerance_ratio": 0.00005844090397330814
+    },
+    "A2.robust.0.2.density[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.686316720036062e-14,
+      "max_tolerance_ratio": 0.00006686316720036063
+    },
+    "A2.robust.0.2.density[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.140758163477135e-13,
+      "max_tolerance_ratio": 0.0001140758163477135
+    },
+    "A2.robust.0.2.density[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 9.192646643896296e-14,
+      "max_tolerance_ratio": 0.00009192646643896296
+    },
+    "A2.robust.0.2.density[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.637660646995827e-15,
+      "max_tolerance_ratio": 0.000008637660646995825
+    },
+    "A2.robust.0.2.density[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.4654943925052066e-14,
+      "max_tolerance_ratio": 0.000014654943925052065
+    },
+    "A2.robust.0.2.density[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.4654943925052066e-14,
+      "max_tolerance_ratio": 0.000014654943925052065
+    },
+    "A2.robust.0.2.density[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.8246643020250518e-14,
+      "max_tolerance_ratio": 0.000028246643020250514
+    },
+    "Gate.A2.robust.0.2.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.cdf[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.927413949611491e-15,
+      "max_tolerance_ratio": 0.000003927413949611491
+    },
+    "A2.robust.0.2.cdf[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5987211554602254e-14,
+      "max_tolerance_ratio": 0.000015987211554602254
+    },
+    "A2.robust.0.2.cdf[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1213252548714081e-14,
+      "max_tolerance_ratio": 0.000011213252548714081
+    },
+    "A2.robust.0.2.cdf[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.3405943022348765e-14,
+      "max_tolerance_ratio": 0.000013405943022348765
+    },
+    "A2.robust.0.2.cdf[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 6.827871601444713e-14,
+      "max_tolerance_ratio": 0.00006827871601444713
+    },
+    "A2.robust.0.2.cdf[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5210055437364645e-14,
+      "max_tolerance_ratio": 0.000015210055437364643
+    },
+    "A2.robust.0.2.cdf[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.63202784619898e-14,
+      "max_tolerance_ratio": 0.0000163202784619898
+    },
+    "A2.robust.0.2.cdf[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.6986412276764895e-14,
+      "max_tolerance_ratio": 0.000016986412276764895
+    },
+    "A2.robust.0.2.cdf[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.687538997430238e-14,
+      "max_tolerance_ratio": 0.00001687538997430238
+    },
+    "A2.robust.0.2.cdf[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.7319479184152442e-14,
+      "max_tolerance_ratio": 0.000017319479184152442
+    },
+    "A2.robust.0.2.cdf[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.6689761511988763e-13,
+      "max_tolerance_ratio": 0.00026689761511988763
+    },
+    "A2.robust.0.2.cdf[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.341771304121721e-14,
+      "max_tolerance_ratio": 0.00003341771304121721
+    },
+    "A2.robust.0.2.cdf[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.8984813721090177e-14,
+      "max_tolerance_ratio": 0.000018984813721090177
+    },
+    "A2.robust.0.2.cdf[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.9317880628477724e-14,
+      "max_tolerance_ratio": 0.000019317880628477724
+    },
+    "A2.robust.0.2.cdf[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.9206858326015208e-14,
+      "max_tolerance_ratio": 0.000019206858326015208
+    },
+    "A2.robust.0.2.cdf[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0095036745715333e-14,
+      "max_tolerance_ratio": 0.000020095036745715333
+    },
+    "A2.robust.0.2.cdf[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.9872992140790302e-14,
+      "max_tolerance_ratio": 0.000019872992140790302
+    },
+    "A2.robust.0.2.cdf[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.9872992140790302e-14,
+      "max_tolerance_ratio": 0.000019872992140790302
+    },
+    "A2.robust.0.2.cdf[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0317081350640365e-14,
+      "max_tolerance_ratio": 0.000020317081350640365
+    },
+    "A2.robust.0.2.cdf[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0539125955565396e-14,
+      "max_tolerance_ratio": 0.000020539125955565396
+    },
+    "A2.robust.0.2.cdf[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.0761170560490427e-14,
+      "max_tolerance_ratio": 0.000020761170560490427
+    },
+    "A2.robust.0.2.summary.mean": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.9404924595819466e-15,
+      "max_tolerance_ratio": 0.000004940492459581947
+    },
+    "A2.robust.0.2.summary.sd": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.84297022087776e-14,
+      "max_tolerance_ratio": 0.0000184297022087776
+    },
+    "A2.robust.0.2.quantiles.q2.5": {
+      "passed": 6,
+      "total": 85,
+      "max_normalised_difference": 0.00002976524860139919,
+      "max_tolerance_ratio": 297.6524860139919
+    },
+    "A2.robust.0.2.quantiles.q50": {
+      "passed": 23,
+      "total": 85,
+      "max_normalised_difference": 0.000030483069449721567,
+      "max_tolerance_ratio": 304.8306944972157
+    },
+    "A2.robust.0.2.quantiles.q97.5": {
+      "passed": 12,
+      "total": 85,
+      "max_normalised_difference": 0.000030066562344832626,
+      "max_tolerance_ratio": 300.66562344832624
+    },
+    "A2.robust.0.2.ess.moment": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.076262749707639e-14,
+      "max_tolerance_ratio": 0.00008076262749707639
+    },
+    "A2.robust.0.2.ess.morita": {
+      "passed": 81,
+      "total": 85,
+      "max_normalised_difference": 0.00014051078118452976,
+      "max_tolerance_ratio": 1.4051078118452975
+    },
+    "A2.robust.0.2.ess.elir": {
+      "passed": 45,
+      "total": 85,
+      "max_normalised_difference": 0.2269587561601452,
+      "max_tolerance_ratio": 226958.75616014522
+    },
+    "Gate.robust.0.5": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.grid": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.9960036108132044e-15,
+      "max_tolerance_ratio": 0.0000049960036108132044
+    },
+    "A2.robust.0.5.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].w": {
+      "passed": 82,
+      "total": 82,
+      "max_normalised_difference": 1.4988010832439613e-15,
+      "max_tolerance_ratio": 0.0000014988010832439613
+    },
+    "A2.robust.0.5.mixture.components[1].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 2.9976021664879227e-15,
+      "max_tolerance_ratio": 0.0000029976021664879227
+    },
+    "A2.robust.0.5.mixture.components[2].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 3.9968028886505635e-15,
+      "max_tolerance_ratio": 0.0000039968028886505635
+    },
+    "A2.robust.0.5.mixture.components[3].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 6.994405055138486e-15,
+      "max_tolerance_ratio": 0.000006994405055138485
+    },
+    "A2.robust.0.5.mixture.components[4].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.postmix.mixture.schema": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].w": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.5646151868841116e-13,
+      "max_tolerance_ratio": 0.00025646151868841116
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.7763896699496784e-15,
+      "max_tolerance_ratio": 0.0000037763896699496786
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.2821170532325614e-15,
+      "max_tolerance_ratio": 0.000003282117053232561
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].w": {
+      "passed": 82,
+      "total": 82,
+      "max_normalised_difference": 5.731526364627371e-14,
+      "max_tolerance_ratio": 0.0000573152636462737
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].a": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 3.255590283431781e-15,
+      "max_tolerance_ratio": 0.0000032555902834317808
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].b": {
+      "passed": 52,
+      "total": 52,
+      "max_normalised_difference": 4.8401055190512296e-15,
+      "max_tolerance_ratio": 0.000004840105519051229
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].w": {
+      "passed": 80,
+      "total": 80,
+      "max_normalised_difference": 2.153277556260491e-13,
+      "max_tolerance_ratio": 0.0002153277556260491
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].a": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 3.44750150575008e-15,
+      "max_tolerance_ratio": 0.0000034475015057500797
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].b": {
+      "passed": 51,
+      "total": 51,
+      "max_normalised_difference": 1.4790622041050217e-15,
+      "max_tolerance_ratio": 0.0000014790622041050216
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].w": {
+      "passed": 62,
+      "total": 62,
+      "max_normalised_difference": 1.709743457922741e-14,
+      "max_tolerance_ratio": 0.00001709743457922741
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].a": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.818688699925884e-15,
+      "max_tolerance_ratio": 0.000003818688699925883
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].b": {
+      "passed": 41,
+      "total": 41,
+      "max_normalised_difference": 3.755513073188541e-15,
+      "max_tolerance_ratio": 0.00000375551307318854
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].w": {
+      "passed": 42,
+      "total": 42,
+      "max_normalised_difference": 7.083222897108499e-14,
+      "max_tolerance_ratio": 0.00007083222897108499
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].a": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].b": {
+      "passed": 26,
+      "total": 26,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "Gate.A2.robust.0.5.density.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.density[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.5023317443843216e-13,
+      "max_tolerance_ratio": 0.00015023317443843215
+    },
+    "A2.robust.0.5.density[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.071282195761822e-13,
+      "max_tolerance_ratio": 0.00030712821957618215
+    },
+    "A2.robust.0.5.density[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.986398582410249e-14,
+      "max_tolerance_ratio": 0.00003986398582410249
+    },
+    "A2.robust.0.5.density[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.2504698464907538e-13,
+      "max_tolerance_ratio": 0.00022504698464907537
+    },
+    "A2.robust.0.5.density[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.5925558494044414e-13,
+      "max_tolerance_ratio": 0.0003592555849404441
+    },
+    "A2.robust.0.5.density[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 9.149788338087541e-14,
+      "max_tolerance_ratio": 0.00009149788338087539
+    },
+    "A2.robust.0.5.density[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.3490095528578492e-13,
+      "max_tolerance_ratio": 0.0001349009552857849
+    },
+    "A2.robust.0.5.density[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.3639757646142243e-14,
+      "max_tolerance_ratio": 0.00003363975764614224
+    },
+    "A2.robust.0.5.density[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 3.2669089454883257e-14,
+      "max_tolerance_ratio": 0.000032669089454883254
+    },
+    "A2.robust.0.5.density[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.6978326739288606e-13,
+      "max_tolerance_ratio": 0.00026978326739288605
+    },
+    "A2.robust.0.5.density[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.05801584070139e-13,
+      "max_tolerance_ratio": 0.000705801584070139
+    },
+    "A2.robust.0.5.density[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.6089023818051064e-13,
+      "max_tolerance_ratio": 0.00026089023818051064
+    },
+    "A2.robust.0.5.density[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.2036515860771994e-14,
+      "max_tolerance_ratio": 0.00004203651586077199
+    },
+    "A2.robust.0.5.density[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.651834473179406e-14,
+      "max_tolerance_ratio": 0.00004651834473179406
+    },
+    "A2.robust.0.5.density[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.5962889383300426e-14,
+      "max_tolerance_ratio": 0.00005596288938330042
+    },
+    "A2.robust.0.5.density[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.216449660063518e-14,
+      "max_tolerance_ratio": 0.00007216449660063518
+    },
+    "A2.robust.0.5.density[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 5.795364188543317e-14,
+      "max_tolerance_ratio": 0.000057953641885433165
+    },
+    "A2.robust.0.5.density[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2414664475132077e-14,
+      "max_tolerance_ratio": 0.000012414664475132076
+    },
+    "A2.robust.0.5.density[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 9.2148511043888e-15,
+      "max_tolerance_ratio": 0.0000092148511043888
+    },
+    "A2.robust.0.5.density[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.0436096431476471e-14,
+      "max_tolerance_ratio": 0.000010436096431476471
+    },
+    "A2.robust.0.5.density[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.5273396468861846e-14,
+      "max_tolerance_ratio": 0.00002527339646886184
+    },
+    "Gate.A2.robust.0.5.cdf.length": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.cdf[0]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.8041124150158794e-15,
+      "max_tolerance_ratio": 0.0000018041124150158792
+    },
+    "A2.robust.0.5.cdf[1]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 9.936496070395151e-15,
+      "max_tolerance_ratio": 0.000009936496070395151
+    },
+    "A2.robust.0.5.cdf[2]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.274358644806853e-15,
+      "max_tolerance_ratio": 0.000004274358644806853
+    },
+    "A2.robust.0.5.cdf[3]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 8.382183835919932e-15,
+      "max_tolerance_ratio": 0.000008382183835919932
+    },
+    "A2.robust.0.5.cdf[4]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.2577052994374753e-14,
+      "max_tolerance_ratio": 0.00004257705299437475
+    },
+    "A2.robust.0.5.cdf[5]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.549516567451064e-15,
+      "max_tolerance_ratio": 0.000007549516567451064
+    },
+    "A2.robust.0.5.cdf[6]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.882583474838611e-15,
+      "max_tolerance_ratio": 0.000007882583474838611
+    },
+    "A2.robust.0.5.cdf[7]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.993605777301127e-15,
+      "max_tolerance_ratio": 0.000007993605777301127
+    },
+    "A2.robust.0.5.cdf[8]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.882583474838611e-15,
+      "max_tolerance_ratio": 0.000007882583474838611
+    },
+    "A2.robust.0.5.cdf[9]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2323475573339238e-14,
+      "max_tolerance_ratio": 0.000012323475573339238
+    },
+    "A2.robust.0.5.cdf[10]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.6686652060116103e-13,
+      "max_tolerance_ratio": 0.00016686652060116103
+    },
+    "A2.robust.0.5.cdf[11]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.1871393585115584e-14,
+      "max_tolerance_ratio": 0.000021871393585115584
+    },
+    "A2.robust.0.5.cdf[12]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.0436096431476471e-14,
+      "max_tolerance_ratio": 0.000010436096431476471
+    },
+    "A2.robust.0.5.cdf[13]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1213252548714081e-14,
+      "max_tolerance_ratio": 0.000011213252548714081
+    },
+    "A2.robust.0.5.cdf[14]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1102230246251565e-14,
+      "max_tolerance_ratio": 0.000011102230246251565
+    },
+    "A2.robust.0.5.cdf[15]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1657341758564144e-14,
+      "max_tolerance_ratio": 0.000011657341758564144
+    },
+    "A2.robust.0.5.cdf[16]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1546319456101628e-14,
+      "max_tolerance_ratio": 0.000011546319456101628
+    },
+    "A2.robust.0.5.cdf[17]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.1879386363489175e-14,
+      "max_tolerance_ratio": 0.000011879386363489175
+    },
+    "A2.robust.0.5.cdf[18]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2989609388114332e-14,
+      "max_tolerance_ratio": 0.000012989609388114332
+    },
+    "A2.robust.0.5.cdf[19]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2989609388114332e-14,
+      "max_tolerance_ratio": 0.000012989609388114332
+    },
+    "A2.robust.0.5.cdf[20]": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 1.2878587085651816e-14,
+      "max_tolerance_ratio": 0.000012878587085651816
+    },
+    "A2.robust.0.5.summary.mean": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 4.3298697960381105e-15,
+      "max_tolerance_ratio": 0.0000043298697960381105
+    },
+    "A2.robust.0.5.summary.sd": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 7.327471962526033e-15,
+      "max_tolerance_ratio": 0.000007327471962526032
+    },
+    "A2.robust.0.5.quantiles.q2.5": {
+      "passed": 9,
+      "total": 85,
+      "max_normalised_difference": 0.00002955441312597895,
+      "max_tolerance_ratio": 295.54413125978954
+    },
+    "A2.robust.0.5.quantiles.q50": {
+      "passed": 31,
+      "total": 85,
+      "max_normalised_difference": 0.00003008990937575229,
+      "max_tolerance_ratio": 300.8990937575229
+    },
+    "A2.robust.0.5.quantiles.q97.5": {
+      "passed": 13,
+      "total": 85,
+      "max_normalised_difference": 0.00002083064060376394,
+      "max_tolerance_ratio": 208.3064060376394
+    },
+    "A2.robust.0.5.ess.moment": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 2.321959393904215e-14,
+      "max_tolerance_ratio": 0.00002321959393904215
+    },
+    "A2.robust.0.5.ess.morita": {
+      "passed": 81,
+      "total": 85,
+      "max_normalised_difference": 0.00012339466326759173,
+      "max_tolerance_ratio": 1.2339466326759172
+    },
+    "A2.robust.0.5.ess.elir": {
+      "passed": 47,
+      "total": 85,
+      "max_normalised_difference": 0.22795615665186364,
+      "max_tolerance_ratio": 227956.15665186365
+    },
+    "B1.predictive.mean": {
+      "passed": 84,
+      "total": 85,
+      "max_normalised_difference": 0.014440589394289414,
+      "max_tolerance_ratio": 1.6686320182289953
+    },
+    "B1.predictive.sd": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.006346114191941976,
+      "max_tolerance_ratio": 0.5048486113752163
+    },
+    "B1.predictive.q2.5": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.018025200988846714,
+      "max_tolerance_ratio": 0.6130437407836695
+    },
+    "B1.predictive.q50": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.022029185855130893,
+      "max_tolerance_ratio": 0.7346583645229458
+    },
+    "B1.predictive.q97.5": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.018479580516981772,
+      "max_tolerance_ratio": 0.7286237338941008
+    },
+    "B1.tau.mean": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.007730956681889167,
+      "max_tolerance_ratio": 0.7404874509228891
+    },
+    "B1.tau.median": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.008640675685345989,
+      "max_tolerance_ratio": 0.6712601685959324
+    },
+    "B1.beta.mean": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.0076458050412020265,
+      "max_tolerance_ratio": 0.7453657770418239
+    },
+    "B1.beta.sd": {
+      "passed": 85,
+      "total": 85,
+      "max_normalised_difference": 0.0060189555282612285,
+      "max_tolerance_ratio": 0.7803750980333926
+    },
+    "B2.mean": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0.014440589394280884,
+      "max_tolerance_ratio": 0.34833308528407386
+    },
+    "B2.sd": {
+      "passed": 82,
+      "total": 85,
+      "max_normalised_difference": 0.0063416128092207424,
+      "max_tolerance_ratio": 0.9940264887619161
+    },
+    "B2.ess_robust_0_2": {
+      "passed": 45,
+      "total": 85,
+      "max_normalised_difference": 0.813101588572646,
+      "max_tolerance_ratio": 8.131015885726459
+    },
+    "A2.MAP.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[1].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[2].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.components[3].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.MAP.postmix.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 1.6581113832735152e-15,
+      "max_tolerance_ratio": 0.0000016581113832735151
+    },
+    "A2.MAP.postmix.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 5.089027272366305e-15,
+      "max_tolerance_ratio": 0.000005089027272366305
+    },
+    "A2.MAP.postmix.mixture.components[1].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.839561145043191e-15,
+      "max_tolerance_ratio": 0.0000018395611450431908
+    },
+    "A2.MAP.postmix.mixture.components[1].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 4.718447854656915e-16,
+      "max_tolerance_ratio": 4.718447854656915e-7
+    },
+    "A2.MAP.postmix.mixture.components[2].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 8.497189015374385e-16,
+      "max_tolerance_ratio": 8.497189015374385e-7
+    },
+    "A2.MAP.postmix.mixture.components[2].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 1.4838217711314015e-15,
+      "max_tolerance_ratio": 0.0000014838217711314015
+    },
+    "A2.MAP.postmix.mixture.components[3].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 2.0896070618164767e-15,
+      "max_tolerance_ratio": 0.0000020896070618164766
+    },
+    "A2.MAP.postmix.mixture.components[3].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 4.273442859916431e-15,
+      "max_tolerance_ratio": 0.0000042734428599164305
+    },
+    "A2.MAP.postmix.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].m": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[1].s": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[2].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.5989566882628104e-15,
+      "max_tolerance_ratio": 0.0000015989566882628103
+    },
+    "A2.robust.0.1.mixture.components[2].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[3].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 7.111727179810895e-16,
+      "max_tolerance_ratio": 7.111727179810895e-7
+    },
+    "A2.robust.0.1.mixture.components[3].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.components[4].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 1.567930123254764e-15,
+      "max_tolerance_ratio": 0.0000015679301232547637
+    },
+    "A2.robust.0.1.mixture.components[4].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 1.6581113832735152e-15,
+      "max_tolerance_ratio": 0.0000016581113832735151
+    },
+    "A2.robust.0.1.postmix.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 5.089027272366305e-15,
+      "max_tolerance_ratio": 0.000005089027272366305
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].m": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 1.839561145043191e-15,
+      "max_tolerance_ratio": 0.0000018395611450431908
+    },
+    "A2.robust.0.1.postmix.mixture.components[1].s": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 4.718447854656915e-16,
+      "max_tolerance_ratio": 4.718447854656915e-7
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.4568081270520351e-15,
+      "max_tolerance_ratio": 0.0000014568081270520353
+    },
+    "A2.robust.0.1.postmix.mixture.components[2].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.4838217711314015e-15,
+      "max_tolerance_ratio": 0.0000014838217711314015
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 2.0896070618164767e-15,
+      "max_tolerance_ratio": 0.0000020896070618164766
+    },
+    "A2.robust.0.1.postmix.mixture.components[3].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 4.273442859916431e-15,
+      "max_tolerance_ratio": 0.0000042734428599164305
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 4.747462533793252e-15,
+      "max_tolerance_ratio": 0.000004747462533793252
+    },
+    "A2.robust.0.1.postmix.mixture.components[4].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 2.4558004218315257e-15,
+      "max_tolerance_ratio": 0.0000024558004218315255
+    },
+    "A2.robust.0.1.postmix.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].m": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[1].s": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[2].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.5989566882628104e-15,
+      "max_tolerance_ratio": 0.0000015989566882628103
+    },
+    "A2.robust.0.2.mixture.components[2].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[3].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 7.111727179810895e-16,
+      "max_tolerance_ratio": 7.111727179810895e-7
+    },
+    "A2.robust.0.2.mixture.components[3].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.components[4].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 1.567930123254764e-15,
+      "max_tolerance_ratio": 0.0000015679301232547637
+    },
+    "A2.robust.0.2.mixture.components[4].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 1.6581113832735152e-15,
+      "max_tolerance_ratio": 0.0000016581113832735151
+    },
+    "A2.robust.0.2.postmix.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 5.089027272366305e-15,
+      "max_tolerance_ratio": 0.000005089027272366305
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].m": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 1.839561145043191e-15,
+      "max_tolerance_ratio": 0.0000018395611450431908
+    },
+    "A2.robust.0.2.postmix.mixture.components[1].s": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 4.718447854656915e-16,
+      "max_tolerance_ratio": 4.718447854656915e-7
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.4568081270520351e-15,
+      "max_tolerance_ratio": 0.0000014568081270520353
+    },
+    "A2.robust.0.2.postmix.mixture.components[2].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.4838217711314015e-15,
+      "max_tolerance_ratio": 0.0000014838217711314015
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 2.0896070618164767e-15,
+      "max_tolerance_ratio": 0.0000020896070618164766
+    },
+    "A2.robust.0.2.postmix.mixture.components[3].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 4.273442859916431e-15,
+      "max_tolerance_ratio": 0.0000042734428599164305
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 4.747462533793252e-15,
+      "max_tolerance_ratio": 0.000004747462533793252
+    },
+    "A2.robust.0.2.postmix.mixture.components[4].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 2.4558004218315257e-15,
+      "max_tolerance_ratio": 0.0000024558004218315255
+    },
+    "A2.robust.0.2.postmix.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].m": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[1].s": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[2].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.5989566882628104e-15,
+      "max_tolerance_ratio": 0.0000015989566882628103
+    },
+    "A2.robust.0.5.mixture.components[2].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[3].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 7.111727179810895e-16,
+      "max_tolerance_ratio": 7.111727179810895e-7
+    },
+    "A2.robust.0.5.mixture.components[3].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.components[4].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 1.567930123254764e-15,
+      "max_tolerance_ratio": 0.0000015679301232547637
+    },
+    "A2.robust.0.5.mixture.components[4].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].m": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 1.6581113832735152e-15,
+      "max_tolerance_ratio": 0.0000016581113832735151
+    },
+    "A2.robust.0.5.postmix.mixture.components[0].s": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 5.089027272366305e-15,
+      "max_tolerance_ratio": 0.000005089027272366305
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].m": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 1.839561145043191e-15,
+      "max_tolerance_ratio": 0.0000018395611450431908
+    },
+    "A2.robust.0.5.postmix.mixture.components[1].s": {
+      "passed": 30,
+      "total": 30,
+      "max_normalised_difference": 4.718447854656915e-16,
+      "max_tolerance_ratio": 4.718447854656915e-7
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].m": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.4568081270520351e-15,
+      "max_tolerance_ratio": 0.0000014568081270520353
+    },
+    "A2.robust.0.5.postmix.mixture.components[2].s": {
+      "passed": 29,
+      "total": 29,
+      "max_normalised_difference": 1.4838217711314015e-15,
+      "max_tolerance_ratio": 0.0000014838217711314015
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].m": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 2.0896070618164767e-15,
+      "max_tolerance_ratio": 0.0000020896070618164766
+    },
+    "A2.robust.0.5.postmix.mixture.components[3].s": {
+      "passed": 21,
+      "total": 21,
+      "max_normalised_difference": 4.273442859916431e-15,
+      "max_tolerance_ratio": 0.0000042734428599164305
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].m": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 4.747462533793252e-15,
+      "max_tolerance_ratio": 0.000004747462533793252
+    },
+    "A2.robust.0.5.postmix.mixture.components[4].s": {
+      "passed": 16,
+      "total": 16,
+      "max_normalised_difference": 2.4558004218315257e-15,
+      "max_tolerance_ratio": 0.0000024558004218315255
+    },
+    "A2.robust.0.5.postmix.mixture.sigma": {
+      "passed": 30,
+      "total": 33,
+      "max_normalised_difference": 0,
+      "max_tolerance_ratio": 0
+    }
+  },
+  "oracle_failures": [
+    {
+      "id": "cont_k1_m5_s1.0",
+      "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00006136289547,
+          "tau": 1.00030178192935,
+          "predictive": 1.00004944298438
+        },
+        "divergences": 2,
+        "divergences_by_chain": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "retained_per_chain": 20000,
+        "chains": 4,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": [
+          "theta_pred",
+          "theta_resp_pred"
+        ],
+        "oracle_ok": false
+      }
+    },
+    {
+      "id": "cont_k2_m5_s0.0",
+      "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00003460672672,
+          "tau": 1.00014318555287,
+          "predictive": 1.0000458170182
+        },
+        "divergences": 2,
+        "divergences_by_chain": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "retained_per_chain": 20000,
+        "chains": 4,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": [
+          "theta_pred",
+          "theta_resp_pred"
+        ],
+        "oracle_ok": false
+      }
+    },
+    {
+      "id": "P5",
+      "error": "Divergences or non-finite/Rhat > 1.01; no retry",
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00008617746993,
+          "tau": 1.00007623466905,
+          "predictive": 1.00008847522981
+        },
+        "divergences": 4,
+        "divergences_by_chain": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "retained_per_chain": 20000,
+        "chains": 4,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": [
+          "theta_pred",
+          "theta_resp_pred"
+        ],
+        "oracle_ok": false
+      }
+    }
+  ],
+  "oracle_failure_count": 3,
+  "issues": [
+    "cont_k1_m5_s1.0: Reference ORACLE_FAILURE",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k1_m5_s1.0: Missing/duplicate robust weight 0.1",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k1_m5_s1.0: Missing/duplicate robust weight 0.2",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k1_m5_s1.0: Missing/duplicate robust weight 0.5",
+    "cont_k1_m5_s1.0: Missing/mismatched evaluation grid",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Missing/mismatched mixture components",
+    "cont_k1_m5_s1.0: Expected 21 density values",
+    "cont_k1_m5_s1.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Reference ORACLE_FAILURE",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Missing/duplicate robust weight 0.1",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Missing/duplicate robust weight 0.2",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "cont_k2_m5_s0.0: Missing/duplicate robust weight 0.5",
+    "cont_k2_m5_s0.0: Missing/mismatched evaluation grid",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Missing/mismatched mixture components",
+    "cont_k2_m5_s0.0: Expected 21 density values",
+    "cont_k2_m5_s0.0: Expected 21 cdf values",
+    "P5: Reference ORACLE_FAILURE",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P5: Missing/duplicate robust weight 0.1",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P5: Missing/duplicate robust weight 0.2",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values",
+    "P5: Missing/duplicate robust weight 0.5",
+    "P5: Missing/mismatched evaluation grid",
+    "P5: Missing/mismatched mixture components",
+    "P5: Missing/mismatched mixture components",
+    "P5: Expected 21 density values",
+    "P5: Expected 21 cdf values"
+  ],
+  "final_line": "PD3B: scope A 26124/27854, scope B 973/1020, total 27097/28874 checks pass (configurations 85/85)"
+}

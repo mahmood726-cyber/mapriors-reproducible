@@ -1,0 +1,11 @@
+{
+  "R": "4.6.0",
+  "packages": {
+    "RBesT": "1.12-0",
+    "metafor": "5.2-1",
+    "jsonlite": "2.0.0",
+    "rstan": "2.32.7",
+    "StanHeaders": "2.39.1",
+    "posterior": "1.7.0"
+  }
+}

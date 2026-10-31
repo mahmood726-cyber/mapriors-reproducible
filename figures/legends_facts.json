@@ -1,0 +1,46 @@
+{
+  "capture_status": "captured",
+  "panels": {
+    "Figure1A": [
+      "endpoint and confidence settings",
+      "eight AS historical placebo arms",
+      "model and prior inputs",
+      "vague weight",
+      "Derive button"
+    ],
+    "Figure1B": [
+      "quadrature predictive summary",
+      "MAP mixture summary",
+      "robust mixture summary",
+      "95% quantile intervals",
+      "density plot",
+      "historical study forest plot",
+      "moment ESS",
+      "Morita curvature analogue ESS",
+      "ELIR ESS"
+    ]
+  },
+  "data_source": "validation/reference/AS.json:data",
+  "page": "allmeta/mapriors/index.html",
+  "tau_prior": {
+    "family": "HalfNormal",
+    "scale": 1
+  },
+  "beta_prior": {
+    "family": "Normal",
+    "mean": 0,
+    "sd": 2
+  },
+  "vague_weight": 0.2,
+  "edge_version": {
+    "protocolVersion": "1.3",
+    "product": "Edg/155.0.4283.62",
+    "revision": "@aa3a7406ba8c53a83536df539f07124d73c899bd",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0",
+    "jsVersion": "15.5.9.7"
+  },
+  "requested_device_scale": 2,
+  "device_scale": 2,
+  "hidden_items": [],
+  "page_sha256": "e6e0148e64b492b565c1727fcdafa22e7adc90d4275e32bbaabb1edc17bf6137"
+}

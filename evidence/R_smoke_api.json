@@ -1,0 +1,755 @@
+{
+  "schema_version": 1,
+  "smoke_only": true,
+  "api": {
+    "formals": ["as.pairlist(alist(formula = , family = gaussian, data = , weights = , offset = , tau.strata = , tau.dist = c(\"HalfNormal\", ", "    \"TruncNormal\", \"Uniform\", \"Gamma\", \"InvGamma\", \"LogNormal\", ", "    \"TruncCauchy\", \"Exp\", \"Fixed\"), tau.prior = , tau.strata.pred = 1, beta.prior = , prior_PD = FALSE, REdist = c(\"normal\", ", "    \"t\"), t.df = 5, contrasts = NULL, iter = getOption(\"RBesT.MC.iter\", ", "    6000), warmup = getOption(\"RBesT.MC.warmup\", 2000), thin = getOption(\"RBesT.MC.thin\", ", "    4), init = getOption(\"RBesT.MC.init\", 1), chains = getOption(\"RBesT.MC.chains\", ", "    4), cores = getOption(\"mc.cores\", 1L)))"],
+    "MC_lines": ["    \"t\"), t.df = 5, contrasts = NULL, iter = getOption(\"RBesT.MC.iter\", ", "    6000), warmup = getOption(\"RBesT.MC.warmup\", 2000), thin = getOption(\"RBesT.MC.thin\", ", "    4), init = getOption(\"RBesT.MC.init\", 1), chains = getOption(\"RBesT.MC.chains\", ", "    ncp <- getOption(\"RBesT.MC.ncp\", 3)", "    use_s2z <- getOption(\"RBesT.MC.s2z\", TRUE)", "    rescale <- getOption(\"RBesT.MC.rescale\", TRUE)", "    save_warmup <- getOption(\"RBesT.MC.save_warmup\", FALSE)", "        warning(\"Maximal Rhat > 1.1. Consider increasing RBesT.MC.warmup MCMC parameter.\")", "        warning(paste(\"In total\", n_divergent, \"divergent transitions occured during the sampling phase.\\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\\noptions(RBesT.MC.control=list(adapt_delta=0.99))\"))"],
+    "weights_lines": ["    m <- match(c(\"formula\", \"data\", \"subset\", \"offset\", \"weights\", \"tau.strata\", \"na.action\"), names(mf), 0)", "    weights <- model.weights(mf)", "        y_n <- weights", "        glm.fit(X, y, weights = as.vector(1/y_se^2), offset = log_offset, family = family)", "        glm.fit(X, model.response(mf), weights = as.vector(weights), offset = as.vector(log_offset), family = family)"],
+    "forwarding_lines": ["    stan_msg <- capture.output(fit <- rstan::sampling(stanmodels$gMAP, data = dataL, warmup = warmup, iter = iter, chains = chains, ", "        cores = cores, thin = thin, init = init, refresh = 0, control = control, algorithm = \"NUTS\", open_progress = FALSE, ", "        warning(paste(\"In total\", n_divergent, \"divergent transitions occured during the sampling phase.\\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\\noptions(RBesT.MC.control=list(adapt_delta=0.99))\"))"],
+    "MC_names": ["RBesT.MC.iter", "RBesT.MC.warmup", "RBesT.MC.thin", "RBesT.MC.init", "RBesT.MC.chains", "RBesT.MC.ncp", "RBesT.MC.s2z", "RBesT.MC.rescale", "RBesT.MC.save_warmup", "RBesT.MC.control"],
+    "argument_routes": {
+      "seed": "unsupported",
+      "cores": "formal"
+    },
+    "gMAP_body": ["{", "    call <- match.call()", "    if (is.character(family)) {", "        family <- get(family, mode = \"function\", envir = parent.frame())", "    }", "    if (is.function(family)) {", "        family <- family()", "    }", "    if (is.null(family$family)) {", "        print(family)", "        stop(\"'family' not recognized\")", "    }", "    assert_integerish(chains, lower = 0, any.missing = FALSE, len = 1)", "    if (missing(data)) {", "        data <- environment(formula)", "    }", "    mf <- match.call(expand.dots = FALSE)", "    m <- match(c(\"formula\", \"data\", \"subset\", \"offset\", \"weights\", \"tau.strata\", \"na.action\"), names(mf), 0)", "    mf <- mf[c(1, m)]", "    f <- Formula::Formula(formula)", "    mf[[1]] <- as.name(\"model.frame\")", "    mf$formula <- f", "    mf <- eval(mf, parent.frame())", "    mt <- terms(f, rhs = 1)", "    assert_that(length(f)[1] == 1)", "    has_intercept <- attr(terms(f, rhs = 1), \"intercept\") == 1", "    y <- model.response(mf)", "    if (is.matrix(y)) {", "        assert_that(ncol(y) == 2)", "        y.aux <- array(y[, 2])", "        y <- array(y[, 1])", "    }", "    else {", "        y <- array(y)", "        y.aux <- NULL", "    }", "    weights <- model.weights(mf)", "    H <- NROW(y)", "    if (missing(offset)) {", "        log_offset <- model.offset(model.part(f, data = mf, rhs = 1, terms = TRUE))", "    }", "    else {", "        log_offset <- model.offset(mf)", "    }", "    if (is.null(log_offset)) {", "        log_offset <- rep(0, H)", "    }", "    log_offset <- array(log_offset)", "    y_se <- array(rep(0, H))", "    r <- array(rep(0, H))", "    r_n <- array(rep(1, H))", "    count <- array(rep(0, H))", "    if (length(f)[2] == 1) {", "        group.factor <- 1:H", "    }", "    else {", "        group.factor <- model.part(f, data = mf, rhs = 2)", "        if (ncol(group.factor) != 1) {", "            stop(\"Grouping factor must be a single term (study).\")", "        }", "        group.factor <- group.factor[, 1]", "    }", "    if (!is.factor(group.factor)) {", "        group.factor <- factor(group.factor)", "    }", "    labels <- as.character(group.factor)", "    group.index <- array(as.integer(group.factor))", "    n.groups <- nlevels(group.factor)", "    n.groups.obs <- length(unique(group.index))", "    sigma_ref <- 0", "    sigma_guess <- 1", "    tau_guess <- 1", "    if (family$family == \"gaussian\") {", "        assert_that(family$link == \"identity\")", "        if (is.null(y.aux)) {", "            message(\"No standard error specified for normal data. Assuming standard error of 1 for all data items.\")", "            y.aux <- rep(1, H)", "        }", "        y_se <- y.aux", "        y_n <- weights", "        if (!is.null(y_se) & !is.null(y_n)) {", "            sigma_ref <- sqrt(sum(y_n) * 1/sum(1/y_se^2))", "            sigma_guess <- sigma_ref", "        }", "        else {", "            sigma_ref <- NULL", "            sigma_guess <- tau_guess", "        }", "        if (n.groups.obs > 1) {", "            tau_guess <- max(sigma_guess/10, sd(tapply(y, group.index, mean)))", "        }", "    }", "    if (family$family == \"binomial\") {", "        assert_that(family$link == \"logit\")", "        r <- y", "        nr <- y.aux", "        r_n <- y + y.aux", "        lodds <- log((y + 0.5)/(nr + 0.5))", "        p_bar <- mean(inv_logit(lodds))", "        sigma_guess <- 1/sqrt(p_bar * (1 - p_bar))", "        if (n.groups.obs > 1) {", "            tau_guess <- max(sigma_guess/10, sd(tapply(lodds, group.index, mean)))", "        }", "    }", "    if (family$family == \"poisson\") {", "        assert_that(family$link == \"log\")", "        count <- y", "        sigma_guess <- 1/exp(mean(log(y + 0.5) - log_offset))", "        if (n.groups.obs > 1) {", "            tau_guess <- max(sigma_guess/10, sd(tapply(log(y + 0.5) - log_offset, group.index, mean)))", "        }", "        else {", "            tau_guess <- sigma_guess", "        }", "    }", "    ulabels <- labels", "    if (length(unique(ulabels)) != length(ulabels)) {", "        group_column <- names(model.part(f, data = mf, rhs = 2))[1]", "        data_factors <- setdiff(names(.getXlevels(mt, mf)), group_column)", "        if (!is.null(model.extract(mf, \"tau.strata\"))) {", "            group_column <- c(group_column, \"(tau.strata)\")", "        }", "        label_columns <- c(group_column, data_factors)", "        if (length(label_columns) > 1) {", "            ulabels <- do.call(paste, c(mf[, label_columns], list(sep = \"/\")))", "        }", "        if (length(unique(ulabels)) != length(ulabels)) {", "            for (l in unique(labels)) {", "                ind <- labels == l", "                if (sum(ind) > 1) {", "                  ulabels[ind] <- paste(ulabels[ind], seq(1, sum(ind)), sep = \"/\")", "                }", "            }", "        }", "    }", "    tau.strata.factor <- model.extract(mf, \"tau.strata\")", "    if (is.null(tau.strata.factor)) {", "        tau.strata.factor <- rep(1, H)", "    }", "    else {", "        for (g in levels(group.factor)) {", "            gind <- group.factor == g", "            if (length(unique(tau.strata.factor[gind])) != 1) {", "                stop(\"Found multiple tau strata defined for group\", g, \"!\\nEach tau stratum must correspond to a unique group.\")", "            }", "        }", "    }", "    if (!is.factor(tau.strata.factor)) {", "        tau.strata.factor <- factor(tau.strata.factor)", "    }", "    tau.strata.index <- as.integer(tau.strata.factor)", "    n.tau.strata <- max(nlevels(tau.strata.factor), tau.strata.pred)", "    tau.strata.index <- array(as.integer(tau.strata.factor))", "    X <- model.matrix(f, mf, rhs = 1, contrasts.arg = contrasts)", "    est_strat <- function(alpha) {", "        z <- qnorm(1 - alpha/2)", "        theta_resp.strat <- switch(family$family, gaussian = cbind(y, y_se, y - z * y_se, y + z * y_se), binomial = cbind(r/r_n, ", "            sqrt(r/(r_n) * (1 - r/r_n)/r_n), BinaryExactCI(r, r_n, alpha, drop = FALSE)), poisson = cbind(count/exp(log_offset), ", "            sqrt(count/exp(2 * log_offset)), do.call(cbind, lapply(c(low = alpha/2, high = 1 - alpha/2), qgamma, shape = count + ", "                0.5 * (count == 0), rate = exp(log_offset)))))", "        dimnames(theta_resp.strat) <- list(ulabels, c(\"mean\", \"se\", paste0(c(100 * alpha/2, 100 * (1 - alpha/2)), \"%\")))", "        theta_resp.strat", "    }", "    theta_resp.strat <- est_strat(0.05)", "    theta.strat <- family$linkfun(theta_resp.strat)", "    fit.pooled <- if (family$family == \"gaussian\") {", "        glm.fit(X, y, weights = as.vector(1/y_se^2), offset = log_offset, family = family)", "    }", "    else {", "        glm.fit(X, model.response(mf), weights = as.vector(weights), offset = as.vector(log_offset), family = family)", "    }", "    theta.pooled <- fit.pooled$fitted.values", "    theta_resp.pooled <- family$linkinv(fit.pooled$fitted.values)", "    mX <- NCOL(X)", "    if (missing(beta.prior)) {", "        beta.prior <- .gmap_default_beta_prior(family$family, tau_guess)", "        message(paste(\"Assuming default prior dispersion for beta:\", paste(beta.prior, collapse = \", \")))", "    }", "    if (NCOL(beta.prior) == 1) {", "        if (length(beta.prior) != 1) {", "            assert_that(length(beta.prior) == mX)", "        }", "        else {", "            beta.prior <- rep(beta.prior, mX)", "        }", "        beta.prior.location <- rep(0, mX)", "        message(\"Assuming default prior location   for beta: \", paste(beta.prior.location, collapse = \", \"))", "        if (mX > 1) {", "            warning(\"Check default prior location for intercept and regression coefficients!\")", "        }", "        beta.prior <- cbind(mean = beta.prior.location, sd = beta.prior)", "    }", "    if (!is.matrix(beta.prior)) {", "        beta.prior <- matrix(beta.prior, mX, 2, byrow = TRUE, list(NULL, c(\"mean\", \"sd\")))", "    }", "    tau.dist <- match.arg(tau.dist)", "    if (missing(tau.prior)) {", "        stop(\"tau.prior must be set. This parameter is problem specific. Please consult documentation for details.\")", "        tau.prior <- switch(tau.dist, Fixed = c(1, 0), HalfNormal = c(0, 1), TruncNormal = c(0, 1), Uniform = c(0, 1), Gamma = c(1, ", "            1), InvGamma = c(2, 1), LogNormal = c(0, 1), TruncCauchy = c(0, 1), Exp = c(1, 0))", "        tau.prior <- matrix(tau.prior, nrow = 1, ncol = 2)", "    }", "    assert_that(is.numeric(tau.prior))", "    if (NCOL(tau.prior) == 1) {", "        if (n.tau.strata == 1 & length(tau.prior) == 2) {", "            tau.prior <- matrix(tau.prior, nrow = 1, ncol = 2)", "        }", "        if (n.tau.strata > 1 & !is.matrix(tau.prior) & tau.dist %in% c(\"LogNormal\", \"Gamma\", \"InvGamma\")) {", "            stop(\"Random effects dispersion distribution LogNormal, Gamma and InvGamma require matrix for tau.prior.\")", "        }", "        if (!is.matrix(tau.prior)) {", "            if (tau.dist %in% c(\"Fixed\", \"Exp\")) {", "                tau.prior <- cbind(tau.prior, 0)", "            }", "            else {", "                tau.prior <- cbind(0, tau.prior)", "            }", "        }", "    }", "    if (NROW(tau.prior) < n.tau.strata) {", "        stop(\"Multiple tau.strata defined, but tau.prior parameter not set for all strata.\")", "    }", "    if (NROW(tau.prior) > n.tau.strata) {", "        stop(\"More tau priors defined than tau.strata defined.\")", "    }", "    tau_prior_dist <- switch(tau.dist, Fixed = -1, HalfNormal = 0, TruncNormal = 1, Uniform = 2, Gamma = 3, InvGamma = 4, ", "        LogNormal = 5, TruncCauchy = 6, Exp = 7)", "    if (tau.dist == \"HalfNormal\") {", "        assert_that(all(tau.prior[, 1] == 0))", "    }", "    REdist <- match.arg(REdist)", "    re_dist <- ifelse(REdist == \"normal\", 0, 1)", "    re_dist_t_df <- t.df", "    link <- switch(family$family, gaussian = 1, binomial = 2, poisson = 3)", "    ncp <- getOption(\"RBesT.MC.ncp\", 3)", "    assert_integerish(ncp, lower = 0, upper = 3, any.missing = FALSE, len = 1)", "    ncp <- as.integer(ncp)", "    use_s2z <- getOption(\"RBesT.MC.s2z\", TRUE)", "    assert_flag(use_s2z)", "    assert_logical(prior_PD, FALSE, len = 1)", "    group.stratum <- rep(tau.strata.pred, n.groups)", "    for (i in seq_len(H)) {", "        group.stratum[group.index[i]] <- tau.strata.index[i]", "    }", "    quadrature <- .gmap_quadrature_approximation(family = family$family, y = y, y.se = y_se, r = r, n = r_n, count = count, ", "        log.offset = log_offset, X = X, beta.prior = beta.prior, group.index = group.index, group.stratum = group.stratum, ", "        tau.dist = tau.dist, tau.prior = tau.prior, prior_PD = prior_PD, t.df = if (REdist == \"t\") ", "            t.df", "        else Inf)", "    if (!quadrature$ok) {", "        warning(\"Quadrature-based initialization failed (\", quadrature$reason, \"); using heuristic sampler-scaling estimates and the non-centered Stan model parametrization for any automatic centering policy.\")", "    }", "    nInf <- 0.9 * (sigma_guess/tau_guess)^2", "    if (n.groups > 1) {", "        ms <- square_root_gamma_stats((n.groups - 1)/2, 2 * tau_guess^2/(n.groups - 1))", "        ms[2] <- sqrt(1 + 2/(n.groups - 1)) * ms[2]", "        heuristic_tau_raw_guess <- c(log(ms[1]) - log(sqrt((1 + ms[2]^2/ms[1]^2))), sqrt(log(1 + ms[2]^2/ms[1]^2)))", "    }", "    else {", "        heuristic_tau_raw_guess <- c(log(tau_guess), 1)", "    }", "    heuristic_beta_scale <- sigma_guess/sqrt(nInf)", "    tau_ok <- quadrature$ok && tau.dist != \"Fixed\" && all(is.finite(quadrature$log.tau.location)) && all(is.finite(quadrature$log.tau.scale)) && ", "        all(quadrature$log.tau.scale > 0)", "    beta_ok <- quadrature$ok && all(is.finite(quadrature$beta.scale)) && all(quadrature$beta.scale > 0)", "    group_ok <- quadrature$ok && all(is.finite(quadrature$group.scale)) && all(quadrature$group.scale > 0) && all(is.finite(quadrature$group.location))", "    tau_raw_guess <- if (tau_ok) {", "        rbind(location = quadrature$log.tau.location, scale = quadrature$log.tau.scale)", "    }", "    else {", "        rbind(location = rep(heuristic_tau_raw_guess[1], n.tau.strata), scale = rep(heuristic_tau_raw_guess[2], n.tau.strata))", "    }", "    beta_raw_guess <- rbind(mean = fit.pooled$coefficients, sd = if (beta_ok) ", "        quadrature$beta.scale", "    else rep(heuristic_beta_scale, mX))", "    group_scale_guess <- as.array(if (group_ok) ", "        quadrature$group.scale", "    else rep(heuristic_beta_scale, n.groups))", "    group_location_guess <- as.array(if (group_ok) ", "        quadrature$group.location", "    else numeric(n.groups))", "    re_center <- numeric(n.groups)", "    re_param <- ncp", "    if (ncp == 2L) {", "        re_param <- 1L", "        if (H > 1 && quadrature$ok && any(quadrature$group.information > 0)) {", "            informative <- quadrature$group.information > 0", "            if (min(quadrature$center[informative]) > 400/401) {", "                re_param <- 0L", "            }", "        }", "    }", "    else if (ncp == 3) {", "        if (quadrature$ok && any(quadrature$center > 0)) {", "            re_param <- 2L", "            re_center <- quadrature$center", "        }", "        else {", "            re_param <- 1L", "        }", "    }", "    if (re_param == 0L && !has_intercept) {", "        re_param <- 2L", "        re_center[] <- 1", "    }", "    re_center <- as.array(re_center)", "    fitData <- list(\"H\", \"X\", \"mX\", \"has_intercept\", \"use_s2z\", \"link\", \"y\", \"y_se\", \"r\", \"r_n\", \"count\", \"log_offset\", \"tau_prior_dist\", ", "        \"re_dist\", \"re_dist_t_df\", \"group.index\", \"n.groups\", \"tau.strata.index\", \"n.tau.strata\", \"tau.strata.pred\", \"beta.prior\", ", "        \"tau.prior\", \"re_param\", \"re_center\", \"tau_raw_guess\", \"beta_raw_guess\", \"group_scale_guess\", \"group_location_guess\", ", "        \"prior_PD\")", "    dataL <- mget(unlist(fitData), envir = as.environment(-1))", "    dataL$prior_PD <- as.integer(dataL$prior_PD)", "    dataL$has_intercept <- as.integer(dataL$has_intercept)", "    dataL$use_s2z <- as.integer(dataL$use_s2z)", "    names(dataL) <- gsub(\"\\\\.\", \"_\", names(dataL))", "    rescale <- getOption(\"RBesT.MC.rescale\", TRUE)", "    control <- .gmap_sampler_control(use_s2z)", "    verbose <- getOption(\"RBesT.verbose\", FALSE)", "    assert_flag(rescale)", "    assert_number(init, lower = 0, finite = TRUE)", "    if (!rescale) {", "        dataL$tau_raw_guess[2, ] <- 1", "        dataL$beta_raw_guess[2, ] <- 1", "        dataL$group_scale_guess[] <- 1", "    }", "    exclude_pars <- c(\"beta_raw\", \"tau_raw\", \"xi_eta\", \"beta_param\", \"s2z_quad\", \"s2z_log_det\")", "    if (!has_intercept) {", "        exclude_pars <- c(exclude_pars, \"theta_pred\", \"theta_resp_pred\")", "    }", "    if (verbose) {", "        exclude_pars <- c()", "    }", "    save_warmup <- getOption(\"RBesT.MC.save_warmup\", FALSE)", "    thin_input <- thin", "    build_gmap_output <- function(draws, draws_warmup, draws_diag, draws_warmup_diag, metadata_mcmc, beta, tau, Rhat.max, ", "        thin, backend) {", "        Out <- list(theta.strat = theta.strat, theta_resp.strat = theta_resp.strat, theta.pooled = theta.pooled, theta_resp.pooled = theta_resp.pooled, ", "            n.tau.strata = n.tau.strata, sigma_ref = sigma_ref, tau.strata.pred = tau.strata.pred, has_intercept = has_intercept, ", "            tau = tau, beta = beta, REdist = REdist, t.df = t.df, X = X, Rhat.max = Rhat.max, thin = thin, call = call, family = family, ", "            formula = f, model = mf, terms = mt, xlevels = .getXlevels(mt, mf), group.factor = group.factor, tau.strata.factor = tau.strata.factor, ", "            data = data, log_offset = log_offset, est_strat = est_strat, draws = draws, draws_warmup = draws_warmup, draws_diag = draws_diag, ", "            draws_warmup_diag = draws_warmup_diag, metadata_mcmc = metadata_mcmc, backend = backend, fit = NULL, fit.data = dataL)", "        structure(Out, class = c(\"gMAP\"))", "    }", "    if (chains == 0) {", "        beta <- rep(NA_real_, ncol(X))", "        tau <- rep(NA_real_, n.tau.strata)", "        names(beta) <- colnames(X)", "        names(tau) <- paste0(\"tau\", seq_len(n.tau.strata))", "        metadata_mcmc <- list(iter = as.integer(iter), warmup = as.integer(warmup), warmup_saved = 0L, chains = 0L, n_save_per_chain = 0L, ", "            post_warmup_saved = 0L, thin_input = as.integer(thin_input), thin_post = 1L, save_warmup = FALSE)", "        return(build_gmap_output(draws = .gmap_empty_draws_array(n_theta = nrow(theta_resp.strat), n_beta = ncol(X), n_tau = n.tau.strata, ", "            has_intercept = has_intercept), draws_warmup = NULL, draws_diag = .gmap_empty_diag_draws_array(), draws_warmup_diag = NULL, ", "            metadata_mcmc = metadata_mcmc, beta = beta, tau = tau, Rhat.max = NA_real_, thin = 1L, backend = \"none\"))", "    }", "    stan_msg <- capture.output(fit <- rstan::sampling(stanmodels$gMAP, data = dataL, warmup = warmup, iter = iter, chains = chains, ", "        cores = cores, thin = thin, init = init, refresh = 0, control = control, algorithm = \"NUTS\", open_progress = FALSE, ", "        pars = exclude_pars, include = FALSE, save_warmup = save_warmup))", "    if (attributes(fit)$mode != 0) {", "        stop(\"Stan sampler did not run successfully!\")", "    }", "    if (verbose) {", "        cat(paste(c(stan_msg, \"\"), collapse = \"\\n\"))", "    }", "    draws <- .gmap_extract_draws_array(fit, inc_warmup = FALSE)", "    draws_diag <- .gmap_extract_diag_draws_array(fit, inc_warmup = FALSE)", "    draws_warmup <- NULL", "    draws_warmup_diag <- NULL", "    if (save_warmup) {", "        draws_all <- .gmap_extract_draws_array(fit, inc_warmup = TRUE)", "        n_warmup <- fit@sim$warmup2[[1]]", "        if (n_warmup > 0) {", "            draws_warmup <- posterior::subset_draws(draws_all, iteration = seq_len(n_warmup))", "        }", "        draws_warmup_diag <- .gmap_extract_diag_draws_array(fit, inc_warmup = TRUE)", "        if (!is.null(draws_warmup_diag) && n_warmup > 0) {", "            draws_warmup_diag <- posterior::subset_draws(draws_warmup_diag, iteration = seq_len(n_warmup))", "        }", "    }", "    metadata_mcmc <- .gmap_mcmc_metadata(fit, thin_input = thin_input, save_warmup = save_warmup)", "    beta_summary <- .gmap_summary(list(draws = draws), variables = posterior::variables(posterior::subset_draws(draws, variable = \"beta\")))", "    tau_summary <- .gmap_summary(list(draws = draws), variables = posterior::variables(posterior::subset_draws(draws, variable = \"tau\")))", "    beta <- beta_summary[, \"mean\"]", "    tau <- tau_summary[, \"mean\"]", "    names(beta) <- colnames(X)", "    names(tau) <- paste0(\"tau\", seq(n.tau.strata))", "    sampler_summary <- .gmap_sampler_summary(list(draws = draws), variables = c(posterior::variables(posterior::subset_draws(draws, ", "        variable = \"beta\")), posterior::variables(posterior::subset_draws(draws, variable = \"tau\")), \"lp__\"))", "    Rhat.max <- max(sampler_summary$rhat, na.rm = TRUE)", "    if (Rhat.max > 1.1) {", "        warning(\"Maximal Rhat > 1.1. Consider increasing RBesT.MC.warmup MCMC parameter.\")", "    }", "    Neff.min <- min(sampler_summary$ess_bulk, na.rm = TRUE)", "    if (Neff.min < 1000) {", "        message(\"Final MCMC sample equivalent to less than 1000 independent draws.\\nPlease consider increasing the MCMC simulation size.\")", "    }", "    thin <- 1", "    n_divergent <- .gmap_divergence_count(list(draws_diag = draws_diag))", "    if (n_divergent > 0) {", "        warning(paste(\"In total\", n_divergent, \"divergent transitions occured during the sampling phase.\\nPlease consider increasing adapt_delta closer to 1 with the following command prior to gMAP:\\noptions(RBesT.MC.control=list(adapt_delta=0.99))\"))", "    }", "    build_gmap_output(draws = draws, draws_warmup = draws_warmup, draws_diag = draws_diag, draws_warmup_diag = draws_warmup_diag, ", "        metadata_mcmc = metadata_mcmc, beta = beta, tau = tau, Rhat.max = Rhat.max, thin = thin, backend = \"rstan\")", "}"],
+    "methods": {
+      "ess.betaMix": ["function (mix, method = c(\"elir\", \"moment\", \"morita\"), ..., s = 100) ", "{", "    method <- match.arg(method)", "    call_arg_names <- names(match.call())", "    family_arg_is_set <- \"family\" %in% call_arg_names", "    assert_that(!family_arg_is_set, msg = \"Argument family is only supported for normal mixtures.\")", "    if (method == \"elir\") {", "        if (!test_numeric(mix[2, ], lower = 1, finite = TRUE, any.missing = FALSE) || !test_numeric(mix[3, ], lower = 1, ", "            finite = TRUE, any.missing = FALSE)) {", "            stop(\"At least one parameter of the beta mixtures is less than 1.\\n\", \"This leads to an ill-defined elir ess since the defining integral diverges.\\n\", ", "                \"Consider constraining all parameters to be greater than 1 (use constrain_gt1=TRUE argument for EM fitting functions).\")", "        }", "        elir <- integrate_density(mix, lir(mix, betaMixInfo, bernoulliFisherInfo_inverse))", "        if (elir < 0) {", "            warning(\"Negative ESS elir found indicating unstable integration of the elir ratio.\\nConsider estimating the ESS elir on the logit scale for the respective transformed density and use the family=binomial argument.\")", "        }", "        return(elir)", "    }", "    if (method == \"moment\") {", "        smix <- summary(mix)", "        res <- sum(ms2beta(smix[\"mean\"], smix[\"sd\"]))", "        names(res) <- NULL", "        return(res)", "    }", "    locEst <- calc_loc(mix, \"mode\")", "    deriv2.prior <- betaMixInfo(mix, locEst)", "    alphaP0 <- locEst/s", "    betaP0 <- (1 - locEst)/s", "    info.prior0 <- betaInfo(locEst, alphaP0, betaP0)", "    if (any(rowSums(mix[2:3, , drop = FALSE]) < 10/s)) {", "        warning(\"Some of the mixture components have a scale which is large compared to the rescaling factor s. Consider increasing s.\")", "    }", "    pd0 <- dmix(preddist(mix, n = 1), 0)", "    Einfo <- binomialInfo(0, locEst, 1) * pd0 + binomialInfo(1, locEst, 1) * (1 - pd0)", "    return(unname((deriv2.prior - info.prior0)/Einfo))", "}"],
+      "ess.normMix": ["function (mix, method = c(\"elir\", \"moment\", \"morita\"), ..., family = gaussian, sigma, s = 100) ", "{", "    method <- match.arg(method)", "    if (is.character(family)) {", "        family <- get(family, mode = \"function\", envir = parent.frame())", "    }", "    if (is.function(family)) {", "        family <- family()", "    }", "    if (is.null(family$family)) {", "        print(family)", "        stop(\"'family' not recognized\")", "    }", "    is_gaussian_family <- family$family == \"gaussian\"", "    if (!is_gaussian_family) {", "        assert_that(family$dispersion == 1, msg = \"Only dispersion unity is supported for non-gaussian families.\")", "    }", "    normTransformedFisherInfo_inverse <- make_normTransformedFisherInfo_inverse(family)", "    if (!is_gaussian_family) {", "        sigma <- 1", "    }", "    else {", "        if (missing(sigma)) {", "            sigma <- RBesT::sigma(mix)", "            message(\"Using default prior reference scale \", sigma)", "        }", "    }", "    assert_number(sigma, lower = 0)", "    tauSq <- sigma^2", "    mu <- mix[2, ]", "    sigma <- mix[3, ]", "    sigmaSq <- sigma^2", "    if (method == \"elir\") {", "        elir <- integrate_density(mix, lir(mix, normMixInfo, normTransformedFisherInfo_inverse))", "        if (is_gaussian_family) {", "            elir <- elir * tauSq", "        }", "        return(elir)", "    }", "    if (method == \"moment\") {", "        smix <- summary(mix)", "        if (is_gaussian_family && family$link == \"identity\") {", "            expected_info <- 1", "        }", "        else {", "            expected_info <- integrate_density(mix, normTransformedFisherInfo_inverse)", "        }", "        if (is_gaussian_family) {", "            expected_info <- tauSq * expected_info", "        }", "        res <- expected_info/smix[\"sd\"]^2", "        return(unname(res))", "    }", "    locEst <- calc_loc(mix, \"mode\")", "    deriv2.prior <- normMixInfo(mix, locEst)", "    muP0 <- locEst", "    sigmaP0Sq <- s * max(sigmaSq)", "    info.prior0 <- normInfo(locEst, muP0, sqrt(sigmaP0Sq))", "    mode_info <- 1/normTransformedFisherInfo_inverse(locEst)", "    if (is_gaussian_family) {", "        mode_info <- mode_info/tauSq", "    }", "    return(unname((deriv2.prior - info.prior0)/mode_info))", "}"],
+      "robustify.betaMix": ["function (priormix, weight, mean, n = 1, ...) ", "{", "    assert_number(weight, lower = 0, upper = 1)", "    assert_number(n, lower = 0, finite = TRUE)", "    if (missing(mean)) {", "        message(\"Using default mean for robust component of 1/2.\")", "        mean <- 1/2", "    }", "    assert_number(mean, lower = 0, upper = 1)", "    rob <- mixbeta(robust = c(1, mean, n + 1), param = \"mn\")", "    mixcombine(priormix, rob, weight = c(1 - weight, weight))", "}"],
+      "robustify.normMix": ["function (priormix, weight, mean, n = 1, ..., sigma) ", "{", "    assert_number(weight, lower = 0, upper = 1)", "    assert_number(n, lower = 0, finite = TRUE)", "    if (missing(mean)) {", "        s <- summary(priormix)", "        message(paste(\"Using default mean for robust component; the mean of the prior which is\", s[\"mean\"], \".\"))", "        mean <- s[\"mean\"]", "    }", "    assert_number(mean, finite = TRUE)", "    if (missing(sigma)) {", "        message(\"Using default prior reference scale \", RBesT::sigma(priormix))", "        sigma <- RBesT::sigma(priormix)", "    }", "    rob <- mixnorm(robust = c(1, mean, n), param = \"mn\", sigma = sigma)", "    mixcombine(priormix, rob, weight = c(1 - weight, weight))", "}"],
+      "postmix.betaMix": ["function (priormix, data, n, r, ...) ", "{", "    if (!missing(data)) {", "        assert_that(all(data %in% c(0, 1)))", "        r <- sum(data)", "        n <- length(data)", "    }", "    w <- log(priormix[1, , drop = FALSE]) + dBetaBinomial(r, n, priormix[2, , drop = FALSE], priormix[3, , drop = FALSE], ", "        log = TRUE)", "    priormix[1, ] <- exp(w - matrixStats::logSumExp(w))", "    priormix[2, ] <- priormix[2, , drop = FALSE] + r", "    priormix[3, ] <- priormix[3, , drop = FALSE] + n - r", "    class(priormix) <- c(\"betaMix\", \"mix\")", "    priormix", "}"],
+      "postmix.normMix": ["function (priormix, data, n, m, se, ...) ", "{", "    if (!missing(data)) {", "        m <- mean(data)", "        n <- length(data)", "        se <- sd(data)/sqrt(n)", "    }", "    else {", "        if (missing(m) & (missing(n) | missing(se))) {", "            stop(\"Either raw data or summary data (m and se) must be given.\")", "        }", "        if (!missing(se) & !missing(n)) {", "            sigma(priormix) <- se * sqrt(n)", "            message(paste0(\"Updating reference scale to \", sigma(priormix), \".\\nIt is recommended to use the sigma command instead.\\nSee ?sigma or ?mixnorm.\"))", "        }", "        if (missing(se) & !missing(n)) {", "            message(\"Using default prior reference scale \", sigma(priormix))", "            se <- sigma(priormix)/sqrt(n)", "        }", "    }", "    dataPrec <- 1/se^2", "    if (isTRUE(dataPrec == 0)) {", "        return(priormix)", "    }", "    priorPrec <- 1/priormix[3, , drop = FALSE]^2", "    postPrec <- priorPrec + dataPrec", "    sigmaPred <- sqrt(priormix[3, , drop = FALSE]^2 + se^2)", "    lw <- log(priormix[1, , drop = FALSE]) + dnorm(m, priormix[2, , drop = FALSE], sigmaPred, log = TRUE)", "    priormix[1, ] <- exp(lw - matrixStats::logSumExp(lw))", "    priormix[2, ] <- (priormix[2, , drop = FALSE] * priorPrec + m * dataPrec)/postPrec", "    priormix[3, ] <- 1/sqrt(postPrec)", "    class(priormix) <- c(\"normMix\", \"mix\")", "    priormix", "}"],
+      "summary.betaMix": ["function (object, probs = c(0.025, 0.5, 0.975), ...) ", "{", "    p <- object[1, ]", "    a <- object[2, ]", "    b <- object[3, ]", "    m <- a/(a + b)", "    v <- m * (1 - m)/(a + b + 1)", "    m2 <- v + m^2", "    mmix <- sum(p * m)", "    vmix <- sum(p * (m2 - (mmix)^2))", "    q <- c()", "    if (length(probs) != 0) {", "        q <- qmix.betaMix(object, p = probs)", "        names(q) <- paste(format(probs * 100, digits = 2), \"%\", sep = \"\")", "    }", "    c(mean = mmix, sd = sqrt(vmix), q)", "}"],
+      "summary.normMix": ["function (object, probs = c(0.025, 0.5, 0.975), ...) ", "{", "    p <- object[1, ]", "    m <- object[2, ]", "    v <- object[3, ]^2", "    m2 <- v + m^2", "    mmix <- sum(p * m)", "    vmix <- sum(p * (m2 - (mmix)^2))", "    q <- c()", "    if (length(probs) != 0) {", "        q <- qmix.normMix(object, p = probs)", "        names(q) <- paste(format(probs * 100, digits = 2), \"%\", sep = \"\")", "    }", "    c(mean = mmix, sd = sqrt(vmix), q)", "}"]
+    }
+  },
+  "AS": {
+    "status": "OK",
+    "output_directory": "C:\\Users\\User\\AppData\\Local\\Temp\\RtmpsnFNJD\\mapriors-AS-smoke-498c481f1101",
+    "result": {
+      "id": "AS",
+      "status": "OK",
+      "configuration_sha256": "35ef7fe9ae104216c8b18b9a3a9c96fb9d31c16b37b80ebdad4733c512284447",
+      "seed": 36001,
+      "data": [
+        {
+          "study": "Study 1",
+          "r": 23,
+          "n": 107
+        },
+        {
+          "study": "Study 2",
+          "r": 12,
+          "n": 44
+        },
+        {
+          "study": "Study 3",
+          "r": 19,
+          "n": 51
+        },
+        {
+          "study": "Study 4",
+          "r": 9,
+          "n": 39
+        },
+        {
+          "study": "Study 5",
+          "r": 39,
+          "n": 139
+        },
+        {
+          "study": "Study 6",
+          "r": 6,
+          "n": 20
+        },
+        {
+          "study": "Study 7",
+          "r": 9,
+          "n": 78
+        },
+        {
+          "study": "Study 8",
+          "r": 10,
+          "n": 35
+        }
+      ],
+      "data_derivation": null,
+      "predictive_source": "stan theta_resp_pred",
+      "smoke_only": true,
+      "priors": {
+        "tau": {
+          "distribution": "HalfNormal",
+          "scale": 1
+        },
+        "beta": {
+          "distribution": "normal",
+          "mean": 0,
+          "sd": 2
+        }
+      },
+      "sigma": null,
+      "diagnostics": {
+        "rhat": {
+          "beta": 1.00341622011603,
+          "tau": 0.999189575895975,
+          "predictive": 1.00332601961856
+        },
+        "divergences": 0,
+        "divergences_by_chain": 0,
+        "retained_per_chain": 1000,
+        "chains": 1,
+        "predictive_source": "stan theta_resp_pred",
+        "predictive_parameters": ["theta_pred", "theta_resp_pred"],
+        "oracle_ok": true
+      },
+      "B1": {
+        "predictive": {
+          "mean": {
+            "value": 0.257198235635949,
+            "mcse": 0.00282927943360093
+          },
+          "sd": {
+            "value": 0.0823257697814841,
+            "mcse": 0.00302608356124374
+          },
+          "q2.5": {
+            "value": 0.112732818757538,
+            "mcse": 0.00909256776198249
+          },
+          "q50": {
+            "value": 0.249232643676422,
+            "mcse": 0.00267477955096987
+          },
+          "q97.5": {
+            "value": 0.456186905695957,
+            "mcse": 0.0103251531526108
+          }
+        },
+        "tau": {
+          "mean": {
+            "value": 0.366390653712108,
+            "mcse": 0.00794199891730228
+          },
+          "median": {
+            "value": 0.339361191291093,
+            "mcse": 0.00888851230772308
+          }
+        },
+        "beta": {
+          "mean": {
+            "value": -1.09974148927869,
+            "mcse": 0.00588395278037342
+          },
+          "sd": {
+            "value": 0.18223238486058,
+            "mcse": 0.00502902303629919
+          }
+        }
+      },
+      "automixfit": {
+        "family": "beta",
+        "components": [
+          {
+            "w": 0.653978459988966,
+            "a": 18.8101058272156,
+            "b": 57.2753639317047
+          },
+          {
+            "w": 0.346021540011035,
+            "a": 3.37902961029246,
+            "b": 8.88835568157578
+          }
+        ],
+        "sigma": null
+      },
+      "A1": {
+        "applicable": true,
+        "yi": [-1.29532258291416, -0.980829253011726, -0.521296923633286, -1.20397280432594, -0.941608539858445, -0.847297860387204, -2.03688192726104, -0.916290731874155],
+        "vi": [0.0553830227743271, 0.114583333333333, 0.0838815789473684, 0.144444444444444, 0.0356410256410256, 0.238095238095238, 0.1256038647343, 0.14],
+        "mu": -1.08493285039871,
+        "se": 0.151817708114527,
+        "tau2": 0.083433581900879,
+        "QE": 12.9814237051719
+      },
+      "A2": {
+        "MAP": {
+          "mixture": {
+            "family": "beta",
+            "components": [
+              {
+                "w": 0.653978459988966,
+                "a": 18.8101058272156,
+                "b": 57.2753639317047
+              },
+              {
+                "w": 0.346021540011035,
+                "a": 3.37902961029246,
+                "b": 8.88835568157578
+              }
+            ],
+            "sigma": null
+          },
+          "grid": [0.025, 0.0725, 0.12, 0.1675, 0.215, 0.2625, 0.31, 0.3575, 0.405, 0.4525, 0.5, 0.5475, 0.595, 0.6425, 0.69, 0.7375, 0.785, 0.8325, 0.88, 0.9275, 0.975],
+          "density": [0.0363441042742113, 0.30881006999424, 0.764234681732992, 2.44101249244496, 5.71632560251449, 5.89799429543375, 3.14799297702037, 1.26211348538713, 0.618719757902545, 0.380385828336916, 0.233346234062162, 0.131683540049445, 0.0669194812112227, 0.0300278807424132, 0.0115561979251501, 0.00364590160786096, 0.000875883936533771, 0.000140560149957279, 1.15529903973662e-05, 2.45865340874822e-07, 6.23361891975958e-11],
+          "cdf": [0.000281732306232611, 0.00765497536368814, 0.0319733918969867, 0.0988973271358276, 0.294142361171155, 0.588653738829463, 0.805884287439992, 0.90414522330731, 0.945845697997436, 0.968942694703614, 0.983311922266885, 0.991820116682119, 0.996407501706949, 0.998618972174138, 0.999550874103447, 0.999882684683842, 0.999977368368717, 0.99999721965079, 0.999999838819361, 0.999999997956452, 0.999999999999824],
+          "summary": {
+            "mean": 0.256989777227049,
+            "sd": 0.083451909212609
+          },
+          "quantiles": {
+            "q2.5": 0.110019938923053,
+            "q50": 0.248053832845434,
+            "q97.5": 0.469816805639809
+          },
+          "postmix": {
+            "new_data": {
+              "r": 12,
+              "n": 40
+            },
+            "mixture": {
+              "family": "beta",
+              "components": [
+                {
+                  "w": 0.729987842326591,
+                  "a": 30.8101058272156,
+                  "b": 85.2753639317047
+                },
+                {
+                  "w": 0.270012157673409,
+                  "a": 15.3790296102925,
+                  "b": 36.8883556815758
+                }
+              ],
+              "sigma": null
+            }
+          },
+          "ess": {
+            "moment": 26.4181459033835,
+            "morita": 63.4823997529554,
+            "elir": 38.6909773883425
+          }
+        },
+        "robust": [
+          {
+            "weight": 0.1,
+            "result": {
+              "mixture": {
+                "family": "beta",
+                "components": [
+                  {
+                    "w": 0.588580613990068,
+                    "a": 18.8101058272156,
+                    "b": 57.2753639317047
+                  },
+                  {
+                    "w": 0.311419386009932,
+                    "a": 3.37902961029246,
+                    "b": 8.88835568157578
+                  },
+                  {
+                    "w": 0.0999999999999999,
+                    "a": 1,
+                    "b": 1
+                  }
+                ],
+                "sigma": null
+              },
+              "grid": [0.025, 0.0725, 0.12, 0.1675, 0.215, 0.2625, 0.31, 0.3575, 0.405, 0.4525, 0.5, 0.5475, 0.595, 0.6425, 0.69, 0.7375, 0.785, 0.8325, 0.88, 0.9275, 0.975],
+              "density": [0.13270969384679, 0.377929062994815, 0.787811213559692, 2.29691124320046, 5.24469304226303, 5.40819486589037, 2.93319367931833, 1.23590213684841, 0.65684778211229, 0.442347245503224, 0.310011610655946, 0.2185151860445, 0.1602275330901, 0.127025092668172, 0.110400578132635, 0.103281311447075, 0.10078829554288, 0.100126504134961, 0.100010397691358, 0.100000221278807, 0.100000000056103],
+              "cdf": [0.00275355907560935, 0.0141394778273193, 0.040776052707288, 0.105757594422245, 0.28622812505404, 0.556038364946516, 0.756295858695993, 0.849480700976578, 0.891761128197691, 0.917298425233252, 0.934980730040195, 0.947388105013906, 0.956266751536254, 0.963007074956723, 0.968595786693101, 0.973644416215457, 0.978479631531845, 0.983247497685711, 0.987999854937424, 0.992749998160806, 0.997499999999841],
+              "summary": {
+                "mean": 0.281290799504344,
+                "sd": 0.141124021778485
+              },
+              "quantiles": {
+                "q2.5": 0.0960259596370418,
+                "q50": 0.2524814490901,
+                "q97.5": 0.750693209862416
+              },
+              "postmix": {
+                "new_data": {
+                  "r": 12,
+                  "n": 40
+                },
+                "mixture": {
+                  "family": "beta",
+                  "components": [
+                    {
+                      "w": 0.706149507762128,
+                      "a": 30.8101058272156,
+                      "b": 85.2753639317047
+                    },
+                    {
+                      "w": 0.261194695548867,
+                      "a": 15.3790296102925,
+                      "b": 36.8883556815758
+                    },
+                    {
+                      "w": 0.0326557966890061,
+                      "a": 13,
+                      "b": 29
+                    }
+                  ],
+                  "sigma": null
+                }
+              },
+              "ess": {
+                "moment": 9.15095360367332,
+                "morita": 58.5871028815304,
+                "elir": 32.47252288845
+              }
+            }
+          },
+          {
+            "weight": 0.2,
+            "result": {
+              "mixture": {
+                "family": "beta",
+                "components": [
+                  {
+                    "w": 0.523182767991172,
+                    "a": 18.8101058272156,
+                    "b": 57.2753639317047
+                  },
+                  {
+                    "w": 0.276817232008828,
+                    "a": 3.37902961029246,
+                    "b": 8.88835568157578
+                  },
+                  {
+                    "w": 0.2,
+                    "a": 1,
+                    "b": 1
+                  }
+                ],
+                "sigma": null
+              },
+              "grid": [0.025, 0.0725, 0.12, 0.1675, 0.215, 0.2625, 0.31, 0.3575, 0.405, 0.4525, 0.5, 0.5475, 0.595, 0.6425, 0.69, 0.7375, 0.785, 0.8325, 0.88, 0.9275, 0.975],
+              "density": [0.229075283419369, 0.447048055995391, 0.811387745386393, 2.15280999395597, 4.77306048201158, 4.91839543634699, 2.71839438161629, 1.2096907883097, 0.694975806322035, 0.504308662669533, 0.38667698724973, 0.305346832039556, 0.253535584968978, 0.22402230459393, 0.20924495834012, 0.202916721286289, 0.200700707149227, 0.200112448119966, 0.200009242392318, 0.200000196692273, 0.200000000049869],
+              "cdf": [0.00522538584498609, 0.0206239802909505, 0.0495787135175893, 0.112617861708662, 0.278313888936924, 0.52342299106357, 0.706707429951993, 0.794816178645847, 0.837676558397948, 0.865654155762891, 0.886649537813507, 0.902956093345694, 0.916126001365559, 0.92739517773931, 0.937640699282757, 0.947406147747072, 0.956981894694973, 0.966497775720632, 0.975999871055488, 0.985499998365161, 0.994999999999859],
+              "summary": {
+                "mean": 0.305591821781639,
+                "sd": 0.178007523793788
+              },
+              "quantiles": {
+                "q2.5": 0.0817044544989582,
+                "q50": 0.257810462640007,
+                "q97.5": 0.875002410454102
+              },
+              "postmix": {
+                "new_data": {
+                  "r": 12,
+                  "n": 40
+                },
+                "mixture": {
+                  "family": "beta",
+                  "components": [
+                    {
+                      "w": 0.67845514131537,
+                      "a": 30.8101058272156,
+                      "b": 85.2753639317047
+                    },
+                    {
+                      "w": 0.250950941877773,
+                      "a": 15.3790296102925,
+                      "b": 36.8883556815758
+                    },
+                    {
+                      "w": 0.070593916806857,
+                      "a": 13,
+                      "b": 29
+                    }
+                  ],
+                  "sigma": null
+                }
+              },
+              "ess": {
+                "moment": 5.69699287224716,
+                "morita": 54.0789781967087,
+                "elir": 27.1400212303348
+              }
+            }
+          },
+          {
+            "weight": 0.5,
+            "result": {
+              "mixture": {
+                "family": "beta",
+                "components": [
+                  {
+                    "w": 0.326989229994483,
+                    "a": 18.8101058272156,
+                    "b": 57.2753639317047
+                  },
+                  {
+                    "w": 0.173010770005518,
+                    "a": 3.37902961029246,
+                    "b": 8.88835568157578
+                  },
+                  {
+                    "w": 0.5,
+                    "a": 1,
+                    "b": 1
+                  }
+                ],
+                "sigma": null
+              },
+              "grid": [0.025, 0.0725, 0.12, 0.1675, 0.215, 0.2625, 0.31, 0.3575, 0.405, 0.4525, 0.5, 0.5475, 0.595, 0.6425, 0.69, 0.7375, 0.785, 0.8325, 0.88, 0.9275, 0.975],
+              "density": [0.518172052137105, 0.65440503499712, 0.882117340866496, 1.72050624622248, 3.35816280125724, 3.44899714771687, 2.07399648851018, 1.13105674269356, 0.809359878951272, 0.690192914168458, 0.616673117031081, 0.565841770024722, 0.533459740605611, 0.515013940371206, 0.505778098962575, 0.50182295080393, 0.500437941968267, 0.500070280074978, 0.500005776495199, 0.50000012293267, 0.500000000031168],
+              "cdf": [0.0126408661531163, 0.040077487681844, 0.0759866959484933, 0.133198663567914, 0.254571180585578, 0.425576869414731, 0.557942143719996, 0.630822611653654, 0.675422848998718, 0.710721347351807, 0.741655961133442, 0.769660058341059, 0.795703750853474, 0.820559486087069, 0.844775437051723, 0.86869134234192, 0.892488684184358, 0.916248609825395, 0.93999991940968, 0.963749998978226, 0.987499999999912],
+              "summary": {
+                "mean": 0.378494888613524,
+                "sd": 0.244769829299531
+              },
+              "quantiles": {
+                "q2.5": 0.0478212077258796,
+                "q50": 0.286178172856993,
+                "q97.5": 0.95000109477159
+              },
+              "postmix": {
+                "new_data": {
+                  "r": 12,
+                  "n": 40
+                },
+                "mixture": {
+                  "family": "beta",
+                  "components": [
+                    {
+                      "w": 0.559882289925475,
+                      "a": 30.8101058272156,
+                      "b": 85.2753639317047
+                    },
+                    {
+                      "w": 0.207092524533131,
+                      "a": 15.3790296102925,
+                      "b": 36.8883556815758
+                    },
+                    {
+                      "w": 0.233025185541393,
+                      "a": 13,
+                      "b": 29
+                    }
+                  ],
+                  "sigma": null
+                }
+              },
+              "ess": {
+                "moment": 2.92634948595206,
+                "morita": 41.6155398607833,
+                "elir": 13.4108379901299
+              }
+            }
+          }
+        ]
+      },
+      "warnings": [],
+      "runtime_seconds": 1.58
+    }
+  },
+  "AS_fit": {
+    "class": "gMAP",
+    "names": ["theta.strat", "theta_resp.strat", "theta.pooled", "theta_resp.pooled", "n.tau.strata", "sigma_ref", "tau.strata.pred", "has_intercept", "tau", "beta", "REdist", "t.df", "X", "Rhat.max", "thin", "call", "family", "formula", "model", "terms", "xlevels", "group.factor", "tau.strata.factor", "data", "log_offset", "est_strat", "draws", "draws_warmup", "draws_diag", "draws_warmup_diag", "metadata_mcmc", "backend", "fit", "fit.data"],
+    "fit_slot_class": null,
+    "stanfit_count": 0,
+    "extract_dim": [1000, 1, 13],
+    "parameter_names": ["theta[1]", "theta[2]", "theta[3]", "theta[4]", "theta[5]", "theta[6]", "theta[7]", "theta[8]", "tau[1]", "beta[1]", "theta_pred", "theta_resp_pred", "lp__"],
+    "metadata_mcmc": {
+      "iter": 1500,
+      "warmup": 500,
+      "warmup_saved": 0,
+      "chains": 1,
+      "n_save_per_chain": 1000,
+      "post_warmup_saved": 1000,
+      "thin_input": 1,
+      "thin_post": 1,
+      "save_warmup": false
+    },
+    "backend": "rstan"
+  },
+  "crohn": {
+    "with_weights": {
+      "weights": [74, 166, 328, 20, 25, 58],
+      "data": [
+        {
+          "study": "Gastr06",
+          "y": -51,
+          "se": 10.2297922094561,
+          "n": 74
+        },
+        {
+          "study": "AIMed07",
+          "y": -49,
+          "se": 6.83012462621573,
+          "n": 166
+        },
+        {
+          "study": "NEJM07",
+          "y": -36,
+          "se": 4.85898714729325,
+          "n": 328
+        },
+        {
+          "study": "Gastr01a",
+          "y": -47,
+          "se": 19.6773982019981,
+          "n": 20
+        },
+        {
+          "study": "APhTh04",
+          "y": -90,
+          "se": 17.6,
+          "n": 25
+        },
+        {
+          "study": "Gastr01b",
+          "y": -54,
+          "se": 11.5549660916556,
+          "n": 58
+        }
+      ],
+      "seed": 36004,
+      "fit": {
+        "class": "gMAP",
+        "names": ["theta.strat", "theta_resp.strat", "theta.pooled", "theta_resp.pooled", "n.tau.strata", "sigma_ref", "tau.strata.pred", "has_intercept", "tau", "beta", "REdist", "t.df", "X", "Rhat.max", "thin", "call", "family", "formula", "model", "terms", "xlevels", "group.factor", "tau.strata.factor", "data", "log_offset", "est_strat", "draws", "draws_warmup", "draws_diag", "draws_warmup_diag", "metadata_mcmc", "backend", "fit", "fit.data"],
+        "fit_slot_class": null,
+        "stanfit_count": 0,
+        "extract_dim": [1000, 1, 11],
+        "parameter_names": ["theta[1]", "theta[2]", "theta[3]", "theta[4]", "theta[5]", "theta[6]", "tau[1]", "beta[1]", "theta_pred", "theta_resp_pred", "lp__"],
+        "metadata_mcmc": {
+          "iter": 1500,
+          "warmup": 500,
+          "warmup_saved": 0,
+          "chains": 1,
+          "n_save_per_chain": 1000,
+          "post_warmup_saved": 1000,
+          "thin_input": 1,
+          "thin_post": 1,
+          "save_warmup": false
+        },
+        "backend": "rstan"
+      },
+      "beta": {
+        "mean": -49.7308949498761,
+        "sd": 8.50275593952201
+      },
+      "tau": {
+        "mean": 14.4216718918207,
+        "sd": 9.47776106684513
+      },
+      "predictive_parameter": "theta_resp_pred",
+      "predictive": {
+        "mean": -49.064877126899,
+        "sd": 19.8193179028762
+      }
+    },
+    "without_weights": {
+      "weights": null,
+      "data": [
+        {
+          "study": "Gastr06",
+          "y": -51,
+          "se": 10.2297922094561,
+          "n": 74
+        },
+        {
+          "study": "AIMed07",
+          "y": -49,
+          "se": 6.83012462621573,
+          "n": 166
+        },
+        {
+          "study": "NEJM07",
+          "y": -36,
+          "se": 4.85898714729325,
+          "n": 328
+        },
+        {
+          "study": "Gastr01a",
+          "y": -47,
+          "se": 19.6773982019981,
+          "n": 20
+        },
+        {
+          "study": "APhTh04",
+          "y": -90,
+          "se": 17.6,
+          "n": 25
+        },
+        {
+          "study": "Gastr01b",
+          "y": -54,
+          "se": 11.5549660916556,
+          "n": 58
+        }
+      ],
+      "seed": 36004,
+      "fit": {
+        "class": "gMAP",
+        "names": ["theta.strat", "theta_resp.strat", "theta.pooled", "theta_resp.pooled", "n.tau.strata", "sigma_ref", "tau.strata.pred", "has_intercept", "tau", "beta", "REdist", "t.df", "X", "Rhat.max", "thin", "call", "family", "formula", "model", "terms", "xlevels", "group.factor", "tau.strata.factor", "data", "log_offset", "est_strat", "draws", "draws_warmup", "draws_diag", "draws_warmup_diag", "metadata_mcmc", "backend", "fit", "fit.data"],
+        "fit_slot_class": null,
+        "stanfit_count": 0,
+        "extract_dim": [1000, 1, 11],
+        "parameter_names": ["theta[1]", "theta[2]", "theta[3]", "theta[4]", "theta[5]", "theta[6]", "tau[1]", "beta[1]", "theta_pred", "theta_resp_pred", "lp__"],
+        "metadata_mcmc": {
+          "iter": 1500,
+          "warmup": 500,
+          "warmup_saved": 0,
+          "chains": 1,
+          "n_save_per_chain": 1000,
+          "post_warmup_saved": 1000,
+          "thin_input": 1,
+          "thin_post": 1,
+          "save_warmup": false
+        },
+        "backend": "rstan"
+      },
+      "beta": {
+        "mean": -49.7308949498761,
+        "sd": 8.50275593952201
+      },
+      "tau": {
+        "mean": 14.4216718918207,
+        "sd": 9.47776106684513
+      },
+      "predictive_parameter": "theta_resp_pred",
+      "predictive": {
+        "mean": -49.064877126899,
+        "sd": 19.8193179028762
+      }
+    }
+  },
+  "schemas": {
+    "AS": {
+      "names": ["study", "n", "r"],
+      "nrow": 8
+    },
+    "colitis": {
+      "names": ["study", "n", "r"],
+      "nrow": 4
+    },
+    "transplant": {
+      "names": ["study", "n", "r"],
+      "nrow": 11
+    },
+    "crohn": {
+      "names": ["study", "n", "y"],
+      "nrow": 6
+    }
+  },
+  "checks": {
+    "beta_post": [
+      {
+        "w": 1,
+        "a": 14,
+        "b": 31
+      }
+    ],
+    "normal_post": [
+      {
+        "w": 1,
+        "m": 0.5,
+        "s": 0.707106781186547
+      }
+    ],
+    "beta_moment": 5,
+    "normal_moment": 4,
+    "beta_post_moment": 45,
+    "normal_post_moment": 8,
+    "beta_robust": [
+      {
+        "w": 0.8,
+        "a": 10,
+        "b": 30
+      },
+      {
+        "w": 0.2,
+        "a": 1,
+        "b": 1
+      }
+    ],
+    "normal_robust": [
+      {
+        "w": 0.8,
+        "m": 0,
+        "s": 1
+      },
+      {
+        "w": 0.2,
+        "m": 0,
+        "s": 2
+      }
+    ],
+    "beta_single_morita": 39.9903689373589,
+    "beta_single_elir": 40.0000000000925,
+    "beta_single_quantiles": [0.130376799235587, 0.245801067520013, 0.393261540678468],
+    "beta_single_summary": {
+      "mean": 0.25,
+      "sd": 0.0676252226000574
+    },
+    "beta_mixture_morita": 31.0708770010677,
+    "beta_mixture_elir": 22.6378716608333,
+    "beta_mixture_quantiles": [0.132478660242183, 0.274357005350236, 0.770233623218254],
+    "beta_mixture_summary": {
+      "mean": 0.325,
+      "sd": 0.164439974539285
+    },
+    "normal_single_morita": 3.96,
+    "normal_single_elir": 4,
+    "normal_single_quantiles": [-1.95996398454005, 0, 1.95996398454005],
+    "normal_single_summary": {
+      "mean": 0,
+      "sd": 1
+    },
+    "normal_mixture_morita": 3.73168155869655,
+    "normal_mixture_elir": 2.61454716671324,
+    "normal_mixture_quantiles": [-2.67717738599801, 0.0758934985892221, 4.45130080280166],
+    "normal_mixture_summary": {
+      "mean": 0.2,
+      "sd": 1.66132477258362
+    }
+  },
+  "provenance": {
+    "RNGkind": ["Mersenne-Twister", "Inversion", "Rejection"],
+    "sessionInfo": ["R version 4.6.0 (2026-04-24 ucrt)", "Platform: x86_64-w64-mingw32/x64", "Running under: Windows 11 x64 (build 22631)", "", "Matrix products: default", "  LAPACK version 3.12.1", "", "locale:", "[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8", "[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    ", "", "time zone: Europe/London", "tzcode source: internal", "", "attached base packages:", "[1] stats     graphics  grDevices utils     datasets  methods   base     ", "", "other attached packages:", "[1] RBesT_1.12-0", "", "loaded via a namespace (and not attached):", " [1] tensorA_0.36.2.1     generics_0.1.4       lattice_0.22-9       digest_0.6.39        magrittr_2.0.5       grid_4.6.0           RColorBrewer_1.1-3  ", " [8] mvtnorm_1.4-2        jsonlite_2.0.0       Matrix_1.7-5         pkgbuild_1.4.8       backports_1.5.1      Formula_1.2-6        gridExtra_2.3.1     ", "[15] QuickJSR_1.11.0      scales_1.4.0         numDeriv_2016.8-1.1  codetools_0.2-20     abind_1.4-8          Rdpack_2.6.6         cli_3.6.6           ", "[22] rlang_1.3.0          rbibutils_2.4.1      StanHeaders_2.39.1   tools_4.6.0          rstan_2.32.7         inline_0.3.21        parallel_4.6.0      ", "[29] rstantools_2.7.1     checkmate_2.3.4      metafor_5.2-1        dplyr_1.2.1          ggplot2_4.0.3        mathjaxr_2.0-0       assertthat_0.2.1    ", "[36] vctrs_0.7.3          posterior_1.7.0      R6_2.6.1             matrixStats_1.5.0    stats4_4.6.0         lifecycle_1.0.5      pkgconfig_2.0.3     ", "[43] RcppParallel_6.2.1   pillar_1.11.1        gtable_0.3.6         loo_2.10.1           glue_1.8.1           Rcpp_1.1.2           statmod_1.5.2       ", "[50] tibble_3.3.1         tidyselect_1.2.1     farver_2.1.2         nlme_3.1-169         compiler_4.6.0       S7_0.2.2             metadat_1.6-0       ", "[57] distributional_0.9.0"],
+    "libPaths": ["C:/Users/User/lanes/p36-mapriors/Rlib", "C:/Program Files/R/R-4.6.0/library"],
+    "packages": {
+      "RBesT": {
+        "version": "1.12-0",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/RBesT"
+      },
+      "rstan": {
+        "version": "2.32.7",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/rstan"
+      },
+      "StanHeaders": {
+        "version": "2.39.1",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/StanHeaders"
+      },
+      "posterior": {
+        "version": "1.7.0",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/posterior"
+      },
+      "rstantools": {
+        "version": "2.7.1",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/rstantools"
+      },
+      "RcppParallel": {
+        "version": "6.2.1",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/RcppParallel"
+      },
+      "BH": {
+        "version": "1.90.0-1",
+        "path": "C:/Users/User/lanes/p36-mapriors/Rlib/BH"
+      },
+      "jsonlite": {
+        "version": "2.0.0",
+        "path": "C:/Program Files/R/R-4.6.0/library/jsonlite"
+      },
+      "metafor": {
+        "version": "5.2-1",
+        "path": "C:/Program Files/R/R-4.6.0/library/metafor"
+      }
+    }
+  },
+  "errors": []
+}

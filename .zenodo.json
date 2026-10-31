@@ -1,0 +1,26 @@
+{
+  "title": "Meta-analytic-predictive priors and dynamic borrowing in the browser, validated against RBesT",
+  "upload_type": "software",
+  "description": "MAPriors validation archive skeleton; RBesT is the reference implementation. Results pending manager execution.",
+  "creators": [
+    {
+      "name": "Mahmood Ahmad",
+      "orcid": "0000-0001-9107-3704"
+    },
+    {
+      "name": "Irfan Ahmad"
+    },
+    {
+      "name": "Idah Mokeira Mirera"
+    },
+    {
+      "name": "Laiba Khan"
+    },
+    {
+      "name": "Andrew Woo"
+    }
+  ],
+  "version": "<ALLMETA_RELEASE>",
+  "doi": "<ALLMETA_RELEASE_DOI>",
+  "license": "MIT"
+}

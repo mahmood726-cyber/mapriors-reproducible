@@ -1,0 +1,12 @@
+FAIL T1 D1 independent 2001 x 2001 trapezoid beta/tau variance: MAPEngine missing
+FAIL T2 D1 AS independent beta/tau grid and 4001-point theta trapezoids: MAPEngine missing
+FAIL T3 D2 unit-information robustification: MAPEngine missing
+FAIL T4 D3 mixture quantile inversion: MAPEngine missing
+FAIL T5 D4 moment ESS and conjugate postmix identities: MAPEngine missing
+FAIL T6 reproducible generated R settings: MAPEngine missing
+FAIL T7 double-precision normal / beta numerical identities: MAPEngine missing
+FAIL T8 k=1 and zero/all-event binomial symmetry: MAPEngine missing
+FAIL T9 fitted mixture moments, AIC and live UI path: MAPEngine missing
+FAIL T10 D4 Morita ESS = RBesT 1.12-0 finite-sample definition (s = 100 baseline, predictive expected information): MAPEngine missing
+FAIL T11 D4 ELIR on the response scale (independent scipy quad, epsrel 1e-13): MAPEngine missing
+0/11 PASS; page=C:\Users\User\lanes\p36-mapriors\MAPriors\map-priors.html
