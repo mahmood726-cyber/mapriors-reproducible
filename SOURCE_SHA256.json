@@ -329,5 +329,5 @@
   "reference/transplant.json": "edb2cda0cf043edfd40c822206789278979525039ca353e00a84395d4f2ab46b",
   "tests/engine.test.js": "713ae0c4db09cff4a38e5f89d75ac81a10153ae1e1e85f68a3696a0497da3176",
   "tests/independent_binary.js": "566733164ddc064454a2165c5740331682afe54549133f14fca65b729555bbbb",
-  "validate.R": "d173dd320a5c7ee01dbe79d0175d43f18479902120d39d83f4421ecf2d25fe5d"
+  "validate.R": "79ee2c4bb710a89910d1d70e659961abf24fb8671d5fbd0e71e31dd257b7c274"
 }

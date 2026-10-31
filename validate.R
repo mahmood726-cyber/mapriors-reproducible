@@ -29,6 +29,10 @@ if (file.exists(work)) stop("Existing .validate-work refused; move it aside befo
 if (!dir.create(work)) stop("Cannot create fresh validation workspace")
 Sys.setenv(MAPRIORS_REFERENCE_OUT = file.path(normalizePath(work), "reference"))
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
-run(rscript, c("--no-environ", "R/reference.R"))
+# 2026-10-31: reference.R exits 1 by design when any configuration is an ORACLE_FAILURE (the archived run has 3).
+# Accept exit 0 or 1 here; run_checks.py then requires every fresh status and value to equal the archived ones.
+ref_code <- system2(rscript, vapply(c("--no-environ", "R/reference.R"), shQuote, ""))
+if (!as.integer(ref_code) %in% c(0L, 1L)) stop("Command failed: R/reference.R exit ", ref_code)
+cat("R/reference.R exit", ref_code, "(1 = oracle failures present; checked against the archive below)\n")
 extra <- if ("--rerun-app" %in% commandArgs(trailingOnly = TRUE)) "--rerun-app" else character()
 run(python, c("-B", "analysis/run_checks.py", work, extra))
