@@ -1,26 +1,48 @@
-# MAPriors reproducibility archive skeleton
+# MAPriors reproducibility archive (paper 36)
 
 RBesT is the reference implementation. This archive holds the full pinned R run of
-2026-10-31 (baseimage, R 4.6.0, RBesT 1.12-0) and the gate results against it.
+2026-10-31 (baseimage, R 4.6.0, RBesT 1.12-0) and the gate results of three page versions against it.
 The next allmeta release is pending: <ALLMETA_RELEASE>, <ALLMETA_RELEASE_DOI>.
 
 Scope A covers legacy REML against metafor (A1) and arithmetic on the identical
 RBesT mixture (A2). Scope B covers posterior predictive, tau and beta summaries
 (B1), and independently fitted mixture summaries and robust Morita ESS (B2).
-The binding tolerances are in PREREG.md. B1 uses absolute difference <=
+The binding tolerances are in PREREG.md (unchanged since 2026-10-25). B1 uses absolute difference <=
 4 * reference MCSE + 1e-6 * max(1, abs(reference)); this is a Monte Carlo
 comparison, not exact MCMC/quadrature equality. A2 and B2 have distinct targets.
-Results (gate/*_summary.json, expected/paper_values.json): original page scope A
-1602/27854, scope B 168/1020, total 1770/28874; fixed page scope A 26124/27854,
-scope B 974/1020, total 27098/28874; configurations 85/85 in both; 3 ORACLE_FAILURE
-configurations (cont_k1_m5_s1.0, cont_k2_m5_s0.0, P5: divergent transitions; no rerun).
-The fixed page does NOT pass every check. On the 82 oracle-OK configurations its failures
-are A2 quantiles (809), A2 ELIR (149), A2 Morita (4) and B2 robust Morita ESS (37); every
-B1 check and every A1 check passes. evidence/P36_arbiter.json recomputes each failing A2
-check independently (mpmath); see analysis/post_result/README.md. Planted defects
-(evidence/P36_plant_delta.json): PD1 and PD2 detected; PD3 (+5 MCSE) NOT detected
-(baseline AS difference -1.68 MCSE); disclosed post-result PD3b (-5 MCSE) detected.
-Gate controls are separately named Gate.* quantities included in scope A and the total ledger.
+
+## Results (gate/*_summary.json, copied into expected/paper_values.json by analysis/build_expected.py)
+
+| page version | scope A | scope B | total |
+|---|---|---|---|
+| original (MAPriors 85a66681) | 1602/27854 | 168/1020 | 1770/28874 |
+| fixed, 31 Oct pin (allmeta 84e5c56) | 26124/27854 | 974/1020 | 27098/28874 |
+| fixed, current pin (allmeta ebd8d10) | 26124/27854 | 1000/1020 | 27124/28874 |
+
+Configurations 85/85 in every row. None of the three is N/N; no version passes every check.
+3 ORACLE_FAILURE configurations (cont_k1_m5_s1.0, cont_k2_m5_s0.0, P5: R/Stan divergent transitions
+after warmup, 2, 2 and 4; no rerun per PREREG) account for 777 failing checks in each fixed row.
+On the 82 oracle-OK configurations the current pin fails A2 quantiles (809), A2 ELIR (149), A2 Morita (4)
+and B2 robust Morita ESS (11); every A1 and B1 check passes. The 31 Oct pin had 37 B2 failures; the change
+between the two fixed pins is the B2 mixture fit only (PREREG A5: the page now runs a port of RBesT's automixfit).
+Of the 37, 31 pass on the current pin and 6 still fail; 5 B2 checks that passed on the 31 Oct pin fail on the current
+pin (B2 robust Morita 45/82 -> 71/82 on the oracle-OK configurations; B2 mean and sd pass on all 82 in both pins).
+Per-configuration record and classes: evidence/P36_b2_classification.json (PREREG A6/A7).
+
+The 962 failing A2 checks are arithmetic on RBesT's own mixture; RBesT computes them less precisely than the
+preregistered tolerances (qmix uses uniroot with its default tol, about 1.2e-4; ess() integrates and locates the
+mode with tolerances near 1e-4). Two independent recomputations test that attribution: mpmath (evidence/P36_arbiter.json,
+PREREG A3) and an Rmpfr/GNU MPFR computation (PREREG A4, evidence/P36_third.json, sample design declared before the draw).
+
+Planted defects (PREREG section 4 and A3 target-flip rule; evidence/P36_plant_delta.json for 84e5c56,
+evidence/P36_plant_delta_20261102.json for ebd8d10): preregistered PD1 and PD2 detected on both pins; preregistered
+PD3 (+5 MCSE on the AS predictive mean) NOT detected on either pin (baseline AS difference -1.68 MCSE, so the plant lands at
++3.32 MCSE, inside the 4 MCSE tolerance). Without the post-hoc PD3b: 2 of 3 preregistered plants detected. With the
+post-hoc PD3b (-5 MCSE, added after results, A3): PD3b detected, so 3 of 4 plants detected; PD3 is still not detected.
+Because no fixed baseline passes every check, the preregistered criterion "each plant turns the gate to FAIL" cannot
+be met by any plant (gate/plant_summary.json: BLOCKED_OR_FAILED).
+
+## Running
 
 From the archive root, after installing the pinned packages separately:
 
@@ -32,54 +54,41 @@ python -B analysis/test_safeguards.py
 ```
 
 R 4.6.0, RBesT 1.12-0, metafor 5.2-1 and jsonlite 2.0.0 are required.
-R/versions.json must pin rstan, StanHeaders and posterior from reference/session.json.
+R/versions.json pins rstan, StanHeaders and posterior from reference/session.json.
 Python 3 and Node on PATH are required (PYTHON and NODE override executables).
 No packages are installed by validate.R. A pre-existing .validate-work is refused.
 Fresh MCMC uses the same seeds; all scientific fields must match the archived
 reference exactly on the same platform. Runtime seconds and installation paths
 are excluded explicitly as execution metadata. A mismatch reports the maximum
-numeric difference and fails. Archived page outputs are gated against the FRESH
-reference and every count must equal expected/paper_values.json (original and fixed);
+numeric difference and fails. Archived page outputs of all three versions are gated against the FRESH
+reference and every count must equal expected/paper_values.json;
 validate.R verifies that the recorded result is reproduced, not that it is all-pass.
-Original expected failures are accepted only when counts match the reviewed
-expected file. --rerun-app additionally requires exact scientific page outputs.
-
-Completion sequence (carried out 2026-10-31 on baseimage):
-1. Run the full R/reference.R after the machine/package gates, never the smoke
-   reference as evidence. Review API behavior, diagnostics and every failure.
-2. Run node --max-old-space-size=128 harness/run_engine.js and
-   node --max-old-space-size=128 harness/run_original.js from this root.
-3. Run gate/compare.js original and fixed, then gate/plant.js. Resolve fixed
-   failures; do not change preregistered tolerances to obtain a pass.
-4. Fill version pins from the reference session, expected counts from reviewed
-   gate summaries, and every placeholder field. Replace reference/README.md with an
-   accurate run record. Record release placeholders as pending until supplied.
-5. Run python -B analysis/generate_inventory.py after final evidence is copied,
-   then verify and safeguard tests. Manager initializes the plain folder as a
-   repository and runs validate.R from an exported archive copy.
+--rerun-app additionally re-runs the current fixed page and requires exact scientific page outputs.
+The post-hoc analyses need Python + mpmath (arbiter.py), R + Rmpfr 1.1-3 / gmp 0.7-5.1 (third.R) and
+RBesT (e2.R, e3.R); they are not part of validate.R.
 
 Layout follows the paper 17 archive: app snapshots, hash manifest and replayable
-unified patch; corpus and generator; R oracle/installer/smoke/pins; harness;
-gate and per-check CSV; tests; expected counts; verifier and safeguards.
+unified patch (app/fix.patch for the current pin, app/fix_20261031.patch for the 31 Oct pin); corpus and generator;
+R oracle/installer/smoke/pins; harness; gate and per-check CSV; tests; expected counts; verifier and safeguards.
 SOURCE_SHA256.json inventories all source/evidence files, excluding itself,
 .git, __pycache__, and .validate-work. PREREG.sha256 pins the binding specification.
 
-Limits: original page is a plug-in normal approximation. Unsupported quantities
-are NOT_PRODUCED and fail; k=1 is refused. No fixed engine is injected into it.
-The original binary predictive integrates its logit-normal distribution only.
-On 2026-10-31 the fixed engine's robustify (Beta(1,1)), Morita (s = 100) and ELIR
-were changed to RBesT 1.12-0's definitions with failing tests first (allmeta commits
-48c3687..df84d18; tests/engine.test.js 13/13 fixed, 0/13 original). Mixture AIC
-defaults remain as in implementation-notes.md. RBesT's own qmix (uniroot, tol about
-1.2e-4) and Gauss-quadrature ELIR (rel_tol 1e-4) are less precise than the A2
-tolerances, so those A2 failures reflect the oracle (evidence/P36_arbiter.json).
-Headless script execution does not validate browser layout or interactions; Figure 1
-was captured in Edge 155 (figures/).
+## Limits
 
-Self-test discrepancy: a 2e-9 relative perturbation of a 1e-9 value is below the
-binding max(1,abs(R)) tolerance and MUST pass. The self-test also checks a 2e-9
-absolute perturbation fails. Real plants are not certified unless their baseline
-passes and the targeted check fails; unavailable AS/MCSE is explicitly blocked.
-Because the fixed baseline does not pass every check, gate/plant_summary.json reports
-BLOCKED_OR_FAILED for all three plants by that rule; the target-flip evaluation is in
-evidence/P36_plant_delta.json (post-result, disclosed).
+- Original page is a plug-in normal approximation. Unsupported quantities
+  are NOT_PRODUCED and fail; k=1 is refused. No fixed engine is injected into it.
+- Engine changes after results (all disclosed in PREREG A3 and A5, each with failing tests first): 31 Oct robustify
+  Beta(1,1), Morita (s = 100) and ELIR to RBesT 1.12-0's definitions (allmeta 48c3687..df84d18); 2 Nov the B2
+  mixture fit to a port of RBesT's automixfit (aa3db97, ebd8d10). The harness now passes the oracle's draw count
+  (80,000) to the page's mixture fit (A5). implementation-notes.md describes the 25 Oct engine and is superseded on
+  the mixture-fitting step by A5.
+- B2 compares two finite-mixture fits of the same predictive. RBesT's automixfit result, and the Morita ESS at its
+  mode, depend on the MCMC draws and their order; for configurations with identical data (k = 1 rows) RBesT's own
+  B2 value differs between seeds by more than the 10 % tolerance (e.g. cont_k1_m0_s0.0 15.755 vs cont_k1_m0_s0.2
+  12.664). The page uses deterministic stratified draws, so it cannot reproduce a particular MCMC sample.
+- The robust Morita ESS of a multi-modal mixture is computed at the highest mode (RBesT warns that the ESS concept is
+  ill-defined for multi-modal distributions); B2 inherits that.
+- Headless script execution does not validate browser layout or interactions; Figure 1 was captured in Edge 155
+  (figures/) from the 31 Oct pin and was not re-captured for ebd8d10.
+- Self-test discrepancy: a 2e-9 relative perturbation of a 1e-9 value is below the binding max(1,abs(R)) tolerance and
+  MUST pass; the self-test also checks a 2e-9 absolute perturbation fails.

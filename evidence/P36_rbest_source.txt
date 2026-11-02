@@ -1,0 +1,1376 @@
+# RBesT 1.12-0 function sources printed on baseimage, R 4.6.0, 2026-11-02 (work36/dump*.R). Evidence for PREREG A5.
+
+######## dump.txt
+Warning message:
+package 'RBesT' was built under R version 4.6.1 
+===== automixfit 
+function (sample, Nc = seq(1, 4), k = 6, thresh = -Inf, verbose = FALSE, 
+    ...) 
+{
+    if ("gMAPpred" %in% class(sample)) {
+        stop("Not yet supported.")
+    }
+    assert_that(all(diff(Nc) >= 1))
+    models <- list()
+    ic <- Inf
+    aic <- c()
+    for (i in seq_along(Nc)) {
+        curNc <- Nc[i]
+        icLast <- ic
+        if (!verbose) {
+            suppressMessages(run <- mixfit(sample, Nc = curNc, 
+                verbose = verbose, ...))
+        }
+        else {
+            run <- mixfit(sample, Nc = curNc, verbose = verbose, 
+                ...)
+        }
+        ic <- AIC(run, k = k)
+        aic <- c(aic, ic)
+        delta <- icLast - ic
+        if (verbose) {
+            message("Components", curNc, ": AIC", ic, "; deltaAIC =", 
+                delta, "\n")
+        }
+        models <- c(models, list(run))
+        if (delta < thresh) {
+            break
+        }
+    }
+    names(models) <- Nc[1:i]
+    o <- order(aic)
+    models <- models[o]
+    models
+    bestfit <- models[[1]]
+    attr(bestfit, "models") <- models
+    bestfit
+}
+<bytecode: 0x000001cba2937b30>
+<environment: namespace:RBesT>
+===== mixfit 
+function (sample, type = c("norm", "beta", "gamma", "mvnorm"), 
+    thin, ...) 
+{
+    UseMethod("mixfit")
+}
+<bytecode: 0x000001cba4a99ba0>
+<environment: namespace:RBesT>
+===== mixfit.default 
+function (sample, type = c("norm", "beta", "gamma", "mvnorm"), 
+    thin, ...) 
+{
+    type <- match.arg(type)
+    assert_that(type %in% c("norm", "beta", "gamma", "mvnorm"))
+    EM <- switch(type, norm = EM_nmm, beta = EM_bmm_ab, gamma = EM_gmm, 
+        mvnorm = EM_mnmm)
+    if (!missing(thin)) {
+        assert_that(thin >= 1)
+        sub_ind <- seq_len(NROW(sample))
+        sub_ind <- sub_ind[(sub_ind - 1L)%%thin == 0L]
+        sample <- asub(sample, sub_ind, dims = 1, drop = FALSE)
+    }
+    EM(sample, ...)
+}
+<bytecode: 0x000001cba2944008>
+<environment: namespace:RBesT>
+===== EM_bmm_ab 
+function (x, Nc, mix_init, Ninit = 50, verbose = FALSE, Niter.max = 500, 
+    tol, Neps, eps = c(w = 0.005, a = 0.005, b = 0.005), constrain_gt1 = TRUE) 
+{
+    N <- length(x)
+    assert_that(N + Nc >= Ninit)
+    assert_logical(constrain_gt1, any.missing = FALSE, len = 1)
+    x0 <- x == 0
+    if (any(x0)) {
+        message("Detected ", sum(x0), " value(s) which are exactly 0.\nTo avoid numerical issues during EM such values are moved to smallest eps on machine.")
+        x[x0] <- .Machine$double.eps
+    }
+    x1 <- x == 1
+    if (any(x1)) {
+        message("Detected ", sum(x1), " value(s) which are exactly 1.\nTo avoid numerical issues during EM such values are moved to one minus smallest eps on machine.")
+        x[x1] <- 1 - .Machine$double.eps
+    }
+    Lx <- matrix(log(x), ncol = Nc, nrow = N)
+    LxC <- matrix(log1p(-x), ncol = Nc, nrow = N)
+    xRep <- rep(x, each = Nc)
+    if (missing(mix_init)) {
+        ind <- seq(1, N - Nc, length = Ninit)
+        knnInit <- list(mu = matrix(0, nrow = Nc, ncol = 1), 
+            p = rep(1/Nc, times = Nc))
+        for (k in seq(Nc)) {
+            knnInit$mu[k, 1] <- mean(x[ind + k - 1])
+        }
+        KNN <- suppressWarnings(knn(x, K = Nc, init = knnInit, 
+            Niter.max = 50))
+        muInit <- rep(mean(x), times = Nc)
+        varInit <- rep(1.5 * var(x), times = Nc)
+        for (k in 1:Nc) {
+            kind <- KNN$cluster == k
+            if (sum(kind) > 10) {
+                muInit[k] <- KNN$center[k]
+                varInit[k] <- var(x[kind])
+            }
+        }
+        nInit <- pmax(muInit * (1 - muInit)/varInit - 1, 1, na.rm = TRUE)
+        cmin <- which.min(KNN$p)
+        muInit[cmin] <- sum(KNN$p * KNN$center)
+        nInit[cmin] <- pmax(muInit[cmin] * (1 - muInit[cmin])/var(x) - 
+            1, 1, na.rm = TRUE)
+        mixEst <- rbind(KNN$p, nInit * muInit, nInit * (1 - muInit))
+        dlink(mixEst) <- identity_dlink
+        rownames(mixEst) <- c("w", "a", "b")
+    }
+    else {
+        mixEst <- mix_init
+    }
+    mixEstPar <- mixEst
+    mixEstPar[1, ] <- logit(mixEst[1, , drop = FALSE])
+    mixEstPar[2, ] <- log(mixEst[2, ])
+    mixEstPar[3, ] <- log(mixEst[3, ])
+    rownames(mixEstPar) <- c("w", "la", "lb")
+    if (constrain_gt1) {
+        mixEstPar[2, ] <- log(pmax(mixEst[2, ] - 1, rep(1e-08, 
+            times = Nc)))
+        mixEstPar[3, ] <- log(pmax(mixEst[3, ] - 1, rep(1e-08, 
+            times = Nc)))
+        mixEst[2, ] <- 1 + exp(mixEstPar[2, ])
+        mixEst[3, ] <- 1 + exp(mixEstPar[3, ])
+    }
+    if (verbose) {
+        message("EM for beta mixture model.\n")
+        message("Initial estimates:\n")
+        print(mixEst)
+    }
+    if (missing(tol)) {
+        checkTol <- FALSE
+        tol <- -1
+    }
+    else {
+        checkTol <- TRUE
+    }
+    if (missing(Neps)) {
+        checkEps <- FALSE
+        Neps <- 5
+    }
+    else {
+        checkEps <- TRUE
+    }
+    if (!checkTol & !checkEps) {
+        checkEps <- TRUE
+    }
+    assert_that(Neps > 1)
+    assert_that(ceiling(Neps) == floor(Neps))
+    if (length(eps) == 1) {
+        eps <- rep(10^(-eps), 3)
+    }
+    iter <- 0
+    logN <- log(N)
+    traceMix <- list()
+    traceLli <- c()
+    Dlli <- Inf
+    runMixPar <- array(-Inf, dim = c(Neps, 3, Nc), dimnames = list(NULL, 
+        rownames(mixEstPar), NULL))
+    runOrder <- 0:(Neps - 1)
+    Npar <- Nc + 2 * Nc
+    if (Nc == 1) {
+        Npar <- Npar - 1
+    }
+    bmm_ml <- function(c1, c2) {
+        function(par) {
+            ab <- exp(par)
+            if (constrain_gt1) {
+                ab <- 1 + ab
+            }
+            s <- digamma(sum(ab))
+            eq1 <- digamma(ab[1]) - s
+            eq2 <- digamma(ab[2]) - s
+            (eq1 - c1)^2 + (eq2 - c2)^2
+        }
+    }
+    bmm_ml_grad <- function(c1, c2) {
+        function(par) {
+            ab <- exp(par)
+            if (constrain_gt1) {
+                ab <- 1 + ab
+            }
+            n <- sum(ab)
+            s <- digamma(n)
+            eq1 <- digamma(ab[1]) - s
+            eq2 <- digamma(ab[2]) - s
+            sqTerm1 <- (eq1 - c1)
+            sqTerm2 <- (eq2 - c2)
+            trig_n <- trigamma(n)
+            grad1 <- 2 * sqTerm1 * (trigamma(ab[1]) * ab[1] - 
+                trig_n * ab[1]) - 2 * sqTerm2 * (trig_n * ab[1])
+            grad2 <- -2 * sqTerm1 * (trig_n * ab[2]) + 2 * sqTerm2 * 
+                (trigamma(ab[2]) * ab[2] - trig_n * ab[2])
+            c(grad1, grad2)
+        }
+    }
+    while (iter < Niter.max) {
+        w <- mixEst[1, ]
+        a <- mixEst[2, ]
+        b <- mixEst[3, ]
+        lli <- sweep(sweep(Lx, 2, a - 1, "*", check.margin = FALSE) + 
+            sweep(LxC, 2, b - 1, "*", check.margin = FALSE), 
+            2, log(w) - lbeta(a, b), "+", check.margin = FALSE)
+        lli <- apply(lli, 2, pmax, -30)
+        lnresp <- matrixStats::rowLogSumExps(lli)
+        lliCur <- sum(lnresp)
+        traceMix <- c(traceMix, list(mixEst))
+        traceLli <- c(traceLli, lliCur)
+        if (iter > 1) {
+            Dlli <- (traceLli[iter + 1] - traceLli[iter - 1])/2
+        }
+        if (Nc > 1) {
+            smean <- apply(runMixPar[order(runOrder), , , drop = FALSE], 
+                c(2, 3), function(x) mean(abs(diff(x))))
+            eps.converged <- sum(sweep(smean, 1, eps, "-") < 
+                0)
+        }
+        else {
+            smean <- apply(runMixPar[order(runOrder), -1, , drop = FALSE], 
+                c(2, 3), function(x) mean(abs(diff(x))))
+            eps.converged <- sum(sweep(smean, 1, eps[-1], "-") < 
+                0)
+        }
+        if (is.na(eps.converged)) {
+            eps.converged <- 0
+        }
+        if (verbose) {
+            message("Iteration ", iter, ": log-likelihood = ", 
+                lliCur, "; Dlli = ", Dlli, "; converged = ", 
+                eps.converged, " / ", Npar, "\n", sep = "")
+        }
+        if (checkTol & Dlli < tol) {
+            break
+        }
+        if (iter >= Neps & checkEps & eps.converged == Npar) {
+            break
+        }
+        lresp <- sweep(lli, 1, lnresp, "-", FALSE)
+        lzSum <- matrixStats::colLogSumExps(lresp)
+        mixEst[1, ] <- exp(lzSum - logN)
+        resp_zscaled <- exp(sweep(lresp, 2, lzSum, "-", FALSE))
+        c1 <- matrixStats::colSums2(Lx * resp_zscaled)
+        c2 <- matrixStats::colSums2(LxC * resp_zscaled)
+        for (i in 1:Nc) {
+            if (constrain_gt1) {
+                theta <- c(log(mixEst[2:3, i] - 1))
+            }
+            else {
+                theta <- c(log(mixEst[2:3, i]))
+            }
+            Lest <- optim(theta, bmm_ml(c1[i], c2[i]))
+            if (Lest$convergence != 0 & Lest$value > 1e-04) {
+                warning("Warning: Component", i, "in iteration", 
+                  iter, "had convergence problems!")
+            }
+            if (constrain_gt1) {
+                mixEst[2:3, i] <- 1 + pmax(exp(Lest$par), c(1e-08, 
+                  1e-08))
+            }
+            else {
+                mixEst[2:3, i] <- exp(Lest$par)
+            }
+        }
+        mixEstPar[1, ] <- logit(mixEst[1, , drop = FALSE])
+        ind <- 1 + iter%%Neps
+        runMixPar[ind, , ] <- mixEstPar
+        runOrder[ind] <- iter
+        iter <- iter + 1
+    }
+    if (iter == Niter.max) {
+        warning("Maximum number of iterations reached.")
+    }
+    mixEst <- mixEst[, order(mixEst[1, ], decreasing = TRUE), 
+        drop = FALSE]
+    colnames(mixEst) <- paste("comp", seq(Nc), sep = "")
+    likelihood(mixEst) <- "binomial"
+    dlink(mixEst) <- identity_dlink
+    class(mixEst) <- c("EM", "EMbmm", "betaMix", "mix")
+    attr(mixEst, "df") <- Nc - 1 + 2 * Nc
+    attr(mixEst, "nobs") <- N
+    attr(mixEst, "lli") <- lliCur
+    attr(mixEst, "Nc") <- Nc
+    attr(mixEst, "tol") <- tol
+    attr(mixEst, "traceLli") <- traceLli
+    attr(mixEst, "traceMix") <- lapply(traceMix, function(x) {
+        class(x) <- c("betaMix", "mix")
+        x
+    })
+    attr(mixEst, "x") <- x
+    mixEst
+}
+<bytecode: 0x000001cba294d6a0>
+<environment: namespace:RBesT>
+===== EM_nmm 
+function (X, Nc, mix_init, verbose = FALSE, Niter.max = 500, 
+    tol, Neps, eps = c(w = 0.005, m = 0.005, s = 0.005)) 
+{
+    if (is.matrix(X)) {
+        assert_matrix(X, any.missing = FALSE, ncols = 1)
+    }
+    mixEst <- EM_mnmm(X = X, Nc = Nc, mix_init = mix_init, verbose = verbose, 
+        Niter.max = Niter.max, tol = tol, Neps = Neps, eps = eps)
+    rownames(mixEst) <- c("w", "m", "s")
+    class(mixEst) <- c("EM", "EMnmm", "normMix", "mix")
+    attr(mixEst, "traceMix") <- lapply(attr(mixEst, "traceMix"), 
+        function(x) {
+            class(x) <- class(mixEst)
+            rownames(x) <- rownames(mixEst)
+            x
+        })
+    likelihood(mixEst) <- "normal"
+    mixEst
+}
+<bytecode: 0x000001cba298c390>
+<environment: namespace:RBesT>
+===== ess 
+function (mix, method = c("elir", "moment", "morita"), ...) 
+{
+    UseMethod("ess")
+}
+<bytecode: 0x000001cba4a70628>
+<environment: namespace:RBesT>
+===== ess.betaMix 
+function (mix, method = c("elir", "moment", "morita"), ..., s = 100) 
+{
+    method <- match.arg(method)
+    call_arg_names <- names(match.call())
+    family_arg_is_set <- "family" %in% call_arg_names
+    assert_that(!family_arg_is_set, msg = "Argument family is only supported for normal mixtures.")
+    if (method == "elir") {
+        if (!test_numeric(mix[2, ], lower = 1, finite = TRUE, 
+            any.missing = FALSE) || !test_numeric(mix[3, ], lower = 1, 
+            finite = TRUE, any.missing = FALSE)) {
+            stop("At least one parameter of the beta mixtures is less than 1.\n", 
+                "This leads to an ill-defined elir ess since the defining integral diverges.\n", 
+                "Consider constraining all parameters to be greater than 1 (use constrain_gt1=TRUE argument for EM fitting functions).")
+        }
+        elir <- integrate_density(mix, lir(mix, betaMixInfo, 
+            bernoulliFisherInfo_inverse))
+        if (elir < 0) {
+            warning("Negative ESS elir found indicating unstable integration of the elir ratio.\nConsider estimating the ESS elir on the logit scale for the respective transformed density and use the family=binomial argument.")
+        }
+        return(elir)
+    }
+    if (method == "moment") {
+        smix <- summary(mix)
+        res <- sum(ms2beta(smix["mean"], smix["sd"]))
+        names(res) <- NULL
+        return(res)
+    }
+    locEst <- calc_loc(mix, "mode")
+    deriv2.prior <- betaMixInfo(mix, locEst)
+    alphaP0 <- locEst/s
+    betaP0 <- (1 - locEst)/s
+    info.prior0 <- betaInfo(locEst, alphaP0, betaP0)
+    if (any(rowSums(mix[2:3, , drop = FALSE]) < 10/s)) {
+        warning("Some of the mixture components have a scale which is large compared to the rescaling factor s. Consider increasing s.")
+    }
+    pd0 <- dmix(preddist(mix, n = 1), 0)
+    Einfo <- binomialInfo(0, locEst, 1) * pd0 + binomialInfo(1, 
+        locEst, 1) * (1 - pd0)
+    return(unname((deriv2.prior - info.prior0)/Einfo))
+}
+<bytecode: 0x000001cba298e7f0>
+<environment: namespace:RBesT>
+===== ess.normMix 
+function (mix, method = c("elir", "moment", "morita"), ..., family = gaussian, 
+    sigma, s = 100) 
+{
+    method <- match.arg(method)
+    if (is.character(family)) {
+        family <- get(family, mode = "function", envir = parent.frame())
+    }
+    if (is.function(family)) {
+        family <- family()
+    }
+    if (is.null(family$family)) {
+        print(family)
+        stop("'family' not recognized")
+    }
+    is_gaussian_family <- family$family == "gaussian"
+    if (!is_gaussian_family) {
+        assert_that(family$dispersion == 1, msg = "Only dispersion unity is supported for non-gaussian families.")
+    }
+    normTransformedFisherInfo_inverse <- make_normTransformedFisherInfo_inverse(family)
+    if (!is_gaussian_family) {
+        sigma <- 1
+    }
+    else {
+        if (missing(sigma)) {
+            sigma <- RBesT::sigma(mix)
+            message("Using default prior reference scale ", sigma)
+        }
+    }
+    assert_number(sigma, lower = 0)
+    tauSq <- sigma^2
+    mu <- mix[2, ]
+    sigma <- mix[3, ]
+    sigmaSq <- sigma^2
+    if (method == "elir") {
+        elir <- integrate_density(mix, lir(mix, normMixInfo, 
+            normTransformedFisherInfo_inverse))
+        if (is_gaussian_family) {
+            elir <- elir * tauSq
+        }
+        return(elir)
+    }
+    if (method == "moment") {
+        smix <- summary(mix)
+        if (is_gaussian_family && family$link == "identity") {
+            expected_info <- 1
+        }
+        else {
+            expected_info <- integrate_density(mix, normTransformedFisherInfo_inverse)
+        }
+        if (is_gaussian_family) {
+            expected_info <- tauSq * expected_info
+        }
+        res <- expected_info/smix["sd"]^2
+        return(unname(res))
+    }
+    locEst <- calc_loc(mix, "mode")
+    deriv2.prior <- normMixInfo(mix, locEst)
+    muP0 <- locEst
+    sigmaP0Sq <- s * max(sigmaSq)
+    info.prior0 <- normInfo(locEst, muP0, sqrt(sigmaP0Sq))
+    mode_info <- 1/normTransformedFisherInfo_inverse(locEst)
+    if (is_gaussian_family) {
+        mode_info <- mode_info/tauSq
+    }
+    return(unname((deriv2.prior - info.prior0)/mode_info))
+}
+<bytecode: 0x000001cba29a2518>
+<environment: namespace:RBesT>
+===== robustify 
+function (priormix, weight, mean, n = 1, ...) 
+UseMethod("robustify")
+<bytecode: 0x000001cba4b674a8>
+<environment: namespace:RBesT>
+===== robustify.betaMix 
+function (priormix, weight, mean, n = 1, ...) 
+{
+    assert_number(weight, lower = 0, upper = 1)
+    assert_number(n, lower = 0, finite = TRUE)
+    if (missing(mean)) {
+        message("Using default mean for robust component of 1/2.")
+        mean <- 1/2
+    }
+    assert_number(mean, lower = 0, upper = 1)
+    rob <- mixbeta(robust = c(1, mean, n + 1), param = "mn")
+    mixcombine(priormix, rob, weight = c(1 - weight, weight))
+}
+<bytecode: 0x000001cba29b1740>
+<environment: namespace:RBesT>
+===== robustify.normMix 
+function (priormix, weight, mean, n = 1, ..., sigma) 
+{
+    assert_number(weight, lower = 0, upper = 1)
+    assert_number(n, lower = 0, finite = TRUE)
+    if (missing(mean)) {
+        s <- summary(priormix)
+        message(paste("Using default mean for robust component; the mean of the prior which is", 
+            s["mean"], "."))
+        mean <- s["mean"]
+    }
+    assert_number(mean, finite = TRUE)
+    if (missing(sigma)) {
+        message("Using default prior reference scale ", RBesT::sigma(priormix))
+        sigma <- RBesT::sigma(priormix)
+    }
+    rob <- mixnorm(robust = c(1, mean, n), param = "mn", sigma = sigma)
+    mixcombine(priormix, rob, weight = c(1 - weight, weight))
+}
+<bytecode: 0x000001cba29af858>
+<environment: namespace:RBesT>
+===== qmix 
+function (mix, p, lower.tail = TRUE, log.p = FALSE) 
+UseMethod("qmix")
+<bytecode: 0x000001cba4b3e208>
+<environment: namespace:RBesT>
+===== qmix.betaMix 
+function (mix, p, lower.tail = TRUE, log.p = FALSE) 
+{
+    qmix_impl(qbeta, mix, p, lower.tail, log.p)
+}
+<bytecode: 0x000001cba29b69b0>
+<environment: namespace:RBesT>
+===== qmix.default 
+function (mix, p, lower.tail = TRUE, log.p = FALSE) 
+{
+    stop("Unknown mixture")
+}
+<bytecode: 0x000001cba29b57e8>
+<environment: namespace:RBesT>
+===== mixbeta 
+function (..., param = c("ab", "ms", "mn")) 
+{
+    mix <- mixdist3(...)
+    assert_matrix(mix, nrows = 3, any.missing = FALSE)
+    param <- match.arg(param)
+    mix[c(2, 3), ] <- switch(param, ab = mix[c(2, 3), ], ms = t(ms2beta(mix[2, 
+        ], mix[3, ], FALSE)), mn = t(mn2beta(mix[2, ], mix[3, 
+        ], FALSE)))
+    rownames(mix) <- c("w", "a", "b")
+    assert_that(all(mix["a", ] >= 0))
+    assert_that(all(mix["b", ] >= 0))
+    class(mix) <- c("betaMix", "mix")
+    likelihood(mix) <- "binomial"
+    mix
+}
+<bytecode: 0x000001cba29c09b0>
+<environment: namespace:RBesT>
+ls:
+ [1] "automixfit"            "betaLogHess"           "EM_bmm_ab"            
+ [4] "EM_bmm_mun"            "EM_gmm"                "EM_mnmm"              
+ [7] "EM_msmm"               "EM_nmm"                "ess"                  
+[10] "ess.betaMix"           "ess.default"           "ess.gammaMix"         
+[13] "ess.normMix"           "gammaLogHess"          "likelihood"           
+[16] "likelihood<-"          "logLik.EM"             "mixfit"               
+[19] "mixfit.array"          "mixfit.default"        "mixfit.gMAP"          
+[22] "mixfit.gMAPpred"       "mixmode"               "model.matrix.gMAP"    
+[25] "normLogHess"           "plot.EM"               "print.EMbmm"          
+[28] "print.EMgmm"           "print.EMmvnmm"         "print.EMnmm"          
+[31] "qmix"                  "qmix.betaBinomialMix"  "qmix.betaMix"         
+[34] "qmix.default"          "qmix.gammaMix"         "qmix.gammaPoissonMix" 
+[37] "qmix.mvnormMix"        "qmix.normMix"          "qmix_impl"            
+[40] "qmixdiff"              "rstantools_model_gMAP" "set_likelihood"       
+[43] "stanmodels"           
+
+######## dump2.txt
+Warning message:
+package 'RBesT' was built under R version 4.6.1 
+===== mixfit.gMAP 
+function (sample, type, thin, ...) 
+{
+    .gmap_warn_no_samples(sample, object_name = deparse(substitute(sample)))
+    family <- sample$family$family
+    if (missing(thin)) {
+        thin <- sample$thin
+    }
+    assert_that(thin >= 1)
+    type <- switch(sample$family$family, binomial = "beta", gaussian = "norm", 
+        poisson = "gamma", "unknown")
+    sim <- as.array(.gmap_thin_draws(.gmap_draws_array(sample, 
+        variable = "theta_resp_pred"), thin = thin))
+    sim <- as.vector(sim)
+    mix <- mixfit.default(sim, type, thin = 1, ...)
+    if (family == "gaussian" & !is.null(sample$sigma_ref)) {
+        sigma(mix) <- sample$sigma_ref
+    }
+    set_likelihood(mix, family)
+}
+<bytecode: 0x0000023c7486ecf0>
+<environment: namespace:RBesT>
+===== mixfit.gMAPpred 
+function (sample, type, thin, ...) 
+{
+    if (attr(sample, "type") == "response") {
+        type <- switch(attr(sample, "family")$family, binomial = "beta", 
+            gaussian = "norm", poisson = "gamma", "unknown")
+        family <- attr(sample, "family")$family
+    }
+    else {
+        type <- "norm"
+        family <- "gaussian"
+    }
+    res <- list()
+    for (i in 1:dim(sample)[2]) {
+        res[[i]] <- set_likelihood(mixfit.default(sample[, i], 
+            type = type, thin = 1, ...), family)
+        if (family == "gaussian" & !is.null(attr(sample, "sigma_ref"))) {
+            sigma(res[[i]]) <- attr(sample, "sigma_ref")
+        }
+    }
+    res
+}
+<bytecode: 0x0000023c74877dd8>
+<environment: namespace:RBesT>
+===== EM_mnmm 
+function (X, Nc, mix_init, Ninit = 50, verbose = FALSE, Niter.max = 500, 
+    tol, Neps, eps = c(w = 0.005, m = 0.005, s = 0.005)) 
+{
+    if (!is.matrix(X)) {
+        X <- matrix(X, ncol = 1)
+    }
+    N <- dim(X)[1]
+    Nd <- dim(X)[2]
+    assert_that(N + Nc >= Ninit)
+    if (missing(mix_init)) {
+        mix_init <- EM_msmm(X, Nc, Ninit = Ninit, verbose = verbose, 
+            Niter.max = round(Niter.max/2), tol = 0.1)
+    }
+    pEst <- mix_init$p
+    muEst <- mix_init$center
+    covEst <- mix_init$cov
+    est2par <- function(p, mu, cov) {
+        est <- rbind(logit(p), matrix(sapply(1:Nc, function(i) mv2vec(mu[i, 
+            ], cov[i, , ])), ncol = Nc))
+        est[(1 + Nd + 1):(1 + 2 * Nd), ] <- log(est[(1 + Nd + 
+            1):(1 + 2 * Nd), ])
+        est
+    }
+    if (missing(tol)) {
+        checkTol <- FALSE
+        tol <- -1
+    }
+    else {
+        checkTol <- TRUE
+    }
+    if (missing(Neps)) {
+        checkEps <- FALSE
+        Neps <- 5
+    }
+    else {
+        checkEps <- TRUE
+    }
+    if (!checkTol & !checkEps) {
+        checkEps <- TRUE
+    }
+    assert_that(Neps > 1)
+    assert_that(ceiling(Neps) == floor(Neps))
+    if (length(eps) == 1) {
+        eps <- rep(10^(-eps), 3)
+    }
+    cov.df <- (Nd - 1) * Nd/2 + Nd
+    df <- Nc * (Nd + cov.df) + Nc - 1
+    df.comp <- cov.df + Nd + 1
+    eps <- c(eps[1], rep(eps[2], Nd), rep(eps[3], Nd), rep(eps[2], 
+        (Nd - 1) * Nd/2))
+    iter <- 0
+    logN <- log(N)
+    traceMix <- list()
+    traceLli <- c()
+    Dlli <- Inf
+    runMixPar <- array(-Inf, dim = c(Neps, df.comp, Nc))
+    runOrder <- 0:(Neps - 1)
+    if (Nc == 1) {
+        Npar <- df
+    }
+    else {
+        Npar <- df + 1
+    }
+    lli <- array(-20, dim = c(N, Nc))
+    if (verbose) {
+        message("EM multi-variate normal with Nc =", Nc, ":\n")
+    }
+    while (iter < Niter.max) {
+        for (i in seq(Nc)) {
+            lli[, i] <- log(pEst[i]) + dmvnorm(X, muEst[i, ], 
+                as.matrix(covEst[i, , ]), log = TRUE, checkSymmetry = FALSE)
+        }
+        lli <- apply(lli, 2, pmax, -30)
+        lnresp <- matrixStats::rowLogSumExps(lli)
+        lliCur <- sum(lnresp)
+        traceMix <- c(traceMix, list(list(p = pEst, mean = muEst, 
+            sigma = covEst)))
+        traceLli <- c(traceLli, lliCur)
+        if (iter > 1) {
+            Dlli <- (traceLli[iter + 1] - traceLli[iter - 1])/2
+        }
+        if (Nc > 1) {
+            smean <- apply(runMixPar[order(runOrder), , , drop = FALSE], 
+                c(2, 3), function(x) mean(abs(diff(x))))
+            eps.converged <- sum(sweep(smean, 1, eps, "-") < 
+                0)
+        }
+        else {
+            smean <- apply(runMixPar[order(runOrder), -1, , drop = FALSE], 
+                c(2, 3), function(x) mean(abs(diff(x))))
+            eps.converged <- sum(sweep(smean, 1, eps[-1], "-") < 
+                0)
+        }
+        if (is.na(eps.converged)) {
+            eps.converged <- 0
+        }
+        if (verbose) {
+            message("Iteration ", iter, ": log-likelihood = ", 
+                lliCur, "; Dlli = ", Dlli, "; converged = ", 
+                eps.converged, " / ", Npar, "\n", sep = "")
+        }
+        if (checkTol & Dlli < tol) {
+            break
+        }
+        if (iter >= Neps & checkEps & eps.converged == Npar) {
+            break
+        }
+        lresp <- sweep(lli, 1, lnresp, "-")
+        lzSum <- colLogSumExps(lresp)
+        pEst <- exp(lzSum - logN)
+        pEst <- pEst/sum(pEst)
+        for (i in seq(Nc)) {
+            upd <- cov.wt(X, exp(lresp[, i] - lzSum[i]), method = "ML")
+            muEst[i, ] <- upd$center
+            covEst[i, , ] <- upd$cov
+            for (j in 1:Nd) {
+                covEst[i, j, j] <- max(covEst[i, j, j], .Machine$double.eps)
+            }
+        }
+        ind <- 1 + iter%%Neps
+        runMixPar[ind, , ] <- est2par(pEst, muEst, covEst)
+        runOrder[ind] <- iter
+        iter <- iter + 1
+    }
+    if (iter + 1 == Niter.max) {
+        warning("Maximum number of iterations reached.")
+    }
+    o <- order(pEst, decreasing = TRUE)
+    pEst <- pEst[o]
+    muEst <- muEst[o, , drop = FALSE]
+    covEst <- covEst[o, , , drop = FALSE]
+    mixEst <- do.call(mixmvnorm, lapply(1:Nc, function(i) {
+        c(pEst[i], muEst[i, , drop = TRUE], matrix(covEst[i, 
+            , ], Nd, Nd))
+    }))
+    attr(mixEst, "df") <- df
+    attr(mixEst, "nobs") <- N
+    attr(mixEst, "lli") <- lliCur
+    attr(mixEst, "Nc") <- Nc
+    convert <- function(est) {
+        suppressWarnings(do.call(mixmvnorm, lapply(1:Nc, function(i) {
+            c(est$p[i], est$mean[i, , drop = FALSE], matrix(est$sigma[i, 
+                , ], Nd, Nd))
+        })))
+    }
+    attr(mixEst, "tol") <- tol
+    attr(mixEst, "traceLli") <- traceLli
+    attr(mixEst, "traceMix") <- lapply(traceMix, convert)
+    attr(mixEst, "x") <- X
+    class(mixEst) <- c("EM", "EMmvnmm", "mvnormMix", "mix")
+    mixEst
+}
+<bytecode: 0x0000023c7487a9a8>
+<environment: namespace:RBesT>
+===== calc_loc 
+function (mix, loc = c("mode", "median", "mean")) 
+{
+    loc <- match.arg(loc)
+    if (loc == "mode") {
+        tol <- .Machine$double.eps^0.25
+        locEst <- mixmode(mix)
+        if (length(attr(locEst, "modes")) > 1) {
+            warning("Detected multiple modes.\nThe ESS is determined for the largest mode, but ESS concept is ill-defined for multi-modal distributions.")
+        }
+        else {
+            attr(locEst, "modes") <- NULL
+        }
+    }
+    if (loc == "median") {
+        locEst <- qmix(mix, 0.5)
+    }
+    if (loc == "mean") {
+        locEst <- summary(mix, NULL)["mean"]
+    }
+    names(locEst) <- NULL
+    return(unname(locEst))
+}
+<bytecode: 0x0000023c748a0978>
+<environment: namespace:RBesT>
+===== mixmode 
+function (mix, interval = 0.99, verbose = FALSE) 
+{
+    tol <- .Machine$double.eps^0.25
+    digits <- floor(abs(log10(tol)))
+    compmode <- function(comp) {
+        mixComp <- mix[[comp]]
+        mixComp[1, ] <- 1
+        qlow <- (1 - interval)/2
+        qup <- 1 - qlow
+        optimise(function(x) dmix(mix, x, log = TRUE), qmix(mixComp, 
+            c(qlow, qup)), maximum = TRUE, tol = tol)$maximum
+    }
+    extrema <- sapply(seq(ncol(mix)), compmode)
+    res <- extrema[which.max(dmix(mix, extrema))]
+    ind <- duplicated(signif(extrema, digits))
+    attr(res, "modes") <- extrema[!ind]
+    if (verbose) {
+        cat("Locations:", extrema[!ind], "\n")
+        cat("Density  :", dmix(mix, extrema[!ind]), "\n")
+    }
+    res
+}
+<bytecode: 0x0000023c748abee8>
+<environment: namespace:RBesT>
+===== logLik.EM 
+function (object, ...) 
+{
+    val <- attr(object, "lli")
+    attr(val, "df") <- attr(object, "df")
+    attr(val, "nobs") <- attr(object, "nobs")
+    class(val) <- "logLik"
+    val
+}
+<bytecode: 0x0000023c748acc50>
+<environment: namespace:RBesT>
+===== knn 
+function (X, K = 2, init, Ninit = 50, verbose = FALSE, tol, Niter.max = 500) 
+{
+    if (!is.matrix(X)) {
+        X <- matrix(X, ncol = 1)
+    }
+    if (missing(tol)) {
+        sdSq <- colVars(X)
+        tol <- min(sdSq)/5
+    }
+    N <- dim(X)[1]
+    Nd <- dim(X)[2]
+    if (missing(init)) {
+        pEst <- runif(K)/K
+        pEst <- pEst/sum(pEst)
+        muEst <- matrix(0, K, Nd)
+        for (i in seq(K)) {
+            muEst[i, ] <- colMeans(X[sample.int(N, min(Ninit, 
+                N), replace = FALSE), , drop = FALSE])
+        }
+    }
+    else {
+        pEst <- init$p
+        muEst <- init$mu
+    }
+    Kresp <- matrix(1:K, nrow = N, ncol = K, byrow = TRUE)
+    DM <- matrix(0, N, K)
+    iter <- 1
+    J <- Inf
+    if (verbose) {
+        message("K nearest neighbors clustering with K =", K, 
+            ":\n")
+    }
+    while (iter < Niter.max) {
+        Jprev <- J
+        for (i in seq(K)) {
+            DM[, i] <- rowSums(scale(X, muEst[i, ], FALSE)^2)
+        }
+        resp <- 1 * (1 == matrixStats::rowRanks(DM, ties.method = "first"))
+        respM <- matrixStats::colSums2(resp)
+        if (any(respM == 0)) {
+            warning("Some components are assigned the empty set! Try reducing K.")
+            respM[respM == 0] <- 1
+        }
+        muEst <- sweep(crossprod(resp, X), 1, respM, "/", FALSE)
+        J <- sum((X - resp %*% muEst)^2)
+        delta <- Jprev - J
+        if (verbose) {
+            message("Iteration", iter, ": J =", J, "; delta =", 
+                delta, "\n")
+        }
+        if (delta < tol) {
+            break
+        }
+        iter <- iter + 1
+    }
+    if (iter == Niter.max) {
+        warning("Maximum number of iterations reached.")
+    }
+    res <- list(center = muEst, p = colMeans(resp), J = J, delta = delta, 
+        niter = iter)
+    res$cluster <- ((which(t(resp == 1)) - 1)%%K) + 1
+    invisible(res)
+}
+<bytecode: 0x0000023c748aecf8>
+<environment: namespace:RBesT>
+===== betaMixInfo 
+function (mix, x) 
+{
+    x <- pmin(pmax(x, .Machine$double.eps), 1 - .Machine$double.eps)
+    mixInfo(mix, x, dbeta, betaLogGrad, betaLogHess)
+}
+<bytecode: 0x0000023c74907d60>
+<environment: namespace:RBesT>
+===== qmix_impl 
+function (quant, mix, p, lower.tail = TRUE, log.p = FALSE) 
+{
+    Nc <- ncol(mix)
+    if (log.p) {
+        assert_that(all(p <= 0))
+    }
+    else {
+        assert_that(all(p >= 0 & p <= 1))
+    }
+    if (Nc == 1) {
+        return(mixlink(mix, quant(p, mix[2, 1], mix[3, 1], lower.tail = lower.tail, 
+            log.p = log.p)))
+    }
+    assert_that(abs(sum(mix["w", ]) - 1) < sqrt(.Machine$double.eps))
+    eps <- 0.1
+    plow <- if (log.p) {
+        min(c(eps, exp(p), (1 - exp(p))))/2
+    }
+    else {
+        min(c(eps, p, (1 - p)))/2
+    }
+    phigh <- 1 - plow
+    qlow <- mixlink(mix, min(quant(rep.int(plow, Nc), mix[2, 
+        ], mix[3, ])))
+    qhigh <- mixlink(mix, max(quant(rep.int(phigh, Nc), mix[2, 
+        ], mix[3, ])))
+    if (is.infinite(qlow)) {
+        qlow <- -sqrt(.Machine$double.xmax)
+    }
+    if (is.infinite(qhigh)) {
+        qhigh <- sqrt(.Machine$double.xmax)
+    }
+    res <- rep.int(NA, length(p))
+    pboundary <- pmix(mix, c(qlow, qhigh), lower.tail = lower.tail, 
+        log.p = log.p)
+    for (i in seq_along(p)) {
+        u <- uniroot(function(x) {
+            pmix(mix, x, lower.tail = lower.tail, log.p = log.p) - 
+                p[i]
+        }, c(qlow, qhigh), f.lower = pboundary[1] - p[i], f.upper = pboundary[2] - 
+            p[i], extendInt = "upX")
+        res[i] <- u$root
+        if (u$estim.prec > 0.001) {
+            warning("Quantile ", p[i], " possibly imprecise.\nEstimated precision= ", 
+                u$estim.prec, ".\nRange = ", qlow, " to ", qhigh, 
+                "\n")
+        }
+    }
+    res
+}
+<bytecode: 0x0000023c749153f8>
+<environment: namespace:RBesT>
+===== integrate_density 
+function (mix, integrand, ...) 
+UseMethod("integrate_density")
+<bytecode: 0x0000023c7697a7e8>
+<environment: namespace:RBesT>
+===== lir 
+function (mix, info, fisher_inverse) 
+{
+    fn <- function(x) {
+        info(mix, x) * fisher_inverse(x)
+    }
+    Vectorize(fn)
+}
+<bytecode: 0x0000023c74927698>
+<environment: namespace:RBesT>
+[1] AIC,ANY-method AIC.default*   AIC.logLik*   
+see '?methods' for accessing help and source code
+[1] '1.12.0'
+[1] "R version 4.6.0 (2026-04-24 ucrt)"
+
+######## dump3.txt
+===== EM_msmm 
+function (X, Nc, init, Ninit = 50, verbose = TRUE, Niter.max = 500, 
+Warning message:
+package 'RBesT' was built under R version 4.6.1 
+    tol = 0.1) 
+{
+    if (!is.matrix(X)) {
+        X <- matrix(X, ncol = 1)
+    }
+    N <- dim(X)[1]
+    Nd <- dim(X)[2]
+    if (missing(init)) {
+        ind <- seq(1, N - Nc, length = Ninit)
+        knnInit <- list(mu = matrix(0, nrow = Nc, ncol = Nd), 
+            p = (1/seq(1, Nc))/sum(seq(1, Nc)))
+        for (k in seq(Nc)) {
+            knnInit$mu[k, ] <- colMeans(X[ind + k - 1, , drop = FALSE])
+        }
+        suppressWarnings(KNN <- knn(X, K = Nc, init = knnInit, 
+            verbose = verbose, Niter.max = 50))
+        pEst <- KNN$p
+        cmin <- which.min(pEst)
+        muEst <- KNN$center
+        nuEst <- rep(12, times = Nc)
+        covEst <- array(0, dim = c(Nc, Nd, Nd))
+        Xtau <- sqrt(colVars(X))
+        for (i in seq(Nc)) {
+            if (i == cmin) {
+                next
+            }
+            ind <- KNN$cluster == i
+            if (sum(ind) > 10) {
+                covKNN <- as.matrix(cov(X[ind, , drop = FALSE]))
+                R <- cov2cor(covKNN)
+                tau <- sqrt(diag(covKNN))
+                tau[tau <= 0] <- Xtau[tau <= 0]
+            }
+            else {
+                R <- diag(Nd)
+                tau <- Xtau
+            }
+            tau <- pmax(tau, Xtau/100)
+            covEst[i, , ] <- diag(tau, Nd, Nd) %*% R %*% diag(tau, 
+                Nd, Nd)
+        }
+        covEst[cmin, , ] <- diag(Xtau, Nd, Nd) %*% diag(Nd) %*% 
+            diag(Xtau, Nd, Nd)
+        muEst[cmin] <- sum(pEst * muEst)
+    }
+    else {
+        pEst <- init$p
+        muEst <- init$center
+        nuEst <- init$nu
+        covEst <- init$cov
+    }
+    iter <- 0
+    logN <- log(N)
+    traceLli <- c()
+    Dlli <- Inf
+    lli <- array(-20, dim = c(N, Nc))
+    lU <- array(0, dim = c(N, Nc))
+    if (verbose) {
+        message("EM multi-variate student t with Nc =", Nc, ":\n")
+    }
+    nu_ml <- function(c1) {
+        function(nu) {
+            (log(nu/2) - digamma(nu/2) + c1 + digamma((nu + Nd)/2) - 
+                log((nu + Nd)/2))^2
+        }
+    }
+    while (iter < Niter.max) {
+        for (i in seq(Nc)) {
+            lli[, i] <- log(pEst[i]) + mvtnorm::dmvt(X, muEst[i, 
+                ], as.matrix(covEst[i, , ]), nuEst[i], log = TRUE)
+        }
+        lli <- apply(lli, 2, pmax, -30)
+        lnresp <- matrixStats::rowLogSumExps(lli)
+        lliCur <- sum(lnresp)
+        traceLli <- c(traceLli, lliCur)
+        if (iter > 1) {
+            Dlli <- (traceLli[iter + 1] - traceLli[iter - 1])/2
+        }
+        if (verbose) {
+            message("Iteration", iter, ": log-likelihood", lliCur, 
+                "; Dlli =", Dlli, "\n")
+        }
+        if (Dlli < tol) {
+            break
+        }
+        lresp <- sweep(lli, 1, lnresp, "-")
+        resp <- exp(lresp)
+        for (i in seq(Nc)) {
+            Xc_i <- sweep(X, 2L, muEst[i, ])
+            Sigma_i <- as.matrix(covEst[i, , ])
+            maha_dist <- tryCatch(mahalanobis(Xc_i, FALSE, Sigma_i), 
+                error = function(e) {
+                  L_i <- t(chol(Sigma_i + diag(5 * .Machine$double.eps, 
+                    Nd, Nd)))
+                  y_i <- forwardsolve(L_i, t(Xc_i))
+                  colSums(y_i^2)
+                })
+            lU[, i] <- log(nuEst[i] + Nd) - log(nuEst[i] + maha_dist)
+        }
+        lzSum <- colLogSumExps(lresp)
+        zSum <- exp(lzSum)
+        pEst <- exp(lzSum - logN)
+        pEst <- pEst/sum(pEst)
+        lW <- lresp + lU
+        wSum <- exp(colLogSumExps(lW))
+        for (i in seq(Nc)) {
+            xc <- exp(0.5 * (lW[, i] - lzSum[i])) * sweep(X, 
+                2, muEst[i, ], check.margin = FALSE)
+            covEst[i, , ] <- crossprod(xc)
+            muEst[i, ] <- colSums(exp(lW[, i]) * X)/wSum[i]
+            for (j in 1:Nd) {
+                covEst[i, j, j] <- max(covEst[i, j, j], .Machine$double.eps)
+            }
+        }
+        c1 <- 1 + colSums(resp * (lU - exp(lU)))/zSum
+        for (i in seq(Nc)) {
+            nuEstML <- optimize(nu_ml(c1[i]), c(0, 150))
+            if (is.na(nuEstML$objective)) {
+                warning("Component ", i, " in iteration ", iter, 
+                  " failed convergence.")
+            }
+            else if (nuEstML$objective > 0.001 & nuEstML$minimum < 
+                50) {
+                warning("Component ", i, " in iteration ", iter, 
+                  " had convergence problems.\nObjective function = ", 
+                  nuEstML$objective, "\n")
+            }
+            nuEst[i] <- nuEstML$minimum
+        }
+        iter <- iter + 1
+    }
+    if (iter == Niter.max) {
+        warning("Maximum number of iterations reached.")
+    }
+    cov.df <- (Nd - 1) * Nd/2 + Nd
+    df <- Nc * (Nd + cov.df) + Nc + Nc - 1
+    o <- order(pEst, decreasing = TRUE)
+    pEst <- pEst[o]
+    muEst <- muEst[o, , drop = FALSE]
+    covEst <- covEst[o, , , drop = FALSE]
+    nuEst <- nuEst[o, drop = FALSE]
+    if (Nd != 1) {
+        rhoEst <- array(apply(covEst, 1, cov2cor), c(Nd, Nd, 
+            Nc))
+        rhoEst <- apply(rhoEst, 3, function(x) x[lower.tri(x)])
+        tauEst <- sqrt(t(apply(covEst, 1, diag)))
+    }
+    else {
+        rhoEst <- NULL
+        tauEst <- sqrt(as.vector(covEst))
+    }
+    invisible(list(cov = covEst, center = muEst, nu = nuEst, 
+        p = pEst, rho = rhoEst, tau = tauEst, lli = lliCur, df = df, 
+        Dlli = Dlli, niter = iter))
+}
+<bytecode: 0x000001e1f743dd60>
+<environment: namespace:RBesT>
+===== mv2vec 
+function (mean, sigma, df, label = TRUE) 
+{
+    Nd <- length(mean)
+    if (Nd != 1) {
+        rho <- cov2cor(sigma)[lower.tri(sigma)]
+        tau <- sqrt(diag(sigma))
+    }
+    else {
+        rho <- NULL
+        tau <- sqrt(sigma)
+    }
+    if (missing(df)) {
+        df <- NULL
+    }
+    res <- c(mean, tau, rho, df)
+    if (label) {
+        tauN <- paste("sd", 1:Nd, sep = "")
+        cols <- names(mean)
+        if (is.null(cols)) {
+            cols <- paste("mu", 1:Nd, sep = "")
+        }
+        if (Nd == 1) {
+            corNames <- NULL
+        }
+        else if (length(cols) == 2) {
+            corNames <- "cor"
+        }
+        else {
+            corNames <- outer(cols, cols, paste, sep = "_")
+            corNames <- paste("cor", corNames[lower.tri(corNames)], 
+                sep = ".")
+        }
+        if (!is.null(df)) {
+            dfNames <- paste("df", 1:Nd, sep = "")
+        }
+        else {
+            dfNames <- NULL
+        }
+        names(res) <- c(cols, tauN, corNames, dfNames)
+    }
+    return(res)
+}
+<bytecode: 0x000001e1f7470cb8>
+<environment: namespace:RBesT>
+$iter
+getOption("RBesT.MC.iter", 6000)
+
+$warmup
+getOption("RBesT.MC.warmup", 2000)
+
+$thin
+getOption("RBesT.MC.thin", 4)
+
+$chains
+getOption("RBesT.MC.chains", 4)
+
+function (object, ..., k = 2) 
+{
+    ll <- if (isNamespaceLoaded("methods")) 
+        stats4::logLik
+    else logLik
+    if (!missing(...)) {
+        lls <- lapply(list(object, ...), ll)
+        vals <- vapply(lls, function(el) {
+            c(as.numeric(el), attr(el, "df"), attr(el, "nobs") %||% 
+                NA_integer_)
+        }, numeric(3L))
+        val <- data.frame(df = vals[2L, ], ll = vals[1L, ])
+        nos <- na.omit(vals[3L, ])
+        if (length(nos) && any(nos != nos[1L])) 
+            warning("models are not all fitted to the same number of observations")
+        val <- data.frame(df = val$df, AIC = -2 * val$ll + k * 
+            val$df)
+        Call <- match.call()
+        Call$k <- NULL
+        row.names(val) <- as.character(Call[-1L])
+        val
+    }
+    else {
+        lls <- ll(object)
+        -2 * as.numeric(lls) + k * attr(lls, "df")
+    }
+}
+<bytecode: 0x000001e1f74b3698>
+<environment: namespace:stats>
+
+######## dump4.txt
+===== integrate_density 
+function (mix, integrand, ...) 
+UseMethod("integrate_density")
+<bytecode: 0x0000016bf576e7e8>
+<environment: namespace:RBesT>
+===== integrate_density.default 
+Warning message:
+package 'RBesT' was built under R version 4.6.1 
+function (mix, integrand, Lplower = -Inf, Lpupper = Inf, eps = getOption("RBesT.integrate_prob_eps", 
+    1e-06), ...) 
+{
+    .integrand_comp_logit <- function(mix_comp) {
+        function(l) {
+            u <- inv_logit(l)
+            lp <- log_inv_logit(l)
+            lnp <- log_inv_logit(-l)
+            exp(lp + lnp) * integrand(qmix(mix_comp, u))
+        }
+    }
+    Nc <- ncol(mix)
+    lower <- inv_logit(Lplower)
+    upper <- inv_logit(Lpupper)
+    return(sum(vapply(1:Nc, function(comp) {
+        mix_comp <- mix[[comp, rescale = TRUE]]
+        fn_integrand_comp_logit <- .integrand_comp_logit(mix_comp)
+        if (all(!is.na(fn_integrand_comp_logit(c(Lplower, Lpupper))))) {
+            return(.integrate(fn_integrand_comp_logit, Lplower, 
+                Lpupper))
+        }
+        lower_comp <- ifelse(Lplower == -Inf, qmix(mix_comp, 
+            eps), qmix(mix_comp, lower))
+        upper_comp <- ifelse(Lpupper == Inf, qmix(mix_comp, 1 - 
+            eps), qmix(mix_comp, upper))
+        return(.integrate(function(x) integrand(x) * dmix(mix_comp, 
+            x), lower_comp, upper_comp))
+    }, c(0.1)) * mix[1, ]))
+}
+<bytecode: 0x0000016bf35b8908>
+<environment: namespace:RBesT>
+===== integrate_density.normMix 
+function (mix, integrand, ...) 
+{
+    method <- getOption("RBesT.integrate_method", "GQ")
+    if (method == "adaptive") {
+        return(NextMethod())
+    }
+    eval_at_n <- function(n) {
+        gh <- .get_GQ_rule(n)
+        t_nodes <- gh$nodes
+        weights <- gh$weights
+        Nc <- ncol(mix)
+        total <- 0
+        for (k in seq_len(Nc)) {
+            x_k <- mix[2, k] + sqrt(2) * mix[3, k] * t_nodes
+            g_vals <- integrand(x_k)
+            total <- total + mix[1, k]/sqrt(pi) * sum(weights * 
+                g_vals)
+        }
+        total
+    }
+    fallback_fn <- function() integrate_density.default(mix, 
+        integrand, ...)
+    .gq_integrate_to_tol(eval_at_n, fallback_fn = fallback_fn)
+}
+<bytecode: 0x0000016bf35bb3c0>
+<environment: namespace:RBesT>
+===== integrate_density_log 
+function (mix, log_integrand, ...) 
+UseMethod("integrate_density_log")
+<bytecode: 0x0000016bf5776548>
+<environment: namespace:RBesT>
+===== integrate_density_log.betaMix 
+function (mix, log_integrand, ...) 
+{
+    method <- getOption("RBesT.integrate_method", "GQ")
+    if (method == "adaptive") {
+        return(NextMethod())
+    }
+    if (dlink(mix)$name != "identity") {
+        return(NextMethod())
+    }
+    eval_at_n <- function(n) {
+        Nc <- ncol(mix)
+        total <- 0
+        for (k in seq_len(Nc)) {
+            a_k <- mix[2, k]
+            b_k <- mix[3, k]
+            rule <- statmod::gauss.quad.prob(n, dist = "beta", 
+                alpha = a_k, beta = b_k)
+            total <- total + mix[1, k] * sum(rule$weights * exp(log_integrand(rule$nodes)))
+        }
+        total
+    }
+    fallback_fn <- function() {
+        integrate_density_log.default(mix, log_integrand, ...)
+    }
+    .gq_integrate_to_tol(eval_at_n, fallback_fn = fallback_fn)
+}
+<bytecode: 0x0000016bf360eda0>
+<environment: namespace:RBesT>
+===== integrate_density_log.default 
+function (mix, log_integrand, Lplower = -Inf, Lpupper = Inf, 
+    eps = getOption("RBesT.integrate_prob_eps", 1e-06), ...) 
+{
+    .integrand_comp_logit <- function(mix_comp) {
+        function(l) {
+            u <- inv_logit(l)
+            lp <- log_inv_logit(l)
+            lnp <- log_inv_logit(-l)
+            exp(lp + lnp + log_integrand(qmix(mix_comp, u)))
+        }
+    }
+    Nc <- ncol(mix)
+    lower <- inv_logit(Lplower)
+    upper <- inv_logit(Lpupper)
+    return(sum(vapply(1:Nc, function(comp) {
+        mix_comp <- mix[[comp, rescale = TRUE]]
+        fn_integrand_comp_logit <- .integrand_comp_logit(mix_comp)
+        if (all(!is.na(fn_integrand_comp_logit(c(Lplower, Lpupper))))) {
+            return(.integrate(fn_integrand_comp_logit, Lplower, 
+                Lpupper))
+        }
+        lower_comp <- ifelse(Lplower == -Inf, qmix(mix_comp, 
+            eps), qmix(mix_comp, lower))
+        upper_comp <- ifelse(Lpupper == Inf, qmix(mix_comp, 1 - 
+            eps), qmix(mix_comp, upper))
+        return(.integrate(function(x) exp(log_integrand(x) + 
+            dmix(mix_comp, x, log = TRUE)), lower_comp, upper_comp))
+    }, c(0.1)) * mix[1, ]))
+}
+<bytecode: 0x0000016bf3610710>
+<environment: namespace:RBesT>
+===== integrate_density_log.gammaMix 
+function (mix, log_integrand, ...) 
+{
+    method <- getOption("RBesT.integrate_method", "GQ")
+    if (method == "adaptive") {
+        return(NextMethod())
+    }
+    if (dlink(mix)$name != "identity") {
+        return(NextMethod())
+    }
+    eval_at_n <- function(n) {
+        Nc <- ncol(mix)
+        total <- 0
+        for (k in seq_len(Nc)) {
+            shape_k <- mix[2, k]
+            rate_k <- mix[3, k]
+            rule <- statmod::gauss.quad.prob(n, dist = "gamma", 
+                alpha = shape_k, beta = 1/rate_k)
+            total <- total + mix[1, k] * sum(rule$weights * exp(log_integrand(rule$nodes)))
+        }
+        total
+    }
+    fallback_fn <- function() {
+        integrate_density_log.default(mix, log_integrand, ...)
+    }
+    .gq_integrate_to_tol(eval_at_n, fallback_fn = fallback_fn)
+}
+<bytecode: 0x0000016bf361d3c0>
+<environment: namespace:RBesT>
+===== integrate_density_log.normMix 
+function (mix, log_integrand, ...) 
+{
+    method <- getOption("RBesT.integrate_method", "GQ")
+    if (method == "adaptive") {
+        return(NextMethod())
+    }
+    integrate_density.normMix(mix, function(x) exp(log_integrand(x)))
+}
+<bytecode: 0x0000016bf3620f28>
+<environment: namespace:RBesT>

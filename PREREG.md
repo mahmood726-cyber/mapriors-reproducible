@@ -146,3 +146,43 @@ the RBesT paper, Weber et al. 2021 J Stat Softw): MAP prior, robust MAP (w_vague
   Otherwise: |app - third| > tol and |R - third| <= tol -> app defect; both > tol -> neither within tolerance
   (spec ambiguity / unresolved, examined case by case); both <= tol -> tolerance-limited (neither side wrong). No
   tolerance changes. Gate counts are not changed by this analysis.
+- A5 (2026-11-02, POST-RESULT; app engine changed after results, disclosed). The 37 failing B2 robust-Morita checks
+  of the 31 Oct pin (allmeta 84e5c56) were traced to the page's mixture-fitting step. Root cause, from the RBesT
+  1.12-0 source (automixfit, EM_bmm_ab, EM_mnmm, EM_msmm, knn, gMAP formals; evidence/P36_rbest_source.txt): the
+  page's fitMixture was not RBesT's automixfit. automixfit chooses Nc = 1..4 by AIC with penalty k = 6 (page: 2);
+  EM_bmm_ab uses constrain_gt1 = TRUE, so every beta a, b > 1 (page allowed e.g. b = 0.956); RBesT starts EM from
+  knn (beta) or a Student-t EM (normal) and stops when the parameters of the last 5 iterations move < 0.005; and
+  gMAP's default draw count is 4 chains x (6000 - 2000) / thin 4 = 4000 (page assumed 16,000). Check before the fix:
+  RBesT automixfit applied to 80,000 stratified pseudo-draws of the PAGE's own predictive gave 9.026 / 9.022 (two
+  draw orders) for bin_k1_p0.05_s0.0 against the oracle's 9.032 and the page's 12.956, and RBesT's own
+  ess(method = "morita") on the page's fitted mixture equalled the page's value (12.95659 vs 12.95608), so neither
+  the predictive nor the ESS arithmetic was at fault. Fix, failing tests first, on allmeta branch f1000/p36-mapriors:
+  aa3db97 adds T14 (beta: default 4000 draws, every a, b > 1, AIC = -2 logLik + 6 df, Morita within 10 % of R on
+  bin_k1_p0.05_s0.0) and T15 (normal: same AIC rule, Morita within 10 % of R on cont_k10_m0_s0.2): 13/15 on the
+  84e5c56 page; ebd8d10 ports automixfit (EM_bmm_ab, EM_msmm + EM_mnmm, knn, k = 6) and applies it to N
+  deterministic stratified draws of the page's predictive (exact CDF/density table, cubic Hermite inversion, fixed
+  xoshiro128** order, seed 36): 15/15 (evidence/P36_tests_before_fix5_20261102.txt, _after_fix5_). The M-step is
+  solved exactly (Newton) instead of RBesT's Nelder-Mead; boundary solutions take RBesT's floor 1 + 1e-8. New app
+  pin: allmeta ebd8d10, page sha256 d57e8ad039137b1ab05655c26dde4523c414c1f764a03cb8619c0d53ffd6f590.
+  Harness change (disclosed): harness/run_engine.js passes N = chains x retained_per_chain from
+  reference/session.json (4 x 20,000 = 80,000) so the page fits the same number of draws as the oracle's automixfit
+  (fail-closed when the session is absent). No tolerance, quantity, corpus, seed or MCMC setting changed. The 31 Oct
+  pin is kept and re-gated: app/fixed_20261031/index.html, app/fix_20261031.patch, app_out/fixed_20261031/,
+  gate/fixed_20261031_*; validate.R gates original, fixed_20261031 and fixed against the fresh reference.
+- A6 (2026-11-02, POST-RESULT; analysis design written before E3 was run and before the E2 runs for the 5 configurations
+  named below). (i) E2 (analysis/post_result/e2.R + tables.js): RBesT 1.12-0 automixfit on 80,000 stratified draws
+  of the page's own predictive, in two draw orders (set.seed 1 and 2), for the 37 configurations, 8 passing controls
+  (AS, bin_k10_p0.20_s0.3, bin_k5_p0.50_s0.0, bin_k1_p0.20_s0.0, cont_k5_m0_s0.0, cont_k3_m5_s0.2, P3, P6) and the 5
+  configurations whose B2 check passed on 84e5c56 but fails on ebd8d10 (bin_k10_p0.50_s0.0, cont_k10_m5_s0.0,
+  cont_k10_m5_s1.0, cont_k1_m5_s0.0, cont_k5_m0_s0.2). (ii) E3 (analysis/post_result/e3.R): RBesT's own seed-to-seed
+  spread of the B2 quantity with the preregistered MCMC settings, replicate 0 = the preregistered seed (must
+  reproduce reference/ exactly) and replicates 1-5 = seed + 1000 j, for every configuration whose B2 check fails on
+  ebd8d10 (11). (iii) Classes for the 37 (analysis/post_result/classify37.py, rule fixed here): APP_DEFECT_FIXED =
+  fails on 84e5c56, passes on ebd8d10 and E2 (first order) is within the B2 tolerance of R; APP_DEFECT_OPEN = E2
+  within tolerance of R but ebd8d10 still fails; SPEC_AMBIGUITY = E2 outside the tolerance of R or the two E2 orders
+  differ by more than the tolerance (RBesT's own algorithm on the same predictive does not determine the quantity to
+  10 %); R_LIMITATION = R shown wrong by an independent computation of the same quantity (none expected for B2,
+  because B2 compares two fits rather than one computation). E3 is reported beside each row: whether the page value
+  lies inside R's own replicate range widened by the B2 tolerance. Planted defects on ebd8d10: plant.js +
+  plant_delta.py (the A3 target-flip rule) and PD3b, reported with and without PD3b. Gate counts are not changed
+  by any of these analyses.

@@ -1,0 +1,16 @@
+PASS T1 D1 independent 2001 x 2001 trapezoid beta/tau variance
+PASS T2 D1 AS independent beta/tau grid and 4001-point theta trapezoids
+PASS T3 D2 unit-information robustification
+PASS T4 D3 mixture quantile inversion
+PASS T5 D4 moment ESS and conjugate postmix identities
+PASS T6 reproducible generated R settings
+PASS T7 double-precision normal / beta numerical identities
+PASS T8 k=1 and zero/all-event binomial symmetry
+PASS T9 fitted mixture moments, AIC and live UI path
+PASS T10 D4 Morita ESS = RBesT 1.12-0 finite-sample definition (s = 100 baseline, predictive expected information)
+PASS T11 D4 ELIR on the response scale (independent scipy quad, epsrel 1e-13)
+PASS T12 D4 ELIR keeps the near-boundary tail (component a = 1 + eps; mpmath whole-line quadrature, dps 30)
+PASS T13 D4 ELIR resolves narrow components next to wide ones (corpus mixtures; mpmath 40-digit quadrature)
+PASS T14 B2 MAP mixture = RBesT 1.12-0 automixfit (default 4000 draws, AIC k = 6, beta a,b > 1, R parity)
+PASS T15 B2 normal MAP mixture = RBesT automixfit (EM_msmm start, EM_mnmm), R parity on cont_k10_m0_s0.2
+15/15 PASS; page=C:\Users\User\lanes\p36-mapriors\mapriors-reproducible\app\fixed\index.html

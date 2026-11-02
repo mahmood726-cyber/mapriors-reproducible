@@ -15,7 +15,9 @@ def run_checks(work,rerun=False):
         except (ValueError,OSError) as e:failures.append(c['id']+': '+str(e))
     require(not failures,'Fresh reference differs:\n'+'\n'.join(failures))
     print('FRESH REFERENCE 85/85 exact scientific results',flush=True)
-    for tag in ['original','fixed']:
+    # 2026-11-02 (PREREG A5): three pins are gated against the FRESH reference: the original page, the 31 Oct fixed
+    # pin (allmeta 84e5c56, outputs archived under app_out/fixed_20261031) and the current fixed pin (app_out/fixed).
+    for tag in ['original','fixed_20261031','fixed']:
         cmd=[node,'--max-old-space-size=128',str(ROOT/'gate/compare.js'),tag,str(ROOT),str(fresh),str(ROOT/'app_out'/tag),str(work/'gate')]
         r=subprocess.run(cmd,cwd=ROOT);s=read(work/'gate'/(tag+'_summary.json'));require(r.returncode==(0 if s['ok'] else 1),'Gate process failure')
         check_expected(s,expected[tag],tag);print(s['final_line']+'; expected counts match',flush=True)

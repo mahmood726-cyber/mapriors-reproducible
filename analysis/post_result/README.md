@@ -10,3 +10,15 @@
 - `pd3b.js`: PD3 (+5 MCSE) was not detected because the baseline AS difference is -1.68 MCSE; PD3b applies -5 MCSE.
   Lane script (paths relative to the lane root); output `evidence/PD3b_*`.
 - `elir_whole.py`, `morita.py`: the independent values used in page tests T10-T13.
+
+## Added 2026-11-02 (PREREG A4-A7; post-result, disclosed)
+- `third_sample.py`, `third.R`: A4 third computation (Rmpfr / GNU MPFR 128-bit) of the 962 failing A2 checks; random
+  sample n = 60 (seed 36004, declared before the draw in archive commit 6304f4d) + every extreme case + census.
+  Output: `evidence/P36_third.json` (raw rows) and `evidence/P36_third_summary.json` (`third_summary.py`).
+- `tables.js` (node; exact predictive CDF tables from the page's own engine) and `e2.R` (RBesT automixfit on 80,000
+  stratified draws of the page's predictive, two draw orders): E2, `evidence/P36_e2.json`.
+- `e3.R`: RBesT's own seed-to-seed spread of the B2 quantity (replicate 0 = preregistered seed, 1-5 = seed + 1000 j):
+  E3, `evidence/P36_e3.json`.
+- `classify37.py`: classes of the 37 B2 disagreements of the 31 Oct pin (rule in A6): `evidence/P36_b2_classification.json`.
+- `pd3b.js` now takes the archive root as argv[2] (default: the lane `validation` folder used on 31 Oct).
+- `../build_expected.py`: copies the gate summaries of the three page versions into `expected/paper_values.json`.

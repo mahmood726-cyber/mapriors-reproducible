@@ -19,7 +19,7 @@ betacf <- function(a, b, x) {
     d <- one + aa * d; if (abs(d) < tiny) d <- tiny; cc <- one + aa / cc; if (abs(cc) < tiny) cc <- tiny; d <- 1 / d; h <- h * d * cc
     aa <- -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
     d <- one + aa * d; if (abs(d) < tiny) d <- tiny; cc <- one + aa / cc; if (abs(cc) < tiny) cc <- tiny; d <- 1 / d
-    del <- d * cc; h <- h * del; if (abs(del - 1) < M("1e-36")) return(h)
+    del <- d * cc; h <- h * del; if (abs(del - 1) < M("1e-30")) return(h)
   }
   stop("betacf did not converge")
 }
@@ -36,9 +36,10 @@ quant <- function(fam, C, p, start) {
   lo <- if (fam == "beta") M(0) else M(-1e300); hi <- if (fam == "beta") M(1) else M(1e300)
   for (i in 1:300) {
     Fx <- cdf(fam, C, x) - p; if (Fx > 0) hi <- x else lo <- x
+    if (Fx == 0) return(x)
     xn <- x - Fx / dens(fam, C, x)
+    if (abs(xn - x) < M("1e-30") * max(M(1), abs(x))) return(xn)   # converged Newton step (tested before the bracket fallback)
     if (!(xn > lo && xn < hi)) xn <- (lo + hi) / 2
-    if (abs(xn - x) < M("1e-34") * max(M(1), abs(x))) return(xn)
     x <- xn
   }
   stop("quantile did not converge")
@@ -129,9 +130,12 @@ getmix <- function(ref, label) {
   for (x in ref$A2$robust) if (abs(x$weight - w) < 1e-12) return(x$result$mixture)
   stop("no robust ", w)
 }
-res <- list()
+res <- list(); done <- list()
+# resume: keep rows already computed in a previous (partial) output file
+if (file.exists(outp)) { prev <- fromJSON(outp, simplifyVector = FALSE)$results; for (r in prev) done[[paste(r$config, r$quantity)]] <- r }
 for (k in seq_along(cases)) {
   cs <- cases[[k]]; t0 <- proc.time()[["elapsed"]]
+  key <- paste(cs$config, cs$quantity); if (!is.null(done[[key]])) { res[[k]] <- done[[key]]; next }
   m <- regmatches(cs$quantity, regexec("^A2[.](MAP|robust[.]0[.][0-9])[.](quantiles[.](q2[.]5|q50|q97[.]5)|ess[.](morita|elir))$", cs$quantity))[[1]]
   ref <- fromJSON(file.path(root, "reference", paste0(cs$config, ".json")), simplifyVector = FALSE)
   mx <- getmix(ref, m[2]); fam <- mx$family; C <- mixcomps(mx); sigma <- if (is.null(mx$sigma)) 1 else mx$sigma
