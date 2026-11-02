@@ -124,3 +124,25 @@ the RBesT paper, Weber et al. 2021 J Stat Softw): MAP prior, robust MAP (w_vague
   integration; made after the first gate runs and the arbiter). Each implements RBesT 1.12-0's ess()/robustify()
   definitions as planned in section 0, with failing tests first. Test T3 was rewritten because it asserted the page's
   Beta(0.5,0.5) robust component rather than RBesT's Beta(1,1).
+- A4 (2026-11-02, POST-RESULT; this design paragraph was committed BEFORE the sample below was drawn and before any
+  third-computation value existed). Third, independent high-precision computation for the 962 failing A2 quantile /
+  Morita / ELIR checks that A3(ii) attributed to RBesT ("R less accurate"). Population: the 962 rows of
+  evidence/P36_arbiter.json (sha256 d428922e0cfcc76db7a0005c7a2480b53cbde8edaf4daf2c58c0bb1c2db3e019; derived from
+  gate/fixed_ledger.csv sha256 214218baf100d50c5e8bfe14a57375f0da091ed4da96508b5a5558f83fd061e8, archive 1c31e27).
+  Third computation: analysis/post_result/third.R (R 4.6.0 + Rmpfr 1.1-3 / gmp 0.7-5.1 / GNU MPFR, 128-bit), on the
+  identical RBesT mixture, with RBesT 1.12-0's definitions of the quantities but its own algorithms: beta CDF by the
+  continued fraction (modified Lentz) in MPFR, quantiles by safeguarded Newton in MPFR, Morita mode by a double grid
+  plus MPFR Newton, ELIR by adaptive Gauss-Legendre (30 vs 61 nodes, bisection) with MPFR integrand evaluation on the
+  logit scale (beta; tails |logit| > 50 via e = +/-exp(v)) or the response scale (normal). It shares no code with the
+  page, RBesT or the mpmath arbiter.
+  Sample design: (S) a simple random sample of n = 60 rows without replacement, drawn by
+  analysis/post_result/third_sample.py as `random.Random(36004).sample(rows, 60)` with rows sorted by (config, quantity);
+  seed 36004 is declared here before the draw. (X) every extreme case, added to S: per quantity class (q2.5, q50,
+  q97.5, ELIR, Morita) the 5 rows with the largest |app - R| / tolerance and the 5 with the largest |app - R|; every row
+  of the boundary-data probes P1 (all r = 0) and P2 (all r = n); every row whose RBesT mixture has a beta component
+  with a or b < 1.001 (boundary parameters, mostly RBesT's constrain_gt1 floor a = 1 + 1e-8). (C) all remaining rows
+  are then computed as well (census), reported separately from S and X.
+  Rule (fixed now): a row keeps "R less accurate" only if |app - third| <= tolerance and |R - third| > tolerance.
+  Otherwise: |app - third| > tol and |R - third| <= tol -> app defect; both > tol -> neither within tolerance
+  (spec ambiguity / unresolved, examined case by case); both <= tol -> tolerance-limited (neither side wrong). No
+  tolerance changes. Gate counts are not changed by this analysis.
