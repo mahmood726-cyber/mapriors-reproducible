@@ -1,0 +1,876 @@
+{
+ "n_elir": 149,
+ "n_beyond_any": 141,
+ "n_beyond_gt_tol": 80,
+ "n_R_equals_third_minus_beyond": 25,
+ "not_explained": [
+  {
+   "config": "P1",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 108.729159659098,
+   "R": 140.286756122125,
+   "third": 108.7291596591
+  },
+  {
+   "config": "P1",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 96.6233238130249,
+   "R": 124.940675054516,
+   "third": 96.6233238130263
+  },
+  {
+   "config": "P1",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 84.7978428484017,
+   "R": 109.693814559225,
+   "third": 84.797842848403
+  },
+  {
+   "config": "P1",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 50.2504868027176,
+   "R": 65.0876076995775,
+   "third": 50.2504868027184
+  },
+  {
+   "config": "P2",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 108.815069747096,
+   "R": 140.091823325627,
+   "third": 108.81506974709
+  },
+  {
+   "config": "P2",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 96.6981991940303,
+   "R": 124.670531650536,
+   "third": 96.6981991940253
+  },
+  {
+   "config": "P2",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 84.8605390213855,
+   "R": 109.370326330388,
+   "third": 84.8605390213807
+  },
+  {
+   "config": "P2",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 50.2765505210583,
+   "R": 64.7666463317,
+   "third": 50.2765505210554
+  },
+  {
+   "config": "P3",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 25.850900806543,
+   "R": 26.1055218199568,
+   "third": 25.8509008065436
+  },
+  {
+   "config": "P3",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 21.7494134594878,
+   "R": 22.0366204867538,
+   "third": 21.7494134594883
+  },
+  {
+   "config": "P3",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 10.9114624865316,
+   "R": 11.1424255648172,
+   "third": 10.9114624865319
+  },
+  {
+   "config": "bin_k10_p0.05_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 11.248185209454,
+   "R": 12.1010464003577,
+   "third": 11.2481852094541
+  },
+  {
+   "config": "bin_k10_p0.05_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 9.54676235430442,
+   "R": 10.2209029511155,
+   "third": 9.54676235430454
+  },
+  {
+   "config": "bin_k10_p0.05_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 5.03967499965015,
+   "R": 5.42469639316443,
+   "third": 5.0396749996502
+  },
+  {
+   "config": "bin_k10_p0.20_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 3.66231375257736,
+   "R": 3.66689861995397,
+   "third": 3.66231375257733
+  },
+  {
+   "config": "bin_k10_p0.20_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 3.06999811767201,
+   "R": 3.073862902213,
+   "third": 3.069998117672
+  },
+  {
+   "config": "bin_k10_p0.20_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.60878866816883,
+   "R": 1.60878393839913,
+   "third": 1.60878866816882
+  },
+  {
+   "config": "bin_k10_p0.50_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 2.25227544965743,
+   "R": 2.25519756692965,
+   "third": 2.25227544965741
+  },
+  {
+   "config": "bin_k10_p0.50_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 1.91863781252747,
+   "R": 1.91863384418339,
+   "third": 1.91863781252745
+  },
+  {
+   "config": "bin_k10_p0.50_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.1000033402194,
+   "R": 1.10000708383037,
+   "third": 1.10000334021939
+  },
+  {
+   "config": "bin_k1_p0.05_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 18.3095299123743,
+   "R": 18.3348882747753,
+   "third": 18.3095299123743
+  },
+  {
+   "config": "bin_k1_p0.05_s0.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 15.761158617097,
+   "R": 15.7345894484902,
+   "third": 15.7611586170973
+  },
+  {
+   "config": "bin_k1_p0.05_s0.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 13.3684867093261,
+   "R": 13.3478485588364,
+   "third": 13.3684867093263
+  },
+  {
+   "config": "bin_k1_p0.05_s0.0",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 6.93498646893801,
+   "R": 6.92161689863385,
+   "third": 6.93498646893807
+  },
+  {
+   "config": "bin_k1_p0.05_s0.3",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 18.1815658791478,
+   "R": 18.1482254175461,
+   "third": 18.1815658791481
+  },
+  {
+   "config": "bin_k1_p0.05_s0.3",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 15.6519643831166,
+   "R": 15.5836659676962,
+   "third": 15.6519643831172
+  },
+  {
+   "config": "bin_k1_p0.05_s0.3",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 13.2782617677257,
+   "R": 13.2170089176562,
+   "third": 13.2782617677262
+  },
+  {
+   "config": "bin_k1_p0.05_s0.3",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 6.89372817578577,
+   "R": 6.85522648639307,
+   "third": 6.89372817578598
+  },
+  {
+   "config": "bin_k1_p0.05_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 18.4044370999743,
+   "R": 18.3875844355501,
+   "third": 18.4044370999741
+  },
+  {
+   "config": "bin_k1_p0.05_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 15.8393499812482,
+   "R": 15.7843541777077,
+   "third": 15.8393499812483
+  },
+  {
+   "config": "bin_k1_p0.05_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 13.4318658490573,
+   "R": 13.3822935529029,
+   "third": 13.4318658490574
+  },
+  {
+   "config": "bin_k1_p0.05_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 6.96144589039537,
+   "R": 6.93007564159372,
+   "third": 6.96144589039536
+  },
+  {
+   "config": "bin_k1_p0.20_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 10.0825731801838,
+   "R": 9.84049025437321,
+   "third": 10.0825731801838
+  },
+  {
+   "config": "bin_k1_p0.20_s0.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 8.57839309121614,
+   "R": 8.32716077007716,
+   "third": 8.57839309121632
+  },
+  {
+   "config": "bin_k1_p0.20_s0.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 7.1882237707645,
+   "R": 6.96466783792993,
+   "third": 7.18822377076464
+  },
+  {
+   "config": "bin_k1_p0.20_s0.0",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 3.5739582797133,
+   "R": 3.4342466637378,
+   "third": 3.57395827971335
+  },
+  {
+   "config": "bin_k1_p0.20_s0.3",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 9.76287226441479,
+   "R": 9.5134144396204,
+   "third": 9.76287226441503
+  },
+  {
+   "config": "bin_k1_p0.20_s0.3",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 8.30560092533334,
+   "R": 8.04715740183046,
+   "third": 8.30560092533362
+  },
+  {
+   "config": "bin_k1_p0.20_s0.3",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 6.95886762850705,
+   "R": 6.72890432626991,
+   "third": 6.9588676285073
+  },
+  {
+   "config": "bin_k1_p0.20_s0.3",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 3.45973552181453,
+   "R": 3.3160141057418,
+   "third": 3.45973552181464
+  },
+  {
+   "config": "bin_k1_p0.20_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 9.63383787244318,
+   "R": 9.34463011529413,
+   "third": 9.63383787244306
+  },
+  {
+   "config": "bin_k1_p0.20_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 8.19373306092464,
+   "R": 7.91229576872682,
+   "third": 8.19373306092467
+  },
+  {
+   "config": "bin_k1_p0.20_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 6.86601222588687,
+   "R": 6.61584783433697,
+   "third": 6.86601222588687
+  },
+  {
+   "config": "bin_k1_p0.20_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 3.41774935368814,
+   "R": 3.26139754930467,
+   "third": 3.41774935368812
+  },
+  {
+   "config": "bin_k1_p0.50_s0.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 5.81599291267956,
+   "R": 5.92022494428631,
+   "third": 5.81599291267965
+  },
+  {
+   "config": "bin_k1_p0.50_s0.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 4.83023903303878,
+   "R": 4.83234277134348,
+   "third": 4.83023903303885
+  },
+  {
+   "config": "bin_k1_p0.50_s0.0",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 2.3617115630089,
+   "R": 2.4199109244259,
+   "third": 2.36171156300893
+  },
+  {
+   "config": "bin_k1_p0.50_s0.3",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 5.95545381353516,
+   "R": 6.12618708741989,
+   "third": 5.95545381353529
+  },
+  {
+   "config": "bin_k1_p0.50_s0.3",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 4.94568590384612,
+   "R": 5.08875448502411,
+   "third": 4.94568590384623
+  },
+  {
+   "config": "bin_k1_p0.50_s0.3",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 2.41368263253234,
+   "R": 2.50343903275574,
+   "third": 2.41368263253238
+  },
+  {
+   "config": "bin_k1_p0.50_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 5.84628093610842,
+   "R": 5.93313667264229,
+   "third": 5.84628093610852
+  },
+  {
+   "config": "bin_k1_p0.50_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 4.85568994799384,
+   "R": 4.93111472044013,
+   "third": 4.85568994799392
+  },
+  {
+   "config": "bin_k1_p0.50_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 2.37417760543443,
+   "R": 2.37407846301456,
+   "third": 2.37417760543447
+  },
+  {
+   "config": "bin_k2_p0.05_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 45.520798662335,
+   "R": 45.4309372705718,
+   "third": 45.5207986623366
+  },
+  {
+   "config": "bin_k2_p0.05_s0.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 39.7559223540756,
+   "R": 39.688657478974,
+   "third": 39.7559223540772
+  },
+  {
+   "config": "bin_k2_p0.05_s0.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 34.2564397749383,
+   "R": 34.2011608141752,
+   "third": 34.2564397749398
+  },
+  {
+   "config": "bin_k2_p0.05_s0.0",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 18.7951079711451,
+   "R": 18.7635462362644,
+   "third": 18.7951079711459
+  },
+  {
+   "config": "bin_k2_p0.05_s0.3",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 41.9913489799033,
+   "R": 41.944279289991,
+   "third": 41.9913489798994
+  },
+  {
+   "config": "bin_k2_p0.05_s0.3",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 36.6456308432887,
+   "R": 36.6770806863871,
+   "third": 36.6456308432857
+  },
+  {
+   "config": "bin_k2_p0.05_s0.3",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 31.5524077426857,
+   "R": 31.5980731975456,
+   "third": 31.552407742683
+  },
+  {
+   "config": "bin_k2_p0.05_s0.3",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 17.2606442050009,
+   "R": 17.2996830770302,
+   "third": 17.2606442049993
+  },
+  {
+   "config": "bin_k2_p0.05_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 11.1331704441949,
+   "R": 11.0500396942298,
+   "third": 11.1331704441948
+  },
+  {
+   "config": "bin_k2_p0.05_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 9.51516002917764,
+   "R": 9.41419307344901,
+   "third": 9.51516002917759
+  },
+  {
+   "config": "bin_k2_p0.05_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 8.02905809750897,
+   "R": 7.93961294724976,
+   "third": 8.02905809750893
+  },
+  {
+   "config": "bin_k2_p0.05_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 4.12548849170727,
+   "R": 4.06960365355267,
+   "third": 4.12548849170724
+  },
+  {
+   "config": "bin_k2_p0.20_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 3.0513365846202,
+   "R": 2.60148924444425,
+   "third": 3.05133658462021
+  },
+  {
+   "config": "bin_k2_p0.20_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 2.59220506983241,
+   "R": 2.18606855729679,
+   "third": 2.59220506983242
+  },
+  {
+   "config": "bin_k2_p0.20_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.40528604849689,
+   "R": 1.15076404145366,
+   "third": 1.4052860484969
+  },
+  {
+   "config": "bin_k2_p0.50_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 2.19769850221225,
+   "R": 2.34133932132966,
+   "third": 2.19769850221225
+  },
+  {
+   "config": "bin_k2_p0.50_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 1.89473705952177,
+   "R": 1.89473395137481,
+   "third": 1.89473705952177
+  },
+  {
+   "config": "bin_k2_p0.50_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.10336974982736,
+   "R": 1.17808387524501,
+   "third": 1.10336974982736
+  },
+  {
+   "config": "bin_k3_p0.05_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 9.20432740773451,
+   "R": 10.9475378593934,
+   "third": 9.20432740773453
+  },
+  {
+   "config": "bin_k3_p0.05_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 7.78041958323623,
+   "R": 9.19962212123797,
+   "third": 7.78041958323623
+  },
+  {
+   "config": "bin_k3_p0.05_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 4.03942297988426,
+   "R": 4.85303933419416,
+   "third": 4.03942297988427
+  },
+  {
+   "config": "bin_k3_p0.20_s0.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 63.7607642518425,
+   "R": 63.8387211596754,
+   "third": 63.7607642518416
+  },
+  {
+   "config": "bin_k3_p0.20_s0.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 54.3081753651286,
+   "R": 54.3766578430348,
+   "third": 54.308175365128
+  },
+  {
+   "config": "bin_k3_p0.20_s0.0",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 28.4478832177909,
+   "R": 28.4903690414736,
+   "third": 28.4478832177903
+  },
+  {
+   "config": "bin_k3_p0.20_s0.3",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 37.4063876420564,
+   "R": 38.1927423814577,
+   "third": 37.4063876420592
+  },
+  {
+   "config": "bin_k3_p0.20_s0.3",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 31.6694812796697,
+   "R": 32.3679945144958,
+   "third": 31.6694812796723
+  },
+  {
+   "config": "bin_k3_p0.20_s0.3",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 16.219307569823,
+   "R": 16.6554189697165,
+   "third": 16.2193075698243
+  },
+  {
+   "config": "bin_k3_p0.20_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 3.00159936035578,
+   "R": 3.68410804708006,
+   "third": 3.00159936035579
+  },
+  {
+   "config": "bin_k3_p0.20_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 2.55033262372495,
+   "R": 3.15895452902545,
+   "third": 2.55033262372495
+  },
+  {
+   "config": "bin_k3_p0.20_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.38656121094005,
+   "R": 1.77189612951341,
+   "third": 1.38656121094005
+  },
+  {
+   "config": "bin_k3_p0.50_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 2.41583995672157,
+   "R": 3.05928149372603,
+   "third": 2.41583995672157
+  },
+  {
+   "config": "bin_k3_p0.50_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 2.08494355456032,
+   "R": 2.40836021429878,
+   "third": 2.08494355456031
+  },
+  {
+   "config": "bin_k3_p0.50_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 1.80594593588005,
+   "R": 2.08270298536666,
+   "third": 1.80594593588004
+  },
+  {
+   "config": "bin_k3_p0.50_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.06779046486443,
+   "R": 1.23630356989633,
+   "third": 1.06779046486443
+  },
+  {
+   "config": "bin_k5_p0.05_s0.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 166.751039589112,
+   "R": 166.844446643136,
+   "third": 166.751039589113
+  },
+  {
+   "config": "bin_k5_p0.05_s0.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 145.096892778555,
+   "R": 145.179423886673,
+   "third": 145.096892778556
+  },
+  {
+   "config": "bin_k5_p0.05_s0.0",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 82.7970624117621,
+   "R": 82.8484518526254,
+   "third": 82.797062411763
+  },
+  {
+   "config": "bin_k5_p0.05_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 10.7262962040183,
+   "R": 10.8409702573386,
+   "third": 10.7262962040183
+  },
+  {
+   "config": "bin_k5_p0.05_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 9.06751280439228,
+   "R": 9.16277476247041,
+   "third": 9.06751280439231
+  },
+  {
+   "config": "bin_k5_p0.05_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 4.71788575170819,
+   "R": 4.77552540116347,
+   "third": 4.7178857517082
+  },
+  {
+   "config": "bin_k5_p0.20_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 3.40148505161537,
+   "R": 3.54858066738854,
+   "third": 3.40148505161538
+  },
+  {
+   "config": "bin_k5_p0.20_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 2.86137778245238,
+   "R": 2.98722163381203,
+   "third": 2.86137778245238
+  },
+  {
+   "config": "bin_k5_p0.20_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.51420078073993,
+   "R": 1.59067656304508,
+   "third": 1.51420078073993
+  },
+  {
+   "config": "bin_k5_p0.50_s1.5",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 2.11317295900386,
+   "R": 2.15840560404075,
+   "third": 2.11317295900386
+  },
+  {
+   "config": "bin_k5_p0.50_s1.5",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 1.82405120059677,
+   "R": 1.8653246012741,
+   "third": 1.82405120059677
+  },
+  {
+   "config": "bin_k5_p0.50_s1.5",
+   "quantity": "A2.robust.0.5.ess.elir",
+   "app": 1.07242072538365,
+   "R": 1.09765445579041,
+   "third": 1.07242072538365
+  },
+  {
+   "config": "P3",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 30.3053486118862,
+   "R": 30.4451698271743,
+   "third": 30.3053486118865
+  },
+  {
+   "config": "P4",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 5.7452920797652,
+   "R": 5.74527789449844,
+   "third": 5.7452920797652
+  },
+  {
+   "config": "bin_k10_p0.05_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 13.1529184658183,
+   "R": 14.9262162367628,
+   "third": 13.1529184658184
+  },
+  {
+   "config": "bin_k10_p0.20_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 4.38699632681563,
+   "R": 4.44488108530117,
+   "third": 4.38699632681564
+  },
+  {
+   "config": "bin_k10_p0.50_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 2.69409096156094,
+   "R": 2.72950429027742,
+   "third": 2.69409096156094
+  },
+  {
+   "config": "bin_k1_p0.50_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 6.91577800991294,
+   "R": 7.24819993069079,
+   "third": 6.91577800991302
+  },
+  {
+   "config": "bin_k1_p0.50_s0.3",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 7.07778586257333,
+   "R": 7.51934022893508,
+   "third": 7.07778586257345
+  },
+  {
+   "config": "bin_k1_p0.50_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 6.95238574398683,
+   "R": 7.24002658990222,
+   "third": 6.95238574398692
+  },
+  {
+   "config": "bin_k2_p0.50_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 2.56046660463247,
+   "R": 2.95578904017629,
+   "third": 2.56046660463246
+  },
+  {
+   "config": "bin_k3_p0.05_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 10.7746318093586,
+   "R": 13.2427392527156,
+   "third": 10.7746318093586
+  },
+  {
+   "config": "bin_k3_p0.20_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 73.8145750677572,
+   "R": 73.9524507128949,
+   "third": 73.8145750677556
+  },
+  {
+   "config": "bin_k3_p0.20_s0.3",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 43.5595660049711,
+   "R": 44.4325754375977,
+   "third": 43.5595660049739
+  },
+  {
+   "config": "bin_k3_p0.20_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 3.51296653978814,
+   "R": 4.28019260976911,
+   "third": 3.51296653978813
+  },
+  {
+   "config": "bin_k5_p0.05_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 189.153568753548,
+   "R": 189.281975740873,
+   "third": 189.15356875355
+  },
+  {
+   "config": "bin_k5_p0.05_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 12.5809802771156,
+   "R": 12.9334836888799,
+   "third": 12.5809802771156
+  },
+  {
+   "config": "bin_k5_p0.20_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 4.03896364428234,
+   "R": 4.35924059726277,
+   "third": 4.03896364428233
+  },
+  {
+   "config": "bin_k5_p0.50_s1.5",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 2.46670903265874,
+   "R": 2.46634663333367,
+   "third": 2.46670903265874
+  },
+  {
+   "config": "cont_k10_m0_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 228.885409158407,
+   "R": 228.883887393161,
+   "third": 228.885409158407
+  },
+  {
+   "config": "cont_k10_m0_s1.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 1.0885719133089,
+   "R": 1.08857704617487,
+   "third": 1.0885719133089
+  },
+  {
+   "config": "cont_k1_m0_s0.2",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 4.3956686640528,
+   "R": 4.39279167608086,
+   "third": 4.39566866405279
+  },
+  {
+   "config": "cont_k3_m5_s1.0",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 1.1745384940476,
+   "R": 1.17453090810091,
+   "third": 1.1745384940476
+  },
+  {
+   "config": "cont_k5_m0_s0.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 91.8503364559914,
+   "R": 91.8580466889977,
+   "third": 91.8503364559914
+  },
+  {
+   "config": "cont_k5_m0_s1.0",
+   "quantity": "A2.robust.0.1.ess.elir",
+   "app": 1.13119224984114,
+   "R": 1.13119339664435,
+   "third": 1.13119224984114
+  },
+  {
+   "config": "cont_k5_m5_s1.0",
+   "quantity": "A2.MAP.ess.elir",
+   "app": 1.14335300372729,
+   "R": 1.14335427393412,
+   "third": 1.14335300372728
+  },
+  {
+   "config": "crohn",
+   "quantity": "A2.robust.0.2.ess.elir",
+   "app": 29.9672193641018,
+   "R": 29.9670069997962,
+   "third": 29.9672193641018
+  }
+ ]
+}

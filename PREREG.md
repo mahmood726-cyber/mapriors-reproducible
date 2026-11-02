@@ -186,3 +186,20 @@ the RBesT paper, Weber et al. 2021 J Stat Softw): MAP prior, robust MAP (w_vague
   lies inside R's own replicate range widened by the B2 tolerance. Planted defects on ebd8d10: plant.js +
   plant_delta.py (the A3 target-flip rule) and PD3b, reported with and without PD3b. Gate counts are not changed
   by any of these analyses.
+- A7 (2026-11-02, results of A4 and fresh-copy validation; post-result, disclosed). (i) A4 third computation
+  (evidence/P36_third.json, P36_third_summary.json): all 962 rows computed; by the A4 rule 962/962 keep "R less
+  accurate" (|app - third| <= tolerance and |R - third| > tolerance): random sample S 60/60, extreme set X 597/597
+  (largest |app-R|/tol 24/24, largest |app-R| 24/24, probes P1/P2 30/30, boundary-parameter rows 589/589), census
+  remainder C 341/341; by quantity q2.5 301/301, q50 228/228, q97.5 280/280, ELIR 149/149, Morita 4/4. Largest
+  |app - third| / tolerance 1.1e-6; smallest |R - third| / tolerance 1.007; largest |mpmath - third| 2.3e-13. No row
+  became "app defect" or "spec ambiguity" under the rule. Flagged sub-group (not a reclassification): for 25 of the
+  149 ELIR rows R's value equals, within tolerance, the integral restricted to |logit p| <= 745, i.e. the whole
+  app-R difference is integrand mass at p or 1 - p below the smallest positive double, carried by components at
+  RBesT's constrain_gt1 floor (a or b = 1 + 1e-8); the page, mpmath and MPFR integrate the definition over (0, 1),
+  RBesT cannot represent that region. Whether ELIR "should" include it is a definitional question for the paper
+  (evidence/P36_third_elir_split.json). The other 124 ELIR rows (e.g. P1 MAP: page 108.729, MPFR 108.729, R
+  140.287) are RBesT integration error not explained by that tail. (ii) Fresh copy: `git archive` of 2be263b to
+  C:\Users\User\p36-validate-2be263b (outside the lane), `Rscript --no-environ validate.R --rerun-app` with
+  R_LIBS = lane Rlib: verify PASS (436 hashes), fresh reference 85/85 exact (82 OK, same 3 ORACLE_FAILURE), ORIGINAL
+  1770/28874, FIXED_20261031 27098/28874, FIXED 27124/28874 (expected counts match), fixed page replay 85/85 exact,
+  exit 0, 20:45:56-22:42:01 (evidence/P36_validate_fresh_2be263b.txt).

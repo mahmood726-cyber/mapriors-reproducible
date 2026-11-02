@@ -8108,5 +8108,71 @@
       "oracle_failures": 3,
       "source": "gate/fixed_summary.json"
     }
+  },
+  "analyses": {
+    "A4_third_computation": {
+      "rule": "R_LESS_ACCURATE iff |app-third|<=tol and |R-third|>tol",
+      "all": {
+        "R_LESS_ACCURATE": 962
+      },
+      "S_random_60": {
+        "R_LESS_ACCURATE": 60
+      },
+      "X_extremes": {
+        "R_LESS_ACCURATE": 597
+      },
+      "X_by_stratum": {
+        "X_ratio": {
+          "R_LESS_ACCURATE": 24
+        },
+        "X_abs": {
+          "R_LESS_ACCURATE": 24
+        },
+        "X_probe": {
+          "R_LESS_ACCURATE": 30
+        },
+        "X_boundary": {
+          "R_LESS_ACCURATE": 589
+        }
+      },
+      "C_census_rest": {
+        "R_LESS_ACCURATE": 341
+      },
+      "by_quantity_class": {
+        "q2.5": {
+          "R_LESS_ACCURATE": 301
+        },
+        "q50": {
+          "R_LESS_ACCURATE": 228
+        },
+        "q97.5": {
+          "R_LESS_ACCURATE": 280
+        },
+        "elir": {
+          "R_LESS_ACCURATE": 149
+        },
+        "morita": {
+          "R_LESS_ACCURATE": 4
+        }
+      },
+      "max_abs_app_minus_third_over_tol": 1.13020703906841e-06,
+      "min_abs_R_minus_third_over_tol": 1.0072646906055518,
+      "elir_rows_where_R_equals_integral_within_double_range": 25,
+      "elir_rows": 149,
+      "source": "evidence/P36_third_summary.json, evidence/P36_third_elir_split.json"
+    },
+    "fresh_copy_validate_2be263b": {
+      "command": "Rscript --no-environ validate.R --rerun-app",
+      "copy": "C:/Users/User/p36-validate-2be263b (git archive 2be263b)",
+      "exit": 0,
+      "fresh_reference": "85/85 exact (82 OK, 3 ORACLE_FAILURE)",
+      "original": "1770/28874",
+      "fixed_20261031": "27098/28874",
+      "fixed": "27124/28874",
+      "fixed_page_replay": "85/85 exact",
+      "start": "2026-11-02 20:45:56",
+      "end": "2026-11-02 22:42:01",
+      "source": "evidence/P36_validate_fresh_2be263b.txt"
+    }
   }
 }
