@@ -8203,6 +8203,19 @@
       "without_PD3b": "2 of 3 preregistered detected",
       "with_PD3b": "3 of 4 detected (PD3 not)",
       "source": "evidence/P36_plant_delta_20261103.json"
+    },
+    "fresh_copy_validate_b7819f0": {
+      "command": "Rscript --no-environ validate.R --rerun-app",
+      "copy": "C:/Users/User/p36-validate-b7819f0 (git archive b7819f0)",
+      "exit": 0,
+      "fresh_reference": "85/85 exact (82 OK, 3 ORACLE_FAILURE)",
+      "original": "1770/28874",
+      "fixed_20261031": "27098/28874",
+      "fixed": "27126/28874",
+      "fixed_page_replay": "85/85 exact",
+      "start": "2026-11-03 02:02:59",
+      "end": "2026-11-03 03:30:03",
+      "source": "evidence/P36_validate_fresh_b7819f0.txt"
     }
   }
 }
