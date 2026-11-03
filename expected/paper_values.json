@@ -8173,6 +8173,36 @@
       "start": "2026-11-02 20:45:56",
       "end": "2026-11-02 22:42:01",
       "source": "evidence/P36_validate_fresh_2be263b.txt"
+    },
+    "B2_classification": {
+      "the_37_of_31Oct_pin": {
+        "APP_DEFECT_FIXED": 32,
+        "SPEC_AMBIGUITY": 5
+      },
+      "current_pin_9c76449_B2_failures": {
+        "n": 9,
+        "classes": {
+          "SPEC_AMBIGUITY": 8,
+          "APP_DEFECT_OPEN": 1
+        }
+      },
+      "E3": {
+        "n": 13,
+        "all_replicate0_reproduce": true,
+        "configs_where_R_spread_exceeds_tol": 12,
+        "configs_with_a_R_replicate_outside_tol_of_R_reference": 10,
+        "page_current_within_R_range_widened": 13
+      },
+      "source": "evidence/P36_b2_classification.json, evidence/P36_b2_current.json, evidence/P36_e3_summary.json"
+    },
+    "planted_defects_9c76449": {
+      "PD1": true,
+      "PD2": true,
+      "PD3_preregistered": false,
+      "PD3b_posthoc": true,
+      "without_PD3b": "2 of 3 preregistered detected",
+      "with_PD3b": "3 of 4 detected (PD3 not)",
+      "source": "evidence/P36_plant_delta_20261103.json"
     }
   }
 }

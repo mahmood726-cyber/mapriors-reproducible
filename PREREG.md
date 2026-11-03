@@ -220,3 +220,20 @@ the RBesT paper, Weber et al. 2021 J Stat Softw): MAP prior, robust MAP (w_vague
   cont_k3_m5_s0.0, get E2 (2 orders) and E3 (6 replicates) exactly as in A6; every B2 failure on 9c76449 is then
   classified with the A6 rule (E2 outside R's tolerance or the two E2 orders apart by more than it -> SPEC_AMBIGUITY;
   E2 within tolerance of R and the page not -> APP_DEFECT_OPEN).
+- A9 (2026-11-03, results of A6 and A8; post-result, disclosed). (i) The 37 B2 disagreements of the 31 Oct pin,
+  classified with the A6 rule against the current pin 9c76449 (evidence/P36_b2_classification.json): APP_DEFECT_FIXED
+  32 (31 Oct page off by up to +81 %; RBesT automixfit on the page's predictive within 10 % of R; 9c76449 passes),
+  SPEC_AMBIGUITY 5 (bin_k10_p0.50_s1.5, bin_k3_p0.50_s0.0, bin_k5_p0.50_s0.3, cont_k1_m0_s0.2, cont_k5_m5_s0.2:
+  RBesT's own automixfit on the same predictive is itself 16-27 % from the R reference), APP_DEFECT_OPEN 0,
+  R_LIMITATION 0. (ii) Every B2 failure of 9c76449 (9 of 82 oracle-OK; evidence/P36_b2_current.json): SPEC_AMBIGUITY 8,
+  APP_DEFECT_OPEN 1 (cont_k10_m5_s0.0: page 297.22, RBesT automixfit on the page's predictive 305.31 / 305.37, R
+  335.19, tolerance 33.52; the port equals RBesT on identical draws (A8), so the remaining page-vs-E2 gap of 0.24
+  tolerance comes from the draw sample / order; recorded as open, not tuned). (iii) E3 (evidence/P36_e3.json,
+  P36_e3_summary.json; 13 configurations x 6 replicates): replicate 0 reproduces reference/ to the 15 stored digits in
+  13/13; RBesT's own seed-to-seed spread of the B2 quantity exceeds the 10 % tolerance in 12/13 and at least one
+  replicate falls outside the tolerance of the R reference in 10/13; the 9c76449 page value lies within R's own
+  replicate range widened by the tolerance in 13/13. The preregistered B2 Morita tolerance is therefore below RBesT's
+  own reproducibility for these configurations; the tolerance is not changed. (iv) Planted defects on 9c76449
+  (evidence/P36_plant_delta_20261103.json): PD1 detected, PD2 detected, PD3 NOT detected (as preregistered; the
+  preregistered "gate turns to FAIL" cannot be met because the baseline is not all-pass); with the post-hoc PD3b:
+  PD3b detected. Without PD3b 2/3 preregistered plants detected; with PD3b 3/4 plants detected.

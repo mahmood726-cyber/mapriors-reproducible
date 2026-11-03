@@ -22,3 +22,7 @@
 - `classify37.py`: classes of the 37 B2 disagreements of the 31 Oct pin (rule in A6): `evidence/P36_b2_classification.json`.
 - `pd3b.js` now takes the archive root as argv[2] (default: the lane `validation` folder used on 31 Oct).
 - `../build_expected.py`: copies the gate summaries of the three page versions into `expected/paper_values.json`.
+- 2026-11-03 (A8/A9): `port_vs_rbest.R` + `dbg_port.js` (identical draws through RBesT and the page's port:
+  `evidence/P36_port_vs_rbest_identical_draws.txt`), `classify_current.py` (every B2 failure of the current pin:
+  `evidence/P36_b2_current.json`), `e3_summary.py` (`evidence/P36_e3_summary.json`), `pd3b_delta.py` (PD3b target-flip check).
+  E2 and E3 raw outputs: `evidence/P36_e2.json`, `evidence/P36_e3.json`.

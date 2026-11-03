@@ -19,26 +19,37 @@ comparison, not exact MCMC/quadrature equality. A2 and B2 have distinct targets.
 | fixed, 31 Oct pin (allmeta 84e5c56) | 26124/27854 | 974/1020 | 27098/28874 |
 | fixed, current pin (allmeta 9c76449) | 26124/27854 | 1002/1020 | 27126/28874 |
 
-(Intermediate pin ebd8d10, superseded by 9c76449 after its off-by-one start was found (PREREG A8): 27124/28874, archive 2be263b.)
-The text below this table is completed in the final commit of 2026-11-03.
+(Intermediate pin ebd8d10, superseded by 9c76449 after an off-by-one start index was found (PREREG A8):
+27124/28874, archive commit 2be263b, fresh-validated there.)
 
 Configurations 85/85 in every row. None of the three is N/N; no version passes every check.
-3 ORACLE_FAILURE configurations (cont_k1_m5_s1.0, cont_k2_m5_s0.0, P5: R/Stan divergent transitions
-after warmup, 2, 2 and 4; no rerun per PREREG) account for 777 failing checks in each fixed row.
+3 ORACLE_FAILURE configurations (cont_k1_m5_s1.0, cont_k2_m5_s0.0, P5: R/Stan "There were 2 / 2 / 4 divergent
+transitions after warmup"; no rerun per PREREG) account for 777 failing checks in each fixed row.
 On the 82 oracle-OK configurations the current pin fails A2 quantiles (809), A2 ELIR (149), A2 Morita (4)
-and B2 robust Morita ESS (11); every A1 and B1 check passes. The 31 Oct pin had 37 B2 failures; the change
-between the two fixed pins is the B2 mixture fit only (PREREG A5: the page now runs a port of RBesT's automixfit).
-Of the 37, 31 pass on the current pin and 6 still fail; 5 B2 checks that passed on the 31 Oct pin fail on the current
-pin (B2 robust Morita 45/82 -> 71/82 on the oracle-OK configurations; B2 mean and sd pass on all 82 in both pins).
-Per-configuration record and classes: evidence/P36_b2_classification.json (PREREG A6/A7).
+and B2 robust Morita ESS (9); every A1 and B1 check passes, and B2 mixture mean and sd pass on all 82.
 
-The 962 failing A2 checks are arithmetic on RBesT's own mixture; RBesT computes them less precisely than the
-preregistered tolerances (qmix uses uniroot with its default tol, about 1.2e-4; ess() integrates and locates the
-mode with tolerances near 1e-4). Two independent recomputations test that attribution: mpmath (evidence/P36_arbiter.json,
-PREREG A3) and an Rmpfr/GNU MPFR computation (PREREG A4, evidence/P36_third.json, sample design declared before the draw).
+B2 (PREREG A5, A6, A8, A9). The 31 Oct pin had 37 B2 robust-Morita failures. The page's mixture fit was not RBesT's
+automixfit (AIC penalty, constrain_gt1, starting values, stopping rule, default draw count); the page now runs a
+port of automixfit on stratified draws of its own predictive (allmeta ebd8d10, corrected in 9c76449), and with
+identical draws the port reproduces RBesT's EM to 6 decimals (evidence/P36_port_vs_rbest_identical_draws.txt).
+Classes of the 37 (evidence/P36_b2_classification.json): app defect, fixed 32; spec ambiguity 5 (RBesT's own
+automixfit on the same predictive is itself 16-27 % from the R reference); app defect still open 0; R limitation 0.
+Current failures (9; evidence/P36_b2_current.json): spec ambiguity 8, app defect open 1 (cont_k10_m5_s0.0, see
+limits). RBesT's own seed-to-seed spread of the B2 quantity exceeds the 10 % tolerance in 12 of the 13
+configurations replicated (evidence/P36_e3_summary.json); the page value lies inside R's replicate range widened by
+the tolerance in 13/13. The tolerance is not changed.
+
+A2 (PREREG A3, A4, A7). The 962 failing A2 checks are arithmetic on RBesT's own mixture. RBesT computes them less
+precisely than the preregistered tolerances (qmix: uniroot with its default tol, about 1.2e-4; ess(): mode by
+optimise with tol about 1.2e-4 and numerical integration). Two independent recomputations: mpmath (evidence/P36_arbiter.json)
+and Rmpfr / GNU MPFR 128-bit (evidence/P36_third*.json; random sample n = 60 with seed 36004 declared before the draw,
+every extreme case, then the census). By the A4 rule 962/962 keep "R less accurate" (sample 60/60, extremes 597/597,
+remainder 341/341); max |page - MPFR| / tolerance 1.1e-6, min |R - MPFR| / tolerance 1.007. Flag: in 25 of the 149
+ELIR rows R's value equals the integral restricted to |logit p| <= 745; the whole difference is integrand mass at
+p or 1 - p below the smallest double, from components at RBesT's floor a or b = 1 + 1e-8 (definition question, see limits).
 
 Planted defects (PREREG section 4 and A3 target-flip rule; evidence/P36_plant_delta.json for 84e5c56,
-evidence/P36_plant_delta_20261102.json for ebd8d10): preregistered PD1 and PD2 detected on both pins; preregistered
+evidence/P36_plant_delta_20261103.json for 9c76449): preregistered PD1 and PD2 detected on both pins; preregistered
 PD3 (+5 MCSE on the AS predictive mean) NOT detected on either pin (baseline AS difference -1.68 MCSE, so the plant lands at
 +3.32 MCSE, inside the 4 MCSE tolerance). Without the post-hoc PD3b: 2 of 3 preregistered plants detected. With the
 post-hoc PD3b (-5 MCSE, added after results, A3): PD3b detected, so 3 of 4 plants detected; PD3 is still not detected.
@@ -66,7 +77,7 @@ are excluded explicitly as execution metadata. A mismatch reports the maximum
 numeric difference and fails. Archived page outputs of all three versions are gated against the FRESH
 reference and every count must equal expected/paper_values.json;
 validate.R verifies that the recorded result is reproduced, not that it is all-pass.
---rerun-app additionally re-runs the current fixed page and requires exact scientific page outputs.
+--rerun-app additionally re-runs the current fixed page (9c76449) and requires exact scientific page outputs.
 The post-hoc analyses need Python + mpmath (arbiter.py), R + Rmpfr 1.1-3 / gmp 0.7-5.1 (third.R) and
 RBesT (e2.R, e3.R); they are not part of validate.R.
 
@@ -80,18 +91,24 @@ SOURCE_SHA256.json inventories all source/evidence files, excluding itself,
 
 - Original page is a plug-in normal approximation. Unsupported quantities
   are NOT_PRODUCED and fail; k=1 is refused. No fixed engine is injected into it.
-- Engine changes after results (all disclosed in PREREG A3 and A5, each with failing tests first): 31 Oct robustify
+- Engine changes after results (all disclosed: PREREG A3, A5, A8; failing tests first each time): 31 Oct robustify
   Beta(1,1), Morita (s = 100) and ELIR to RBesT 1.12-0's definitions (allmeta 48c3687..df84d18); 2 Nov the B2
-  mixture fit to a port of RBesT's automixfit (aa3db97, ebd8d10). The harness now passes the oracle's draw count
-  (80,000) to the page's mixture fit (A5). implementation-notes.md describes the 25 Oct engine and is superseded on
-  the mixture-fitting step by A5.
+  mixture fit to a port of RBesT's automixfit (aa3db97, ebd8d10); 3 Nov the port's knn start index (67f1281,
+  9c76449). The harness passes the oracle's draw count (80,000) to the page's mixture fit (A5).
+  implementation-notes.md describes the 25 Oct engine and is superseded on the mixture-fitting step.
 - B2 compares two finite-mixture fits of the same predictive. RBesT's automixfit result, and the Morita ESS at its
-  mode, depend on the MCMC draws and their order; for configurations with identical data (k = 1 rows) RBesT's own
-  B2 value differs between seeds by more than the 10 % tolerance (e.g. cont_k1_m0_s0.0 15.755 vs cont_k1_m0_s0.2
-  12.664). The page uses deterministic stratified draws, so it cannot reproduce a particular MCMC sample.
+  mode, depend on the MCMC draws and their order; RBesT's own value moves by more than the 10 % tolerance between
+  seeds (E3) and between configurations with identical data (k = 1 rows, e.g. cont_k1_m0_s0.0 15.755 vs
+  cont_k1_m0_s0.2 12.664) or location-shifted data (cont_k10_m0_s1.0 1.034 vs cont_k10_m5_s1.0 1.364). The page uses
+  deterministic stratified draws in a fixed order, so it cannot reproduce a particular MCMC sample; one current B2
+  failure (cont_k10_m5_s0.0) is recorded as an open app defect by the A6 rule although the port equals RBesT on
+  identical draws.
 - The robust Morita ESS of a multi-modal mixture is computed at the highest mode (RBesT warns that the ESS concept is
   ill-defined for multi-modal distributions); B2 inherits that.
+- ELIR definition: RBesT's floor a = 1 + 1e-8 leaves integrand mass at p < 5e-324 that double precision cannot
+  represent; the page includes it analytically, RBesT does not (25 ELIR rows). Which is intended is not settled here.
 - Headless script execution does not validate browser layout or interactions; Figure 1 was captured in Edge 155
-  (figures/) from the 31 Oct pin and was not re-captured for ebd8d10.
+  (figures/) from the 31 Oct pin and has NOT been re-captured for 9c76449 (the AS mixture changed).
 - Self-test discrepancy: a 2e-9 relative perturbation of a 1e-9 value is below the binding max(1,abs(R)) tolerance and
   MUST pass; the self-test also checks a 2e-9 absolute perturbation fails.
+- Predictive CDF tables for E2 (work36/tables, 82 files) are not archived; analysis/post_result/tables.js regenerates them.
