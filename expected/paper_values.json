@@ -2688,7 +2688,7 @@
     "oracle_failure_count": 3
   },
   "fixed": {
-    "passed": 27124,
+    "passed": 27126,
     "total": 28874,
     "configurations": 85,
     "scopes": {
@@ -2699,10 +2699,10 @@
         "max_tolerance_ratio": 227956.15665186365
       },
       "B": {
-        "passed": 1000,
+        "passed": 1002,
         "total": 1020,
-        "max_normalised_difference": 0.25523046042590875,
-        "max_tolerance_ratio": 2.552304604259087
+        "max_normalised_difference": 0.25985830338070676,
+        "max_tolerance_ratio": 2.5985830338070675
       }
     },
     "quantities": {
@@ -4852,19 +4852,19 @@
         "passed": 82,
         "total": 85,
         "max_normalised_difference": 0.014440589394282024,
-        "max_tolerance_ratio": 0.4210736799900271
+        "max_tolerance_ratio": 0.4211014725614625
       },
       "B2.sd": {
         "passed": 82,
         "total": 85,
-        "max_normalised_difference": 0.006405593716109714,
-        "max_tolerance_ratio": 0.5210215856868585
+        "max_normalised_difference": 0.00640559371610927,
+        "max_tolerance_ratio": 0.5210793559701115
       },
       "B2.ess_robust_0_2": {
-        "passed": 71,
+        "passed": 73,
         "total": 85,
-        "max_normalised_difference": 0.25523046042590875,
-        "max_tolerance_ratio": 2.552304604259087
+        "max_normalised_difference": 0.25985830338070676,
+        "max_tolerance_ratio": 2.5985830338070675
       },
       "A2.MAP.mixture.components[0].m": {
         "passed": 30,
@@ -5373,7 +5373,7 @@
     },
     "oracle_failure_count": 3
   },
-  "instructions": "Counts copied by analysis/build_expected.py from gate/{original,fixed_20261031,fixed}_summary.json (actual gate output, not edited). original and fixed_20261031 filled 2026-10-31; fixed = new pin ebd8d10, 2026-11-02 (PREREG A5).",
+  "instructions": "Counts copied by analysis/build_expected.py from gate/{original,fixed_20261031,fixed}_summary.json (actual gate output, not edited). original and fixed_20261031 filled 2026-10-31; fixed = pin 9c76449, 2026-11-03 (PREREG A5, A8).",
   "fixed_20261031": {
     "passed": 27098,
     "total": 28874,
@@ -8063,7 +8063,7 @@
   "pins": {
     "original": "MAPriors master 85a66681 (app/original/index.html)",
     "fixed_20261031": "allmeta f1000/p36-mapriors 84e5c56 (app/fixed_20261031/index.html)",
-    "fixed": "allmeta f1000/p36-mapriors ebd8d10 (app/fixed/index.html)"
+    "fixed": "allmeta f1000/p36-mapriors 9c76449 (app/fixed/index.html); intermediate ebd8d10 27124/28874 superseded (archive 2be263b)"
   },
   "headline": {
     "original": {
@@ -8095,14 +8095,14 @@
       "source": "gate/fixed_20261031_summary.json"
     },
     "fixed": {
-      "passed": 27124,
+      "passed": 27126,
       "total": 28874,
       "scope_A": [
         26124,
         27854
       ],
       "scope_B": [
-        1000,
+        1002,
         1020
       ],
       "oracle_failures": 3,

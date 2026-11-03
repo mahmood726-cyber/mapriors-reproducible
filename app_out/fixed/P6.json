@@ -638,20 +638,20 @@
           },
           {
             "K": 2,
-            "aic": 338457.191207948,
-            "logLikelihood": -169213.595603974,
+            "aic": 338457.20478943235,
+            "logLikelihood": -169213.60239471617,
             "iterations": 44
           },
           {
             "K": 3,
-            "aic": 338423.5186798161,
-            "logLikelihood": -169187.75933990805,
-            "iterations": 23
+            "aic": 338424.2831722969,
+            "logLikelihood": -169188.14158614844,
+            "iterations": 22
           },
           {
             "K": 4,
-            "aic": 338430.92797432153,
-            "logLikelihood": -169182.46398716077,
+            "aic": 338430.6549853824,
+            "logLikelihood": -169182.3274926912,
             "iterations": 28
           }
         ]
@@ -1174,12 +1174,12 @@
       "renderHeader();",
       "autoLoadDemo();"
     ],
-    "pageSha256": "d57e8ad039137b1ab05655c26dde4523c414c1f764a03cb8619c0d53ffd6f590"
+    "pageSha256": "d7a5c398f5d4a5e323af5333822f41c5eea8ea76ece91f477079a2f9c64dee72"
   },
   "reference_status": "OK",
   "notes": [
     "Morita and ELIR follow the RBesT 1.12-0 ess() definitions (engine fix 2026-10-31).",
     "B2 mixture: port of RBesT 1.12-0 automixfit on 80000 stratified predictive draws (engine fix 2026-11-02, PREREG A5)."
   ],
-  "runtime_seconds": 31.551
+  "runtime_seconds": 26.685
 }

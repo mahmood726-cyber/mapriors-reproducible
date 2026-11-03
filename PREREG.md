@@ -203,3 +203,20 @@ the RBesT paper, Weber et al. 2021 J Stat Softw): MAP prior, robust MAP (w_vague
   R_LIBS = lane Rlib: verify PASS (436 hashes), fresh reference 85/85 exact (82 OK, same 3 ORACLE_FAILURE), ORIGINAL
   1770/28874, FIXED_20261031 27098/28874, FIXED 27124/28874 (expected counts match), fixed page replay 85/85 exact,
   exit 0, 20:45:56-22:42:01 (evidence/P36_validate_fresh_2be263b.txt).
+- A8 (2026-11-03, POST-RESULT; second engine change after results, disclosed). The A6 classification of ebd8d10
+  returned APP_DEFECT_OPEN for 2 rows (cont_k10_m5_s0.2, cont_k1_m5_s0.2: RBesT automixfit on the page's predictive
+  agreed with R, the page did not). Root cause, by feeding the identical 4000 draws to RBesT 1.12-0 EM_msmm/mixfit and
+  to the port (analysis/post_result/port_vs_rbest.R + dbg_port.js; evidence/P36_port_vs_rbest_identical_draws.txt):
+  the port's knn start read x[floor(ind + k - 1) - 1] with a 0-based k, one draw position before RBesT's
+  x[ind + k - 1] (k = 1..Nc), and x[-1] (undefined, NaN) for the first component. Failing tests first: allmeta 67f1281
+  (T16 cont_k1_m5_s0.2, T17 cont_k10_m5_s0.2, R parity within the B2 10 %): 15/17 on ebd8d10; fix 9c76449: 17/17
+  (validation/evidence/P36_tests_*_fix6_20261103.txt). With identical draws the port now equals RBesT EM_msmm and
+  mixfit for Nc = 1..4 (log-likelihoods to 6 decimals, same components, same iteration counts). New app pin
+  9c76449, page sha256 d7a5c398f5d4a5e323af5333822f41c5eea8ea76ece91f477079a2f9c64dee72. Gate on 9c76449 against the
+  archived reference: 27126/28874 (A 26124/27854, B 1002/1020; B2 robust Morita 73/82 oracle-OK). The intermediate
+  pin ebd8d10 (27124/28874, fresh-validated at archive 2be263b) is superseded and kept only in git history
+  (commits d9b5277..cbf0c81). No tolerance changed. Planned before running (this paragraph is committed first): the
+  two configurations that passed on 84e5c56 and fail only on 9c76449 and have no E2/E3 record, cont_k3_m0_s0.0 and
+  cont_k3_m5_s0.0, get E2 (2 orders) and E3 (6 replicates) exactly as in A6; every B2 failure on 9c76449 is then
+  classified with the A6 rule (E2 outside R's tolerance or the two E2 orders apart by more than it -> SPEC_AMBIGUITY;
+  E2 within tolerance of R and the page not -> APP_DEFECT_OPEN).

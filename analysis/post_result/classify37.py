@@ -1,8 +1,8 @@
 """Classify the 37 B2 robust-Morita disagreements of the 31 Oct pin (post-hoc, PREREG A5/A6). Reads only archived
 results; computes nothing new except ratios.
-python classify37.py <archive_root> <e2_dir> <out.json>
-Inputs: gate/fixed_20261031_ledger.csv (31 Oct pin, 84e5c56), gate/fixed_ledger.csv (new pin), reference/*.json,
-e2_dir/<id>.json (RBesT automixfit on 80,000 stratified draws of the page's predictive; 2 orders + tight + unconstrained).
+python classify37.py <archive_root> <e2_dir> <out.json> [ledger of the intermediate pin ebd8d10]
+Inputs: gate/fixed_20261031_ledger.csv (31 Oct pin, 84e5c56), gate/fixed_ledger.csv (current pin 9c76449), reference/*.json,
+e2_dir/<id>.json (RBesT automixfit on 80,000 stratified draws of the page's predictive, 2 draw orders; the tight and unconstrained variants were dropped for run time, fields null).
 Classes (fixed before the new-pin gate result was read):
   APP_DEFECT_FIXED     31 Oct pin fails, new pin passes, and RBesT automixfit on the page's predictive (E2, first order)
                        is within the B2 tolerance of R -> the page's fitting step deviated from automixfit.
@@ -13,9 +13,10 @@ Classes (fixed before the new-pin gate result was read):
   R_LIMITATION         reserved: R's value is shown wrong by an independent computation of the same quantity.
 """
 import csv, json, sys, os
-root, e2dir, out = sys.argv[1:4]
 def ledger(p):
     return {(r['config'], r['quantity']): r for r in csv.DictReader(open(p, encoding='utf-8'))}
+root, e2dir, out = sys.argv[1:4]
+mid = ledger(sys.argv[4]) if len(sys.argv) > 4 else None
 old = ledger(os.path.join(root, 'gate', 'fixed_20261031_ledger.csv'))
 new = ledger(os.path.join(root, 'gate', 'fixed_ledger.csv'))
 bad = {'cont_k1_m5_s1.0', 'cont_k2_m5_s0.0', 'P5'}
@@ -36,7 +37,7 @@ for cfg, q in sorted(rows):
     else:
         cls = 'APP_DEFECT_OPEN'
     res.append({'config': cfg, 'R': R, 'tolerance': tol, 'page_20261031': float(o['app']), 'page_new': float(n['app']),
-                'new_pass': new_pass, 'ratio_old': float(o['app']) / R - 1, 'ratio_new': float(n['app']) / R - 1,
+                'new_pass': new_pass, 'page_ebd8d10': float(mid[(cfg, q)]['app']) if mid else None, 'pass_ebd8d10': (mid[(cfg, q)]['pass'] == 'true') if mid else None, 'ratio_old': float(o['app']) / R - 1, 'ratio_new': float(n['app']) / R - 1,
                 'E2_orders': e_all, 'E2_ratio_first': e_first / R - 1, 'E2_tight': e2.get('tight', {}).get('ess'),
                 'E2_unconstrained': e2.get('unconstrained', {}).get('ess'), 'R_ess_on_old_page_mixture': e2['R_ess_on_app_mixture'],
                 'K_old_page': e2['app_K'], 'K_R': e2['R_ref_K'], 'K_E2': [f['K'] for f in e2['fits']], 'class': cls})

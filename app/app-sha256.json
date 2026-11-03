@@ -1,7 +1,7 @@
 {
   "original/index.html": "c521084be384f256c20817b2b7026a3daa9df07d39c16357dc9ce6f037df867b",
-  "fixed/index.html": "d57e8ad039137b1ab05655c26dde4523c414c1f764a03cb8619c0d53ffd6f590",
-  "fix.patch": "b15ba0d9eb7c86d450a6ccf7fb25ec2d997d8950098e3eee060d7fee5d683152",
+  "fixed/index.html": "d7a5c398f5d4a5e323af5333822f41c5eea8ea76ece91f477079a2f9c64dee72",
+  "fix.patch": "ee90e1539fd98314ed4ef2c09d79ecd75b5184568f4a0c896d1814daf6aae667",
   "fixed_20261031/index.html": "e6e0148e64b492b565c1727fcdafa22e7adc90d4275e32bbaabb1edc17bf6137",
   "fix_20261031.patch": "55df8dff0537acfbe3f576bdde1c861bf6d62d48e5c220d16c928727be495cf1"
 }

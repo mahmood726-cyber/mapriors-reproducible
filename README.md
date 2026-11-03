@@ -17,7 +17,10 @@ comparison, not exact MCMC/quadrature equality. A2 and B2 have distinct targets.
 |---|---|---|---|
 | original (MAPriors 85a66681) | 1602/27854 | 168/1020 | 1770/28874 |
 | fixed, 31 Oct pin (allmeta 84e5c56) | 26124/27854 | 974/1020 | 27098/28874 |
-| fixed, current pin (allmeta ebd8d10) | 26124/27854 | 1000/1020 | 27124/28874 |
+| fixed, current pin (allmeta 9c76449) | 26124/27854 | 1002/1020 | 27126/28874 |
+
+(Intermediate pin ebd8d10, superseded by 9c76449 after its off-by-one start was found (PREREG A8): 27124/28874, archive 2be263b.)
+The text below this table is completed in the final commit of 2026-11-03.
 
 Configurations 85/85 in every row. None of the three is N/N; no version passes every check.
 3 ORACLE_FAILURE configurations (cont_k1_m5_s1.0, cont_k2_m5_s0.0, P5: R/Stan divergent transitions

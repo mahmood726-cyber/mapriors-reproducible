@@ -16,12 +16,12 @@ ev['fixed_20261031'] = old
 ev['fixed'] = pick('fixed')
 ev['pins'] = {'original': 'MAPriors master 85a66681 (app/original/index.html)',
               'fixed_20261031': 'allmeta f1000/p36-mapriors 84e5c56 (app/fixed_20261031/index.html)',
-              'fixed': 'allmeta f1000/p36-mapriors ebd8d10 (app/fixed/index.html)'}
+              'fixed': 'allmeta f1000/p36-mapriors 9c76449 (app/fixed/index.html); intermediate ebd8d10 27124/28874 superseded (archive 2be263b)'}
 ev['headline'] = {k: {'passed': ev[k]['passed'], 'total': ev[k]['total'], 'scope_A': [ev[k]['scopes']['A']['passed'], ev[k]['scopes']['A']['total']],
                       'scope_B': [ev[k]['scopes']['B']['passed'], ev[k]['scopes']['B']['total']], 'oracle_failures': ev[k]['oracle_failure_count'],
                       'source': 'gate/' + k + '_summary.json'} for k in ['original', 'fixed_20261031', 'fixed']}
 ev['instructions'] = ('Counts copied by analysis/build_expected.py from gate/{original,fixed_20261031,fixed}_summary.json (actual gate '
-                      'output, not edited). original and fixed_20261031 filled 2026-10-31; fixed = new pin ebd8d10, 2026-11-02 (PREREG A5).')
+                      'output, not edited). original and fixed_20261031 filled 2026-10-31; fixed = pin 9c76449, 2026-11-03 (PREREG A5, A8).')
 an = ev.get('analyses', {})
 for extra in sys.argv[2:]:
     d = json.load(open(extra, encoding='utf-8'))

@@ -1,0 +1,18 @@
+FAIL T1 D1 independent 2001 x 2001 trapezoid beta/tau variance: MAPEngine missing
+FAIL T2 D1 AS independent beta/tau grid and 4001-point theta trapezoids: MAPEngine missing
+FAIL T3 D2 unit-information robustification: MAPEngine missing
+FAIL T4 D3 mixture quantile inversion: MAPEngine missing
+FAIL T5 D4 moment ESS and conjugate postmix identities: MAPEngine missing
+FAIL T6 reproducible generated R settings: MAPEngine missing
+FAIL T7 double-precision normal / beta numerical identities: MAPEngine missing
+FAIL T8 k=1 and zero/all-event binomial symmetry: MAPEngine missing
+FAIL T9 fitted mixture moments, AIC and live UI path: MAPEngine missing
+FAIL T10 D4 Morita ESS = RBesT 1.12-0 finite-sample definition (s = 100 baseline, predictive expected information): MAPEngine missing
+FAIL T11 D4 ELIR on the response scale (independent scipy quad, epsrel 1e-13): MAPEngine missing
+FAIL T12 D4 ELIR keeps the near-boundary tail (component a = 1 + eps; mpmath whole-line quadrature, dps 30): MAPEngine missing
+FAIL T13 D4 ELIR resolves narrow components next to wide ones (corpus mixtures; mpmath 40-digit quadrature): MAPEngine missing
+FAIL T14 B2 MAP mixture = RBesT 1.12-0 automixfit (default 4000 draws, AIC k = 6, beta a,b > 1, R parity): MAPEngine missing
+FAIL T15 B2 normal MAP mixture = RBesT automixfit (EM_msmm start, EM_mnmm), R parity on cont_k10_m0_s0.2: MAPEngine missing
+FAIL T16 B2 automixfit start uses RBesT draw indices x[ind + k - 1], k = 1..Nc (normal parity cont_k1_m5_s0.2): MAPEngine missing
+FAIL T17 B2 normal parity cont_k10_m5_s0.2 (R automixfit Morita 71.8077405764314): MAPEngine missing
+0/17 PASS; page=C:\Users\User\lanes\p36-mapriors\mapriors-reproducible\app\original\index.html
