@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this archive when using the validation tooling."
 type: software
 title: "Meta-analytic-predictive priors and dynamic borrowing in the browser, validated against RBesT"
+# date-released is left out on purpose: it is added at release, with the two placeholders below.
 version: "<ALLMETA_RELEASE>"
 doi: "<ALLMETA_RELEASE_DOI>"
 license: MIT

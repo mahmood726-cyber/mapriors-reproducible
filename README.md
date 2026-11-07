@@ -1,7 +1,8 @@
 # MAPriors reproducibility archive (paper 36)
 
-RBesT is the reference implementation. This archive holds the full pinned R run of
-2026-10-31 (baseimage, R 4.6.0, RBesT 1.12-0) and the gate results of three page versions against it.
+RBesT is the reference implementation. This archive holds the full pinned R reference run of
+2026-10-31 (baseimage, R 4.6.0, RBesT 1.12-0) and the gate results of three page versions against that reference
+(pins of 25 Oct, 31 Oct and 3 Nov 2026; later analyses to 7 Nov are in PREREG A4-A11).
 The next allmeta release is pending: <ALLMETA_RELEASE>, <ALLMETA_RELEASE_DOI>.
 
 Scope A covers legacy REML against metafor (A1) and arithmetic on the identical
@@ -34,8 +35,8 @@ port of automixfit on stratified draws of its own predictive (allmeta ebd8d10, c
 identical draws the port reproduces RBesT's EM to 6 decimals (evidence/P36_port_vs_rbest_identical_draws.txt).
 Classes of the 37 (evidence/P36_b2_classification.json): app defect, fixed 32; spec ambiguity 5 (RBesT's own
 automixfit on the same predictive is itself 16-27 % from the R reference); app defect still open 0; R limitation 0.
-Current failures (9; evidence/P36_b2_current.json): spec ambiguity 8, app defect open 1 (cont_k10_m5_s0.0, see
-limits). RBesT's own seed-to-seed spread of the B2 quantity exceeds the 10 % tolerance in 12 of the 13
+Current failures (9; evidence/P36_b2_current.json): spec ambiguity 8, app defect open 1 by the A6 rule (cont_k10_m5_s0.0,
+see limits and PREREG A11). RBesT's own seed-to-seed spread of the B2 quantity exceeds the 10 % tolerance in 12 of the 13
 configurations replicated (evidence/P36_e3_summary.json); the page value lies inside R's replicate range widened by
 the tolerance in 13/13. The tolerance is not changed.
 
@@ -100,15 +101,18 @@ SOURCE_SHA256.json inventories all source/evidence files, excluding itself,
   mode, depend on the MCMC draws and their order; RBesT's own value moves by more than the 10 % tolerance between
   seeds (E3) and between configurations with identical data (k = 1 rows, e.g. cont_k1_m0_s0.0 15.755 vs
   cont_k1_m0_s0.2 12.664) or location-shifted data (cont_k10_m0_s1.0 1.034 vs cont_k10_m5_s1.0 1.364). The page uses
-  deterministic stratified draws in a fixed order, so it cannot reproduce a particular MCMC sample; one current B2
-  failure (cont_k10_m5_s0.0) is recorded as an open app defect by the A6 rule although the port equals RBesT on
-  identical draws.
+  deterministic stratified draws in a fixed order, so it cannot reproduce a particular MCMC sample. One current B2
+  failure (cont_k10_m5_s0.0, page 297.22, R 335.19) is recorded as an open app defect by the A6 rule. PREREG A11 traced it
+  (post hoc): on the page's exact 80,000 draws RBesT gives 297.2230, and the gap to E2 (305.31) is the draw order, which
+  selects one of two EM stopping paths (17 orders of the page's draws: 11 near 297, 6 near 305; 6 of 17 inside the
+  tolerance). No computation defect was found and nothing was changed; the check stays failed and the seed stays 36.
 - The robust Morita ESS of a multi-modal mixture is computed at the highest mode (RBesT warns that the ESS concept is
   ill-defined for multi-modal distributions); B2 inherits that.
 - ELIR definition: RBesT's floor a = 1 + 1e-8 leaves integrand mass at p < 5e-324 that double precision cannot
   represent; the page includes it analytically, RBesT does not (25 ELIR rows). Which is intended is not settled here.
-- Headless script execution does not validate browser layout or interactions; Figure 1 was captured in Edge 155
-  (figures/) from the 31 Oct pin and has NOT been re-captured for 9c76449 (the AS mixture changed).
+- Headless script execution does not validate browser layout or interactions; Figure 1 was re-captured in Edge 155
+  (figures/) from pin 9c76449 on 2026-11-07, with the page's default 4,000-draw fit, not the gate's 80,000 (PREREG A11).
+  Whether the AS trial data may be shown is unconfirmed.
 - Self-test discrepancy: a 2e-9 relative perturbation of a 1e-9 value is below the binding max(1,abs(R)) tolerance and
   MUST pass; the self-test also checks a 2e-9 absolute perturbation fails.
 - Predictive CDF tables for E2 (work36/tables, 82 files) are not archived; analysis/post_result/tables.js regenerates them.

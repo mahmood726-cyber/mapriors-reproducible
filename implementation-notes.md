@@ -1,5 +1,10 @@
 # C2 implementation / review notes
 
+> Superseded in part (note added 2026-11-07). These notes describe the engine of 25 Oct 2026. The mixture-fitting step
+> was replaced by a port of RBesT automixfit (PREREG A5, A8), and robustify, Morita and ELIR changed to RBesT 1.12-0's
+> definitions (PREREG A3(iv)). PREREG.md and the README Limits section are the current record. The rest of this text
+> is unchanged.
+
 The shipped implementation is the inline MAPEngine section in
 `allmeta/mapriors/index.html`. Tests and the runner load that actual page with
 exactly the C1 script-loader behavior. `validation/C2_engine.js` and

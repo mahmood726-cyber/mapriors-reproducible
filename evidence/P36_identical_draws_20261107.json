@@ -1,0 +1,52 @@
+{
+ "_note": "PREREG A11, post hoc: RBesT 1.12-0 mixfit/automixfit on the page's exact 80,000 draws in the page order, 5 further B2-failing configurations",
+ "rows": [
+  {
+   "config": "bin_k10_p0.50_s1.5",
+   "RBesT_K": 2,
+   "RBesT_ess": 2.30204352434026,
+   "page_ess": 2.30197808104551,
+   "abs_rel_diff": 2.8429156336828854e-05,
+   "iterations_equal": true,
+   "max_abs_loglik_diff": 0.01503793120014052
+  },
+  {
+   "config": "bin_k3_p0.50_s0.0",
+   "RBesT_K": 3,
+   "RBesT_ess": 130.58800407649,
+   "page_ess": 130.586849093885,
+   "abs_rel_diff": 8.844555274833965e-06,
+   "iterations_equal": true,
+   "max_abs_loglik_diff": 0.005799099904834293
+  },
+  {
+   "config": "bin_k5_p0.50_s0.3",
+   "RBesT_K": 3,
+   "RBesT_ess": 85.5639521005971,
+   "page_ess": 85.5666167019562,
+   "abs_rel_diff": 3.114066515430558e-05,
+   "iterations_equal": true,
+   "max_abs_loglik_diff": 0.214186257799156
+  },
+  {
+   "config": "cont_k1_m0_s0.2",
+   "RBesT_K": 4,
+   "RBesT_ess": 15.8627605304198,
+   "page_ess": 15.8627595952661,
+   "abs_rel_diff": 5.8952775106035915e-08,
+   "iterations_equal": true,
+   "max_abs_loglik_diff": 7.158800144679844e-06
+  },
+  {
+   "config": "cont_k5_m5_s0.2",
+   "RBesT_K": 4,
+   "RBesT_ess": 73.4960817963808,
+   "page_ess": 73.4960817983348,
+   "abs_rel_diff": 2.658639974839616e-11,
+   "iterations_equal": true,
+   "max_abs_loglik_diff": 1.1243900189583655e-05
+  }
+ ],
+ "max_abs_rel_diff": 3.114066515430558e-05,
+ "all_iterations_equal": true
+}

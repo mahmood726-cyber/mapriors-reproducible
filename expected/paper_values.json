@@ -8216,6 +8216,68 @@
       "start": "2026-11-03 02:02:59",
       "end": "2026-11-03 03:30:03",
       "source": "evidence/P36_validate_fresh_b7819f0.txt"
+    },
+    "A11_root_cause": {
+      "config": "cont_k10_m5_s0.0",
+      "page": 297.2230006059,
+      "R": 335.194510892216,
+      "tolerance": 33.5194510892216,
+      "RBesT_on_page_draws_ess": 297.222994655463,
+      "RBesT_on_E2_draws_ess": [
+        305.309471518849,
+        305.372350541079
+      ],
+      "port_on_E2_draws_ess": [
+        305.30947074405174,
+        305.37235055397605
+      ],
+      "max_abs_diff_sorted_draws": 1.6765808013019523e-06,
+      "n_orders": 17,
+      "n_orders_inside_tolerance": 6,
+      "low_cluster": {
+        "n": 11,
+        "ess": [
+          296.7710584768692,
+          297.27303924280665
+        ],
+        "k4_iterations": [
+          88,
+          96
+        ],
+        "k4_loglik": [
+          98016.69636548826,
+          98017.45159235466
+        ]
+      },
+      "high_cluster": {
+        "n": 6,
+        "ess": [
+          305.2481316708923,
+          305.39632348855423
+        ],
+        "k4_iterations": [
+          136,
+          141
+        ],
+        "k4_loglik": [
+          98035.51492768111,
+          98035.59837956753
+        ]
+      },
+      "identical_draws_other_configs": 5,
+      "identical_draws_max_abs_rel_diff": 3.114066515430558e-05,
+      "oracle_failed_rows": {
+        "failing_total": 777,
+        "per_configuration": 259,
+        "failing_no_R_value": 705,
+        "failing_gate_rows": 72,
+        "passing_in_those_configurations": {
+          "B1": 27,
+          "A1": 4,
+          "Gate": 12
+        }
+      },
+      "source": "evidence/P36_k10m5_rootcause.json, evidence/P36_identical_draws_20261107.json, gate/fixed_ledger.csv"
     }
   }
 }

@@ -1,0 +1,40 @@
+AS OK 32.028s
+TOTAL 1/1 OK; 0 NO_REFERENCE_DATA; 0 failures; 32.030s
+Captured panels; run check_figures.py, then totif.py.
+Edge parent peak working set (bytes): 193400832
+capture_rc=0
+28/40 displayed numbers match
+FAIL MAP mixture component 0.w: displayed=0.6658344090830983, engine=0.6658344090832189
+FAIL MAP mixture component 0.a: displayed=16.347709294956637, engine=16.347709294935964
+FAIL MAP mixture component 0.b: displayed=49.70672300636179, engine=49.70672300629766
+FAIL MAP mixture component 1.w: displayed=0.33416559091689946, engine=0.33416559091678016
+FAIL MAP mixture component 1.a: displayed=3.153815853929373, engine=3.1538158539293084
+FAIL MAP mixture component 1.b: displayed=8.088877670296291, engine=8.088877670296137
+FAIL Robust mixture component 0.w: displayed=0.5326675272664787, engine=0.5326675272665752
+FAIL Robust mixture component 0.a: displayed=16.347709294956637, engine=16.347709294935964
+FAIL Robust mixture component 0.b: displayed=49.70672300636179, engine=49.70672300629766
+FAIL Robust mixture component 1.w: displayed=0.26733247273351957, engine=0.26733247273342414
+FAIL Robust mixture component 1.a: displayed=3.153815853929373, engine=3.1538158539293084
+FAIL Robust mixture component 1.b: displayed=8.088877670296291, engine=8.088877670296137
+check_rc=1
+27/40 displayed numbers match (planted MAP mean)
+FAIL MAP mixture[0]: displayed=1.25853, engine=0.2585269194435531
+FAIL MAP mixture component 0.w: displayed=0.6658344090830983, engine=0.6658344090832189
+FAIL MAP mixture component 0.a: displayed=16.347709294956637, engine=16.347709294935964
+FAIL MAP mixture component 0.b: displayed=49.70672300636179, engine=49.70672300629766
+FAIL MAP mixture component 1.w: displayed=0.33416559091689946, engine=0.33416559091678016
+FAIL MAP mixture component 1.a: displayed=3.153815853929373, engine=3.1538158539293084
+FAIL MAP mixture component 1.b: displayed=8.088877670296291, engine=8.088877670296137
+FAIL Robust mixture component 0.w: displayed=0.5326675272664787, engine=0.5326675272665752
+FAIL Robust mixture component 0.a: displayed=16.347709294956637, engine=16.347709294935964
+FAIL Robust mixture component 0.b: displayed=49.70672300636179, engine=49.70672300629766
+FAIL Robust mixture component 1.w: displayed=0.26733247273351957, engine=0.26733247273342414
+FAIL Robust mixture component 1.a: displayed=3.153815853929373, engine=3.1538158539293084
+FAIL Robust mixture component 1.b: displayed=8.088877670296291, engine=8.088877670296137
+plant_rc=1
+File	Width	Height	Mode	Compression	DPI
+Figure1A.tif	2322	2374	RGB	tiff_lzw	(300.0, 300.0)
+Figure1B.tif	2322	3622	RGB	tiff_lzw	(300.0, 300.0)
+tif_rc=0
+PROFILE_GONE
+DONE_FIG 07/11/2026 10:35:29.50

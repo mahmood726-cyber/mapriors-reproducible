@@ -1,0 +1,32 @@
+bin_k10_p0.50_s1.5 K 2 ESS 2.30198 1:1228.423/5 2:1251.487/8 3:1257.331/22 4:1258.320/33
+bin_k3_p0.50_s0.0 K 3 ESS 130.58685 1:69526.760/5 2:88319.991/28 3:89152.156/71 4:89145.485/66
+bin_k5_p0.50_s0.3 K 3 ESS 85.56662 1:74132.087/5 2:83326.441/41 3:83562.778/31 4:83303.602/26
+cont_k1_m0_s0.2 K 4 ESS 15.86276 1:-87044.814/5 2:-75913.358/26 3:-75163.985/73 4:-75093.907/40
+cont_k5_m5_s0.2 K 4 ESS 73.49608 1:-6260.672/5 2:2743.422/41 3:3426.011/92 4:3497.476/128
+bin_k10_p0.50_s1.5 Nc 1 lli 1228.423011 iter 5 0 s
+bin_k10_p0.50_s1.5 Nc 2 lli 1251.472123 iter 8 1 s
+bin_k10_p0.50_s1.5 Nc 3 lli 1257.329591 iter 22 4 s
+bin_k10_p0.50_s1.5 Nc 4 lli 1258.319119 iter 33 8 s
+bin_k10_p0.50_s1.5 automixfit K 2 ESS 2.302044 page 2.301978 
+bin_k3_p0.50_s0.0 Nc 1 lli 69526.760267 iter 5 0 s
+bin_k3_p0.50_s0.0 Nc 2 lli 88319.991016 iter 28 3 s
+bin_k3_p0.50_s0.0 Nc 3 lli 89152.157862 iter 71 21 s
+bin_k3_p0.50_s0.0 Nc 4 lli 89145.479521 iter 66 11 s
+bin_k3_p0.50_s0.0 automixfit K 3 ESS 130.588004 page 130.586849 
+bin_k5_p0.50_s0.3 Nc 1 lli 74132.086791 iter 5 0 s
+bin_k5_p0.50_s0.3 Nc 2 lli 83326.439763 iter 41 3 s
+bin_k5_p0.50_s0.3 Nc 3 lli 83562.563908 iter 31 4 s
+bin_k5_p0.50_s0.3 Nc 4 lli 83303.601185 iter 26 15 s
+bin_k5_p0.50_s0.3 automixfit K 3 ESS 85.563952 page 85.566617 
+cont_k1_m0_s0.2 Nc 1 lli -87044.814317 iter 5 3 s
+cont_k1_m0_s0.2 Nc 2 lli -75913.357521 iter 26 39 s
+cont_k1_m0_s0.2 Nc 3 lli -75163.985113 iter 73 54 s
+cont_k1_m0_s0.2 Nc 4 lli -75093.907103 iter 40 98 s
+cont_k1_m0_s0.2 automixfit K 4 ESS 15.862761 page 15.862760 
+cont_k5_m5_s0.2 Nc 1 lli -6260.672131 iter 5 2 s
+cont_k5_m5_s0.2 Nc 2 lli 2743.422223 iter 41 9 s
+cont_k5_m5_s0.2 Nc 3 lli 3426.011385 iter 92 34 s
+cont_k5_m5_s0.2 Nc 4 lli 3497.475986 iter 128 117 s
+cont_k5_m5_s0.2 automixfit K 4 ESS 73.496082 page 73.496082 
+R R version 4.6.0 (2026-04-24 ucrt) RBesT 1.12.0 
+DONE_X2 07/11/2026 10:28:19.34

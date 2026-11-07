@@ -1,0 +1,282 @@
+{
+ "_note": "PREREG A11, post hoc, analysis only; no gate count changes",
+ "config": "cont_k10_m5_s0.0",
+ "R": 335.194510892216,
+ "tolerance": 33.5194510892216,
+ "band": [
+  301.6750598029944,
+  368.7139619814376
+ ],
+ "page_9c76449": 297.2230006059,
+ "N_draws": 80000,
+ "max_abs_diff_sorted_page_vs_E2_draws": 1.6765808013019523e-06,
+ "identical_draws": [
+  {
+   "draws": "page draws, page order (seed 36)",
+   "RBesT_ess": 297.222994655463,
+   "port_ess": 297.2230006059,
+   "RBesT_K": 4,
+   "port_K": 4,
+   "RBesT_iter": [
+    5,
+    100,
+    68,
+    95
+   ],
+   "port_iter": [
+    5,
+    100,
+    68,
+    95
+   ],
+   "RBesT_loglik": [
+    94099.7633443711,
+    97921.8025211707,
+    97918.9839748025,
+    98017.3871204191
+   ],
+   "port_loglik": [
+    94099.76334437053,
+    97921.80252117266,
+    97918.9839881684,
+    98017.38713471586
+   ],
+   "max_abs_loglik_diff": 1.4296761946752667e-05
+  },
+  {
+   "draws": "E2 draws order 1",
+   "RBesT_ess": 305.309471518849,
+   "port_ess": 305.30947074405174,
+   "RBesT_K": 4,
+   "port_K": 4,
+   "RBesT_iter": [
+    5,
+    100,
+    68,
+    138
+   ],
+   "port_iter": [
+    5,
+    100,
+    68,
+    138
+   ],
+   "RBesT_loglik": [
+    94099.7640846217,
+    97921.9422894948,
+    97919.1500704423,
+    98035.7418952497
+   ],
+   "port_loglik": [
+    94099.76408462222,
+    97921.94228949756,
+    97919.15008274378,
+    98035.74189525156
+   ],
+   "max_abs_loglik_diff": 1.2301490642130375e-05
+  },
+  {
+   "draws": "E2 draws order 2",
+   "RBesT_ess": 305.372350541079,
+   "port_ess": 305.37235055397605,
+   "RBesT_K": 4,
+   "port_K": 4,
+   "RBesT_iter": [
+    5,
+    100,
+    68,
+    139
+   ],
+   "port_iter": [
+    5,
+    100,
+    68,
+    139
+   ],
+   "RBesT_loglik": [
+    94099.7640846217,
+    97921.9223415184,
+    97919.3547156589,
+    98035.7362490525
+   ],
+   "port_loglik": [
+    94099.76408462101,
+    97921.92234152106,
+    97919.35471568942,
+    98035.73624905295
+   ],
+   "max_abs_loglik_diff": 3.051536623388529e-08
+  }
+ ],
+ "draw_orders": [
+  {
+   "seed": 36,
+   "ess": 297.2230006059,
+   "K": 4,
+   "k4_iterations": 95,
+   "k4_loglik": 98017.38713471586,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 1,
+   "ess": 305.3876470120142,
+   "K": 4,
+   "k4_iterations": 141,
+   "k4_loglik": 98035.55520634541,
+   "inside_tolerance": true
+  },
+  {
+   "seed": 2,
+   "ess": 296.87161398616354,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.85196554298,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 3,
+   "ess": 296.89918947096646,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.93788044275,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 4,
+   "ess": 296.8414149507174,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.7545155585,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 5,
+   "ess": 305.27788984447034,
+   "K": 4,
+   "k4_iterations": 136,
+   "k4_loglik": 98035.59837956753,
+   "inside_tolerance": true
+  },
+  {
+   "seed": 6,
+   "ess": 305.2481316708923,
+   "K": 4,
+   "k4_iterations": 136,
+   "k4_loglik": 98035.52562660874,
+   "inside_tolerance": true
+  },
+  {
+   "seed": 7,
+   "ess": 297.27303924280665,
+   "K": 4,
+   "k4_iterations": 96,
+   "k4_loglik": 98017.45159235466,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 8,
+   "ess": 305.39632348855423,
+   "K": 4,
+   "k4_iterations": 141,
+   "k4_loglik": 98035.57808487299,
+   "inside_tolerance": true
+  },
+  {
+   "seed": 9,
+   "ess": 305.31280947197183,
+   "K": 4,
+   "k4_iterations": 140,
+   "k4_loglik": 98035.51492768111,
+   "inside_tolerance": true
+  },
+  {
+   "seed": 10,
+   "ess": 296.82192958916676,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.69636548826,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 11,
+   "ess": 305.33882003723244,
+   "K": 4,
+   "k4_iterations": 139,
+   "k4_loglik": 98035.53754347216,
+   "inside_tolerance": true
+  },
+  {
+   "seed": 12,
+   "ess": 296.89506207260257,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.92714144646,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 13,
+   "ess": 296.7710584768692,
+   "K": 4,
+   "k4_iterations": 88,
+   "k4_loglik": 98016.88914995984,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 14,
+   "ess": 296.8565138866553,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.80202369636,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 15,
+   "ess": 296.86706052487585,
+   "K": 4,
+   "k4_iterations": 89,
+   "k4_loglik": 98016.8354183239,
+   "inside_tolerance": false
+  },
+  {
+   "seed": 16,
+   "ess": 297.1977972062896,
+   "K": 4,
+   "k4_iterations": 94,
+   "k4_loglik": 98017.39762815846,
+   "inside_tolerance": false
+  }
+ ],
+ "n_orders": 17,
+ "n_orders_inside_tolerance": 6,
+ "low_cluster": {
+  "n": 11,
+  "ess": [
+   296.7710584768692,
+   297.27303924280665
+  ],
+  "k4_iterations": [
+   88,
+   96
+  ],
+  "k4_loglik": [
+   98016.69636548826,
+   98017.45159235466
+  ]
+ },
+ "high_cluster": {
+  "n": 6,
+  "ess": [
+   305.2481316708923,
+   305.39632348855423
+  ],
+  "k4_iterations": [
+   136,
+   141
+  ],
+  "k4_loglik": [
+   98035.51492768111,
+   98035.59837956753
+  ]
+ },
+ "conclusion": "RBesT and the port agree on identical draws; the 8-unit gap to E2 is the draw order, which selects one of two EM stopping paths. No computation defect found. Class stays APP_DEFECT_OPEN under the A6 rule; seed, tolerance and rule not changed."
+}

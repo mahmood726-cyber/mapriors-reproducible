@@ -26,3 +26,6 @@
   `evidence/P36_port_vs_rbest_identical_draws.txt`), `classify_current.py` (every B2 failure of the current pin:
   `evidence/P36_b2_current.json`), `e3_summary.py` (`evidence/P36_e3_summary.json`), `pd3b_delta.py` (PD3b target-flip check).
   E2 and E3 raw outputs: `evidence/P36_e2.json`, `evidence/P36_e3.json`.
+- 2026-11-07 (A11): `rootcause_order.js` + `rootcause_order.R` (cont_k10_m5_s0.0: RBesT and the port on identical 80,000 draws, 17 draw orders;
+  `evidence/P36_k10m5_rootcause.json`), `identical_draws.js` + `identical_draws.R` (five further B2 failures;
+  `evidence/P36_identical_draws_20261107.json`). The R scripts take the library from MAPRIORS_RLIB.
