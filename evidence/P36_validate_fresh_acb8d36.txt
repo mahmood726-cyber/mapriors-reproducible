@@ -1,0 +1,1575 @@
+START 07/11/2026 10:53:07.68
+ARCHIVE_COMMIT acb8d36ea81802ab915b877c770d0c3a30ff6c54
+acb8d36ea81802ab915b877c770d0c3a30ff6c54
+RBesT 1.12-0 
+metafor 5.2-1 
+jsonlite 2.0.0 
+rstan 2.32.7 
+StanHeaders 2.39.1 
+posterior 1.7.0 
+v24.13.0
+ARCHIVE PASS: 471 hashes; patch byte identity d7a5c398f5d4a5e323af5333822f41c5eea8ea76ece91f477079a2f9c64dee72; pending=[]
+This is RBesT version 1.12.0 (released 2026-09-18, git-sha )
+Warning message:
+package 'RBesT' was built under R version 4.6.1 
+Output directory: C:\Users\User\p36-validate-acb8d36\.validate-work/reference 
+AS OK 25.400s
+colitis OK 18.890s
+transplant OK 30.390s
+Using default prior reference scale 88
+Using default prior reference scale 88
+Using default prior reference scale 88
+Using default prior reference scale 88
+crohn OK 125.140s
+bin_k1_p0.05_s0.0 OK 16.410s
+bin_k1_p0.05_s0.3 OK 17.020s
+bin_k1_p0.05_s1.5 OK 15.670s
+bin_k1_p0.20_s0.0 OK 14.450s
+bin_k1_p0.20_s0.3 OK 14.180s
+bin_k1_p0.20_s1.5 OK 14.140s
+bin_k1_p0.50_s0.0 OK 11.770s
+bin_k1_p0.50_s0.3 OK 11.200s
+bin_k1_p0.50_s1.5 OK 12.700s
+bin_k2_p0.05_s0.0 OK 29.550s
+bin_k2_p0.05_s0.3 OK 29.640s
+bin_k2_p0.05_s1.5 OK 14.210s
+bin_k2_p0.20_s0.0 OK 15.150s
+bin_k2_p0.20_s0.3 OK 16.490s
+bin_k2_p0.20_s1.5 OK 13.330s
+bin_k2_p0.50_s0.0 OK 14.810s
+bin_k2_p0.50_s0.3 OK 13.790s
+bin_k2_p0.50_s1.5 OK 11.910s
+bin_k3_p0.05_s0.0 OK 25.170s
+bin_k3_p0.05_s0.3 OK 26.130s
+bin_k3_p0.05_s1.5 OK 15.500s
+bin_k3_p0.20_s0.0 OK 16.110s
+bin_k3_p0.20_s0.3 OK 18.410s
+bin_k3_p0.20_s1.5 OK 13.980s
+bin_k3_p0.50_s0.0 OK 16.160s
+bin_k3_p0.50_s0.3 OK 17.580s
+bin_k3_p0.50_s1.5 OK 15.130s
+bin_k5_p0.05_s0.0 OK 29.330s
+bin_k5_p0.05_s0.3 OK 25.520s
+bin_k5_p0.05_s1.5 OK 18.810s
+bin_k5_p0.20_s0.0 OK 20.650s
+bin_k5_p0.20_s0.3 OK 20.300s
+bin_k5_p0.20_s1.5 OK 16.320s
+bin_k5_p0.50_s0.0 OK 25.140s
+bin_k5_p0.50_s0.3 OK 22.560s
+bin_k5_p0.50_s1.5 OK 15.730s
+bin_k10_p0.05_s0.0 OK 30.280s
+bin_k10_p0.05_s0.3 OK 29.470s
+bin_k10_p0.05_s1.5 OK 27.150s
+bin_k10_p0.20_s0.0 OK 33.750s
+bin_k10_p0.20_s0.3 OK 28.170s
+bin_k10_p0.20_s1.5 OK 21.280s
+bin_k10_p0.50_s0.0 OK 30.090s
+bin_k10_p0.50_s0.3 OK 28.760s
+bin_k10_p0.50_s1.5 OK 20.120s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k1_m0_s0.0 OK 75.470s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k1_m0_s0.2 OK 91.050s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k1_m0_s1.0 OK 92.000s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k1_m5_s0.0 OK 79.830s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k1_m5_s0.2 OK 93.620s
+cont_k1_m5_s1.0 ORACLE_FAILURE 7.670s Divergences or non-finite/Rhat > 1.01; no retry
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k2_m0_s0.0 OK 78.310s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k2_m0_s0.2 OK 84.520s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k2_m0_s1.0 OK 70.070s
+cont_k2_m5_s0.0 ORACLE_FAILURE 21.110s Divergences or non-finite/Rhat > 1.01; no retry
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k2_m5_s0.2 OK 99.380s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k2_m5_s1.0 OK 75.310s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k3_m0_s0.0 OK 63.390s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k3_m0_s0.2 OK 107.040s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k3_m0_s1.0 OK 69.300s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k3_m5_s0.0 OK 90.720s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k3_m5_s0.2 OK 85.440s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k3_m5_s1.0 OK 71.860s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k5_m0_s0.0 OK 64.920s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k5_m0_s0.2 OK 117.340s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k5_m0_s1.0 OK 54.700s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k5_m5_s0.0 OK 52.910s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k5_m5_s0.2 OK 107.120s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k5_m5_s1.0 OK 72.450s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k10_m0_s0.0 OK 80.040s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k10_m0_s0.2 OK 73.330s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k10_m0_s1.0 OK 62.950s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k10_m5_s0.0 OK 91.830s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k10_m5_s0.2 OK 64.420s
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+cont_k10_m5_s1.0 OK 56.720s
+P1 OK 53.030s
+P2 OK 32.730s
+P3 OK 34.100s
+P4 OK 24.560s
+P5 ORACLE_FAILURE 6.990s Divergences or non-finite/Rhat > 1.01; no retry
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+Using default prior reference scale 1
+P6 OK 66.520s
+There were 50 or more warnings (use warnings() to see the first 50)
+TOTAL 82/85 OK; runtime 3572.170s
+Error: ORACLE failures (no reruns): cont_k1_m5_s1.0, cont_k2_m5_s0.0, P5
+Execution halted
+R/reference.R exit 1 (1 = oracle failures present; checked against the archive below)
+FRESH REFERENCE 85/85 exact scientific results
+original Gate.manifest: 1/1; max normalised difference 0
+original Gate.versions: 1/1; max normalised difference 0
+original Gate.configuration: 85/85; max normalised difference 0
+original Gate.identity: 85/85; max normalised difference 0
+original Gate.reference_status: 82/85; max normalised difference 0
+original Gate.app_status: 85/85; max normalised difference 0
+original Gate.A1_applicability: 85/85; max normalised difference 0
+original A1.mu: 69/69; max normalised difference 4.35162770149501e-13
+original A1.se: 69/69; max normalised difference 1.8157975123500592e-12
+original A1.tau2: 69/69; max normalised difference 4.061487257622787e-12
+original A1.QE: 69/69; max normalised difference 3.7837299494800354e-15
+original Gate.A2.MAP.grid: 0/85; max normalised difference 0
+original Gate.A2.MAP.mixture.schema: 0/85; max normalised difference 0
+original A2.MAP.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.MAP.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.MAP.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.MAP.mixture.components[1].w: 0/80; max normalised difference 0
+original A2.MAP.mixture.components[1].a: 0/51; max normalised difference 0
+original A2.MAP.mixture.components[1].b: 0/51; max normalised difference 0
+original A2.MAP.mixture.components[2].w: 0/62; max normalised difference 0
+original A2.MAP.mixture.components[2].a: 0/41; max normalised difference 0
+original A2.MAP.mixture.components[2].b: 0/41; max normalised difference 0
+original A2.MAP.mixture.components[3].w: 0/42; max normalised difference 0
+original A2.MAP.mixture.components[3].a: 0/26; max normalised difference 0
+original A2.MAP.mixture.components[3].b: 0/26; max normalised difference 0
+original Gate.A2.MAP.postmix.mixture.schema: 0/85; max normalised difference 0
+original A2.MAP.postmix.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.MAP.postmix.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.MAP.postmix.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.MAP.postmix.mixture.components[1].w: 0/80; max normalised difference 0
+original A2.MAP.postmix.mixture.components[1].a: 0/51; max normalised difference 0
+original A2.MAP.postmix.mixture.components[1].b: 0/51; max normalised difference 0
+original A2.MAP.postmix.mixture.components[2].w: 0/62; max normalised difference 0
+original A2.MAP.postmix.mixture.components[2].a: 0/41; max normalised difference 0
+original A2.MAP.postmix.mixture.components[2].b: 0/41; max normalised difference 0
+original A2.MAP.postmix.mixture.components[3].w: 0/42; max normalised difference 0
+original A2.MAP.postmix.mixture.components[3].a: 0/26; max normalised difference 0
+original A2.MAP.postmix.mixture.components[3].b: 0/26; max normalised difference 0
+original Gate.A2.MAP.density.length: 82/85; max normalised difference 0
+original A2.MAP.density[0]: 0/85; max normalised difference 0
+original A2.MAP.density[1]: 0/85; max normalised difference 0
+original A2.MAP.density[2]: 0/85; max normalised difference 0
+original A2.MAP.density[3]: 0/85; max normalised difference 0
+original A2.MAP.density[4]: 0/85; max normalised difference 0
+original A2.MAP.density[5]: 0/85; max normalised difference 0
+original A2.MAP.density[6]: 0/85; max normalised difference 0
+original A2.MAP.density[7]: 0/85; max normalised difference 0
+original A2.MAP.density[8]: 0/85; max normalised difference 0
+original A2.MAP.density[9]: 0/85; max normalised difference 0
+original A2.MAP.density[10]: 0/85; max normalised difference 0
+original A2.MAP.density[11]: 0/85; max normalised difference 0
+original A2.MAP.density[12]: 0/85; max normalised difference 0
+original A2.MAP.density[13]: 0/85; max normalised difference 0
+original A2.MAP.density[14]: 0/85; max normalised difference 0
+original A2.MAP.density[15]: 0/85; max normalised difference 0
+original A2.MAP.density[16]: 0/85; max normalised difference 0
+original A2.MAP.density[17]: 0/85; max normalised difference 0
+original A2.MAP.density[18]: 0/85; max normalised difference 0
+original A2.MAP.density[19]: 0/85; max normalised difference 0
+original A2.MAP.density[20]: 0/85; max normalised difference 0
+original Gate.A2.MAP.cdf.length: 82/85; max normalised difference 0
+original A2.MAP.cdf[0]: 0/85; max normalised difference 0
+original A2.MAP.cdf[1]: 0/85; max normalised difference 0
+original A2.MAP.cdf[2]: 0/85; max normalised difference 0
+original A2.MAP.cdf[3]: 0/85; max normalised difference 0
+original A2.MAP.cdf[4]: 0/85; max normalised difference 0
+original A2.MAP.cdf[5]: 0/85; max normalised difference 0
+original A2.MAP.cdf[6]: 0/85; max normalised difference 0
+original A2.MAP.cdf[7]: 0/85; max normalised difference 0
+original A2.MAP.cdf[8]: 0/85; max normalised difference 0
+original A2.MAP.cdf[9]: 0/85; max normalised difference 0
+original A2.MAP.cdf[10]: 0/85; max normalised difference 0
+original A2.MAP.cdf[11]: 0/85; max normalised difference 0
+original A2.MAP.cdf[12]: 0/85; max normalised difference 0
+original A2.MAP.cdf[13]: 0/85; max normalised difference 0
+original A2.MAP.cdf[14]: 0/85; max normalised difference 0
+original A2.MAP.cdf[15]: 0/85; max normalised difference 0
+original A2.MAP.cdf[16]: 0/85; max normalised difference 0
+original A2.MAP.cdf[17]: 0/85; max normalised difference 0
+original A2.MAP.cdf[18]: 0/85; max normalised difference 0
+original A2.MAP.cdf[19]: 0/85; max normalised difference 0
+original A2.MAP.cdf[20]: 0/85; max normalised difference 0
+original A2.MAP.summary.mean: 0/85; max normalised difference 0.014440589394289589
+original A2.MAP.summary.sd: 0/85; max normalised difference 0.5521460633644865
+original A2.MAP.quantiles.q2.5: 0/85; max normalised difference 0
+original A2.MAP.quantiles.q50: 0/85; max normalised difference 0
+original A2.MAP.quantiles.q97.5: 0/85; max normalised difference 0
+original A2.MAP.ess.moment: 0/85; max normalised difference 0
+original A2.MAP.ess.morita: 0/85; max normalised difference 2.680572124368175
+original A2.MAP.ess.elir: 0/85; max normalised difference 0
+original Gate.robust.0.1: 82/85; max normalised difference 0
+original Gate.A2.robust.0.1.grid: 0/85; max normalised difference 0
+original Gate.A2.robust.0.1.mixture.schema: 0/85; max normalised difference 0
+original A2.robust.0.1.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.robust.0.1.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.robust.0.1.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.robust.0.1.mixture.components[1].w: 0/82; max normalised difference 0
+original A2.robust.0.1.mixture.components[1].a: 0/52; max normalised difference 0
+original A2.robust.0.1.mixture.components[1].b: 0/52; max normalised difference 0
+original A2.robust.0.1.mixture.components[2].w: 0/80; max normalised difference 0
+original A2.robust.0.1.mixture.components[2].a: 0/51; max normalised difference 0
+original A2.robust.0.1.mixture.components[2].b: 0/51; max normalised difference 0
+original A2.robust.0.1.mixture.components[3].w: 0/62; max normalised difference 0
+original A2.robust.0.1.mixture.components[3].a: 0/41; max normalised difference 0
+original A2.robust.0.1.mixture.components[3].b: 0/41; max normalised difference 0
+original A2.robust.0.1.mixture.components[4].w: 0/42; max normalised difference 0
+original A2.robust.0.1.mixture.components[4].a: 0/26; max normalised difference 0
+original A2.robust.0.1.mixture.components[4].b: 0/26; max normalised difference 0
+original Gate.A2.robust.0.1.postmix.mixture.schema: 0/85; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[1].w: 0/82; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[1].a: 0/52; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[1].b: 0/52; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[2].w: 0/80; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[2].a: 0/51; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[2].b: 0/51; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[3].w: 0/62; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[3].a: 0/41; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[3].b: 0/41; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[4].w: 0/42; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[4].a: 0/26; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[4].b: 0/26; max normalised difference 0
+original Gate.A2.robust.0.1.density.length: 82/85; max normalised difference 0
+original A2.robust.0.1.density[0]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[1]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[2]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[3]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[4]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[5]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[6]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[7]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[8]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[9]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[10]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[11]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[12]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[13]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[14]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[15]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[16]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[17]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[18]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[19]: 0/85; max normalised difference 0
+original A2.robust.0.1.density[20]: 0/85; max normalised difference 0
+original Gate.A2.robust.0.1.cdf.length: 82/85; max normalised difference 0
+original A2.robust.0.1.cdf[0]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[1]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[2]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[3]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[4]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[5]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[6]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[7]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[8]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[9]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[10]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[11]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[12]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[13]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[14]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[15]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[16]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[17]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[18]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[19]: 0/85; max normalised difference 0
+original A2.robust.0.1.cdf[20]: 0/85; max normalised difference 0
+original A2.robust.0.1.summary.mean: 0/85; max normalised difference 0.10269371641676676
+original A2.robust.0.1.summary.sd: 0/85; max normalised difference 1.2416487717853533
+original A2.robust.0.1.quantiles.q2.5: 0/85; max normalised difference 0
+original A2.robust.0.1.quantiles.q50: 0/85; max normalised difference 0
+original A2.robust.0.1.quantiles.q97.5: 0/85; max normalised difference 0
+original A2.robust.0.1.ess.moment: 0/85; max normalised difference 0
+original A2.robust.0.1.ess.morita: 0/85; max normalised difference 7.733012258564799
+original A2.robust.0.1.ess.elir: 0/85; max normalised difference 0
+original Gate.robust.0.2: 82/85; max normalised difference 0
+original Gate.A2.robust.0.2.grid: 0/85; max normalised difference 0
+original Gate.A2.robust.0.2.mixture.schema: 0/85; max normalised difference 0
+original A2.robust.0.2.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.robust.0.2.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.robust.0.2.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.robust.0.2.mixture.components[1].w: 0/82; max normalised difference 0
+original A2.robust.0.2.mixture.components[1].a: 0/52; max normalised difference 0
+original A2.robust.0.2.mixture.components[1].b: 0/52; max normalised difference 0
+original A2.robust.0.2.mixture.components[2].w: 0/80; max normalised difference 0
+original A2.robust.0.2.mixture.components[2].a: 0/51; max normalised difference 0
+original A2.robust.0.2.mixture.components[2].b: 0/51; max normalised difference 0
+original A2.robust.0.2.mixture.components[3].w: 0/62; max normalised difference 0
+original A2.robust.0.2.mixture.components[3].a: 0/41; max normalised difference 0
+original A2.robust.0.2.mixture.components[3].b: 0/41; max normalised difference 0
+original A2.robust.0.2.mixture.components[4].w: 0/42; max normalised difference 0
+original A2.robust.0.2.mixture.components[4].a: 0/26; max normalised difference 0
+original A2.robust.0.2.mixture.components[4].b: 0/26; max normalised difference 0
+original Gate.A2.robust.0.2.postmix.mixture.schema: 0/85; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[1].w: 0/82; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[1].a: 0/52; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[1].b: 0/52; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[2].w: 0/80; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[2].a: 0/51; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[2].b: 0/51; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[3].w: 0/62; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[3].a: 0/41; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[3].b: 0/41; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[4].w: 0/42; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[4].a: 0/26; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[4].b: 0/26; max normalised difference 0
+original Gate.A2.robust.0.2.density.length: 82/85; max normalised difference 0
+original A2.robust.0.2.density[0]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[1]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[2]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[3]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[4]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[5]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[6]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[7]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[8]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[9]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[10]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[11]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[12]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[13]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[14]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[15]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[16]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[17]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[18]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[19]: 0/85; max normalised difference 0
+original A2.robust.0.2.density[20]: 0/85; max normalised difference 0
+original Gate.A2.robust.0.2.cdf.length: 82/85; max normalised difference 0
+original A2.robust.0.2.cdf[0]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[1]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[2]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[3]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[4]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[5]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[6]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[7]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[8]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[9]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[10]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[11]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[12]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[13]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[14]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[15]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[16]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[17]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[18]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[19]: 0/85; max normalised difference 0
+original A2.robust.0.2.cdf[20]: 0/85; max normalised difference 0
+original A2.robust.0.2.summary.mean: 0/85; max normalised difference 0.20239441459268145
+original A2.robust.0.2.summary.sd: 0/85; max normalised difference 1.6457566485318207
+original A2.robust.0.2.quantiles.q2.5: 0/85; max normalised difference 0
+original A2.robust.0.2.quantiles.q50: 0/85; max normalised difference 0
+original A2.robust.0.2.quantiles.q97.5: 0/85; max normalised difference 0
+original A2.robust.0.2.ess.moment: 0/85; max normalised difference 0
+original A2.robust.0.2.ess.morita: 0/85; max normalised difference 13.60228920640993
+original A2.robust.0.2.ess.elir: 0/85; max normalised difference 0
+original Gate.robust.0.5: 82/85; max normalised difference 0
+original Gate.A2.robust.0.5.grid: 0/85; max normalised difference 0
+original Gate.A2.robust.0.5.mixture.schema: 0/85; max normalised difference 0
+original A2.robust.0.5.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.robust.0.5.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.robust.0.5.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.robust.0.5.mixture.components[1].w: 0/82; max normalised difference 0
+original A2.robust.0.5.mixture.components[1].a: 0/52; max normalised difference 0
+original A2.robust.0.5.mixture.components[1].b: 0/52; max normalised difference 0
+original A2.robust.0.5.mixture.components[2].w: 0/80; max normalised difference 0
+original A2.robust.0.5.mixture.components[2].a: 0/51; max normalised difference 0
+original A2.robust.0.5.mixture.components[2].b: 0/51; max normalised difference 0
+original A2.robust.0.5.mixture.components[3].w: 0/62; max normalised difference 0
+original A2.robust.0.5.mixture.components[3].a: 0/41; max normalised difference 0
+original A2.robust.0.5.mixture.components[3].b: 0/41; max normalised difference 0
+original A2.robust.0.5.mixture.components[4].w: 0/42; max normalised difference 0
+original A2.robust.0.5.mixture.components[4].a: 0/26; max normalised difference 0
+original A2.robust.0.5.mixture.components[4].b: 0/26; max normalised difference 0
+original Gate.A2.robust.0.5.postmix.mixture.schema: 0/85; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[0].w: 0/85; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[0].a: 0/52; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[0].b: 0/52; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[1].w: 0/82; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[1].a: 0/52; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[1].b: 0/52; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[2].w: 0/80; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[2].a: 0/51; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[2].b: 0/51; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[3].w: 0/62; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[3].a: 0/41; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[3].b: 0/41; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[4].w: 0/42; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[4].a: 0/26; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[4].b: 0/26; max normalised difference 0
+original Gate.A2.robust.0.5.density.length: 82/85; max normalised difference 0
+original A2.robust.0.5.density[0]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[1]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[2]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[3]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[4]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[5]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[6]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[7]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[8]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[9]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[10]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[11]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[12]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[13]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[14]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[15]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[16]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[17]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[18]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[19]: 0/85; max normalised difference 0
+original A2.robust.0.5.density[20]: 0/85; max normalised difference 0
+original Gate.A2.robust.0.5.cdf.length: 82/85; max normalised difference 0
+original A2.robust.0.5.cdf[0]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[1]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[2]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[3]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[4]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[5]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[6]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[7]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[8]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[9]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[10]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[11]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[12]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[13]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[14]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[15]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[16]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[17]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[18]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[19]: 0/85; max normalised difference 0
+original A2.robust.0.5.cdf[20]: 0/85; max normalised difference 0
+original A2.robust.0.5.summary.mean: 0/85; max normalised difference 0.501496509120426
+original A2.robust.0.5.summary.sd: 0/85; max normalised difference 1.9836651439159558
+original A2.robust.0.5.quantiles.q2.5: 0/85; max normalised difference 0
+original A2.robust.0.5.quantiles.q50: 0/85; max normalised difference 0
+original A2.robust.0.5.quantiles.q97.5: 0/85; max normalised difference 0
+original A2.robust.0.5.ess.moment: 0/85; max normalised difference 0
+original A2.robust.0.5.ess.morita: 0/85; max normalised difference 29.842006122195876
+original A2.robust.0.5.ess.elir: 0/85; max normalised difference 0
+original B1.predictive.mean: 36/85; max normalised difference 0.031475656882699474
+original B1.predictive.sd: 1/85; max normalised difference 0.5521363624212732
+original B1.predictive.q2.5: 3/85; max normalised difference 0.7005114277528766
+original B1.predictive.q50: 41/85; max normalised difference 0.03368827980394634
+original B1.predictive.q97.5: 2/85; max normalised difference 1.391033361018406
+original B1.tau.mean: 0/85; max normalised difference 0.801895081673973
+original B1.tau.median: 0/85; max normalised difference 0.66406161976304
+original B1.beta.mean: 36/85; max normalised difference 0.2046254859778833
+original B1.beta.sd: 3/85; max normalised difference 0.3309601510362249
+original B2.mean: 39/85; max normalised difference 0.03184160903896398
+original B2.sd: 5/85; max normalised difference 0.5521460633644865
+original B2.ess_robust_0_2: 2/85; max normalised difference 13.60228920640993
+original A2.MAP.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.MAP.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.MAP.mixture.components[1].m: 0/29; max normalised difference 0
+original A2.MAP.mixture.components[1].s: 0/29; max normalised difference 0
+original A2.MAP.mixture.components[2].m: 0/21; max normalised difference 0
+original A2.MAP.mixture.components[2].s: 0/21; max normalised difference 0
+original A2.MAP.mixture.components[3].m: 0/16; max normalised difference 0
+original A2.MAP.mixture.components[3].s: 0/16; max normalised difference 0
+original A2.MAP.mixture.sigma: 0/33; max normalised difference 0
+original A2.MAP.postmix.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.MAP.postmix.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.MAP.postmix.mixture.components[1].m: 0/29; max normalised difference 0
+original A2.MAP.postmix.mixture.components[1].s: 0/29; max normalised difference 0
+original A2.MAP.postmix.mixture.components[2].m: 0/21; max normalised difference 0
+original A2.MAP.postmix.mixture.components[2].s: 0/21; max normalised difference 0
+original A2.MAP.postmix.mixture.components[3].m: 0/16; max normalised difference 0
+original A2.MAP.postmix.mixture.components[3].s: 0/16; max normalised difference 0
+original A2.MAP.postmix.mixture.sigma: 0/33; max normalised difference 0
+original A2.robust.0.1.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.robust.0.1.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.robust.0.1.mixture.components[1].m: 0/30; max normalised difference 0
+original A2.robust.0.1.mixture.components[1].s: 0/30; max normalised difference 0
+original A2.robust.0.1.mixture.components[2].m: 0/29; max normalised difference 0
+original A2.robust.0.1.mixture.components[2].s: 0/29; max normalised difference 0
+original A2.robust.0.1.mixture.components[3].m: 0/21; max normalised difference 0
+original A2.robust.0.1.mixture.components[3].s: 0/21; max normalised difference 0
+original A2.robust.0.1.mixture.components[4].m: 0/16; max normalised difference 0
+original A2.robust.0.1.mixture.components[4].s: 0/16; max normalised difference 0
+original A2.robust.0.1.mixture.sigma: 0/33; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[1].m: 0/30; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[1].s: 0/30; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[2].m: 0/29; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[2].s: 0/29; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[3].m: 0/21; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[3].s: 0/21; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[4].m: 0/16; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.components[4].s: 0/16; max normalised difference 0
+original A2.robust.0.1.postmix.mixture.sigma: 0/33; max normalised difference 0
+original A2.robust.0.2.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.robust.0.2.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.robust.0.2.mixture.components[1].m: 0/30; max normalised difference 0
+original A2.robust.0.2.mixture.components[1].s: 0/30; max normalised difference 0
+original A2.robust.0.2.mixture.components[2].m: 0/29; max normalised difference 0
+original A2.robust.0.2.mixture.components[2].s: 0/29; max normalised difference 0
+original A2.robust.0.2.mixture.components[3].m: 0/21; max normalised difference 0
+original A2.robust.0.2.mixture.components[3].s: 0/21; max normalised difference 0
+original A2.robust.0.2.mixture.components[4].m: 0/16; max normalised difference 0
+original A2.robust.0.2.mixture.components[4].s: 0/16; max normalised difference 0
+original A2.robust.0.2.mixture.sigma: 0/33; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[1].m: 0/30; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[1].s: 0/30; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[2].m: 0/29; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[2].s: 0/29; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[3].m: 0/21; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[3].s: 0/21; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[4].m: 0/16; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.components[4].s: 0/16; max normalised difference 0
+original A2.robust.0.2.postmix.mixture.sigma: 0/33; max normalised difference 0
+original A2.robust.0.5.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.robust.0.5.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.robust.0.5.mixture.components[1].m: 0/30; max normalised difference 0
+original A2.robust.0.5.mixture.components[1].s: 0/30; max normalised difference 0
+original A2.robust.0.5.mixture.components[2].m: 0/29; max normalised difference 0
+original A2.robust.0.5.mixture.components[2].s: 0/29; max normalised difference 0
+original A2.robust.0.5.mixture.components[3].m: 0/21; max normalised difference 0
+original A2.robust.0.5.mixture.components[3].s: 0/21; max normalised difference 0
+original A2.robust.0.5.mixture.components[4].m: 0/16; max normalised difference 0
+original A2.robust.0.5.mixture.components[4].s: 0/16; max normalised difference 0
+original A2.robust.0.5.mixture.sigma: 0/33; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[0].m: 0/33; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[0].s: 0/33; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[1].m: 0/30; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[1].s: 0/30; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[2].m: 0/29; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[2].s: 0/29; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[3].m: 0/21; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[3].s: 0/21; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[4].m: 0/16; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.components[4].s: 0/16; max normalised difference 0
+original A2.robust.0.5.postmix.mixture.sigma: 0/33; max normalised difference 0
+ORACLE_FAILURE cont_k1_m5_s1.0: Divergences or non-finite/Rhat > 1.01; no retry
+ORACLE_FAILURE cont_k2_m5_s0.0: Divergences or non-finite/Rhat > 1.01; no retry
+ORACLE_FAILURE P5: Divergences or non-finite/Rhat > 1.01; no retry
+ORIGINAL: scope A 1602/27854, scope B 168/1020, total 1770/28874 checks pass (configurations 85/85)
+ORIGINAL: scope A 1602/27854, scope B 168/1020, total 1770/28874 checks pass (configurations 85/85); expected counts match
+fixed_20261031 Gate.manifest: 1/1; max normalised difference 0
+fixed_20261031 Gate.versions: 1/1; max normalised difference 0
+fixed_20261031 Gate.configuration: 85/85; max normalised difference 0
+fixed_20261031 Gate.identity: 85/85; max normalised difference 0
+fixed_20261031 Gate.reference_status: 82/85; max normalised difference 0
+fixed_20261031 Gate.app_status: 85/85; max normalised difference 0
+fixed_20261031 Gate.A1_applicability: 85/85; max normalised difference 0
+fixed_20261031 A1.mu: 69/69; max normalised difference 4.35162770149501e-13
+fixed_20261031 A1.se: 69/69; max normalised difference 1.8157975123500592e-12
+fixed_20261031 A1.tau2: 69/69; max normalised difference 4.061487257622787e-12
+fixed_20261031 A1.QE: 69/69; max normalised difference 3.7837299494800354e-15
+fixed_20261031 Gate.A2.MAP.grid: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.MAP.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[0].w: 82/85; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[0].a: 52/52; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[0].b: 52/52; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[1].w: 80/80; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[1].a: 51/51; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[1].b: 51/51; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[2].w: 62/62; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[2].a: 41/41; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[2].b: 41/41; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[3].w: 42/42; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[3].a: 26/26; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[3].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.MAP.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.MAP.postmix.mixture.components[0].w: 82/85; max normalised difference 1.6053824936079764e-13
+fixed_20261031 A2.MAP.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[1].w: 80/80; max normalised difference 1.255662240851052e-13
+fixed_20261031 A2.MAP.postmix.mixture.components[1].a: 51/51; max normalised difference 3.255590283431781e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[1].b: 51/51; max normalised difference 4.8401055190512296e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[2].w: 62/62; max normalised difference 1.1024514634527804e-13
+fixed_20261031 A2.MAP.postmix.mixture.components[2].a: 41/41; max normalised difference 3.44750150575008e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[2].b: 41/41; max normalised difference 1.4790622041050217e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[3].w: 42/42; max normalised difference 1.45328193923433e-13
+fixed_20261031 A2.MAP.postmix.mixture.components[3].a: 26/26; max normalised difference 3.818688699925884e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[3].b: 26/26; max normalised difference 3.755513073188541e-15
+fixed_20261031 Gate.A2.MAP.density.length: 82/85; max normalised difference 0
+fixed_20261031 A2.MAP.density[0]: 82/85; max normalised difference 2.1179201772685266e-13
+fixed_20261031 A2.MAP.density[1]: 82/85; max normalised difference 3.548796898379086e-13
+fixed_20261031 A2.MAP.density[2]: 82/85; max normalised difference 6.221134979549381e-14
+fixed_20261031 A2.MAP.density[3]: 82/85; max normalised difference 2.5923620586522974e-13
+fixed_20261031 A2.MAP.density[4]: 82/85; max normalised difference 3.9266952413023853e-13
+fixed_20261031 A2.MAP.density[5]: 82/85; max normalised difference 1.3572590144369487e-13
+fixed_20261031 A2.MAP.density[6]: 82/85; max normalised difference 1.6513856183042786e-13
+fixed_20261031 A2.MAP.density[7]: 82/85; max normalised difference 5.755824454632129e-14
+fixed_20261031 A2.MAP.density[8]: 82/85; max normalised difference 4.559481123957353e-14
+fixed_20261031 A2.MAP.density[9]: 82/85; max normalised difference 4.113181319036018e-13
+fixed_20261031 A2.MAP.density[10]: 82/85; max normalised difference 7.410523977714757e-13
+fixed_20261031 A2.MAP.density[11]: 82/85; max normalised difference 4.06220266131696e-13
+fixed_20261031 A2.MAP.density[12]: 82/85; max normalised difference 4.923084885935321e-14
+fixed_20261031 A2.MAP.density[13]: 82/85; max normalised difference 6.422853064552993e-14
+fixed_20261031 A2.MAP.density[14]: 82/85; max normalised difference 6.943000035930423e-14
+fixed_20261031 A2.MAP.density[15]: 82/85; max normalised difference 1.2304135072407636e-13
+fixed_20261031 A2.MAP.density[16]: 82/85; max normalised difference 1.1446399383885364e-13
+fixed_20261031 A2.MAP.density[17]: 82/85; max normalised difference 4.163336342344337e-15
+fixed_20261031 A2.MAP.density[18]: 82/85; max normalised difference 7.105427357601002e-15
+fixed_20261031 A2.MAP.density[19]: 82/85; max normalised difference 8.298917109073045e-15
+fixed_20261031 A2.MAP.density[20]: 82/85; max normalised difference 3.0716831618068345e-14
+fixed_20261031 Gate.A2.MAP.cdf.length: 82/85; max normalised difference 0
+fixed_20261031 A2.MAP.cdf[0]: 82/85; max normalised difference 4.218847493575595e-15
+fixed_20261031 A2.MAP.cdf[1]: 82/85; max normalised difference 2.0761170560490427e-14
+fixed_20261031 A2.MAP.cdf[2]: 82/85; max normalised difference 8.659739592076221e-15
+fixed_20261031 A2.MAP.cdf[3]: 82/85; max normalised difference 1.5779044737485037e-14
+fixed_20261031 A2.MAP.cdf[4]: 82/85; max normalised difference 8.393286066166183e-14
+fixed_20261031 A2.MAP.cdf[5]: 82/85; max normalised difference 6.661338147750939e-15
+fixed_20261031 A2.MAP.cdf[6]: 82/85; max normalised difference 1.1171619185290638e-14
+fixed_20261031 A2.MAP.cdf[7]: 82/85; max normalised difference 8.18789480661053e-15
+fixed_20261031 A2.MAP.cdf[8]: 82/85; max normalised difference 4.385380947269368e-15
+fixed_20261031 A2.MAP.cdf[9]: 82/85; max normalised difference 2.098321516541546e-14
+fixed_20261031 A2.MAP.cdf[10]: 82/85; max normalised difference 3.346212196220222e-13
+fixed_20261031 A2.MAP.cdf[11]: 82/85; max normalised difference 4.1744385725905886e-14
+fixed_20261031 A2.MAP.cdf[12]: 82/85; max normalised difference 1.1213252548714081e-14
+fixed_20261031 A2.MAP.cdf[13]: 82/85; max normalised difference 6.661338147750939e-15
+fixed_20261031 A2.MAP.cdf[14]: 82/85; max normalised difference 6.772360450213455e-15
+fixed_20261031 A2.MAP.cdf[15]: 82/85; max normalised difference 6.106226635438361e-15
+fixed_20261031 A2.MAP.cdf[16]: 82/85; max normalised difference 3.9968028886505635e-15
+fixed_20261031 A2.MAP.cdf[17]: 82/85; max normalised difference 2.886579864025407e-15
+fixed_20261031 A2.MAP.cdf[18]: 82/85; max normalised difference 2.886579864025407e-15
+fixed_20261031 A2.MAP.cdf[19]: 82/85; max normalised difference 3.1086244689504383e-15
+fixed_20261031 A2.MAP.cdf[20]: 82/85; max normalised difference 3.1086244689504383e-15
+fixed_20261031 A2.MAP.summary.mean: 82/85; max normalised difference 1.5989566882628104e-15
+fixed_20261031 A2.MAP.summary.sd: 82/85; max normalised difference 5.243028233792302e-14
+fixed_20261031 A2.MAP.quantiles.q2.5: 7/85; max normalised difference 0.000030169931224155108
+fixed_20261031 A2.MAP.quantiles.q50: 25/85; max normalised difference 0.000029880232517362493
+fixed_20261031 A2.MAP.quantiles.q97.5: 12/85; max normalised difference 0.000029193983273723134
+fixed_20261031 A2.MAP.ess.moment: 82/85; max normalised difference 1.1613490741147372e-12
+fixed_20261031 A2.MAP.ess.morita: 81/85; max normalised difference 0.0002219748107675834
+fixed_20261031 A2.MAP.ess.elir: 42/85; max normalised difference 0.2249506463429419
+fixed_20261031 Gate.robust.0.1: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.1.grid: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.1.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[0].w: 82/85; max normalised difference 1.554312234475219e-14
+fixed_20261031 A2.robust.0.1.mixture.components[0].a: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[0].b: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[1].w: 82/82; max normalised difference 3.497202527569243e-15
+fixed_20261031 A2.robust.0.1.mixture.components[1].a: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[1].b: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[2].w: 80/80; max normalised difference 3.497202527569243e-15
+fixed_20261031 A2.robust.0.1.mixture.components[2].a: 51/51; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[2].b: 51/51; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[3].w: 62/62; max normalised difference 1.734723475976807e-15
+fixed_20261031 A2.robust.0.1.mixture.components[3].a: 41/41; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[3].b: 41/41; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[4].w: 42/42; max normalised difference 1.9984014443252818e-15
+fixed_20261031 A2.robust.0.1.mixture.components[4].a: 26/26; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[4].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.1.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[0].w: 82/85; max normalised difference 1.5787371410169726e-13
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[1].w: 82/82; max normalised difference 1.076083666617933e-13
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[1].a: 52/52; max normalised difference 3.255590283431781e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[1].b: 52/52; max normalised difference 4.8401055190512296e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[2].w: 80/80; max normalised difference 1.0388911952929902e-13
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[2].a: 51/51; max normalised difference 3.44750150575008e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[2].b: 51/51; max normalised difference 1.4790622041050217e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[3].w: 62/62; max normalised difference 2.6728619317850644e-14
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[3].a: 41/41; max normalised difference 3.818688699925884e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[3].b: 41/41; max normalised difference 3.755513073188541e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[4].w: 42/42; max normalised difference 1.5064338665382593e-14
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[4].a: 26/26; max normalised difference 0
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[4].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.1.density.length: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.1.density[0]: 82/85; max normalised difference 1.9419804181085037e-13
+fixed_20261031 A2.robust.0.1.density[1]: 82/85; max normalised difference 3.513727880360089e-13
+fixed_20261031 A2.robust.0.1.density[2]: 82/85; max normalised difference 6.861471190686887e-14
+fixed_20261031 A2.robust.0.1.density[3]: 82/85; max normalised difference 2.614854944568601e-13
+fixed_20261031 A2.robust.0.1.density[4]: 82/85; max normalised difference 3.8579664622497085e-13
+fixed_20261031 A2.robust.0.1.density[5]: 82/85; max normalised difference 1.2072206181324473e-13
+fixed_20261031 A2.robust.0.1.density[6]: 82/85; max normalised difference 1.588485213008388e-13
+fixed_20261031 A2.robust.0.1.density[7]: 82/85; max normalised difference 5.847432464197438e-14
+fixed_20261031 A2.robust.0.1.density[8]: 82/85; max normalised difference 4.689742665247306e-14
+fixed_20261031 A2.robust.0.1.density[9]: 82/85; max normalised difference 3.9167790808926846e-13
+fixed_20261031 A2.robust.0.1.density[10]: 82/85; max normalised difference 7.440564701452959e-13
+fixed_20261031 A2.robust.0.1.density[11]: 82/85; max normalised difference 3.8600792840310096e-13
+fixed_20261031 A2.robust.0.1.density[12]: 82/85; max normalised difference 4.892021838095064e-14
+fixed_20261031 A2.robust.0.1.density[13]: 82/85; max normalised difference 6.518091080563669e-14
+fixed_20261031 A2.robust.0.1.density[14]: 82/85; max normalised difference 6.572222325301688e-14
+fixed_20261031 A2.robust.0.1.density[15]: 82/85; max normalised difference 1.1449114031997634e-13
+fixed_20261031 A2.robust.0.1.density[16]: 82/85; max normalised difference 1.0336176359260207e-13
+fixed_20261031 A2.robust.0.1.density[17]: 82/85; max normalised difference 1.0627579929224191e-14
+fixed_20261031 A2.robust.0.1.density[18]: 82/85; max normalised difference 1.609823385706477e-14
+fixed_20261031 A2.robust.0.1.density[19]: 82/85; max normalised difference 1.5765166949677223e-14
+fixed_20261031 A2.robust.0.1.density[20]: 82/85; max normalised difference 2.982690678765271e-14
+fixed_20261031 Gate.A2.robust.0.1.cdf.length: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.1.cdf[0]: 82/85; max normalised difference 4.829470157119431e-15
+fixed_20261031 A2.robust.0.1.cdf[1]: 82/85; max normalised difference 1.7985612998927536e-14
+fixed_20261031 A2.robust.0.1.cdf[2]: 82/85; max normalised difference 1.3988810110276972e-14
+fixed_20261031 A2.robust.0.1.cdf[3]: 82/85; max normalised difference 1.687538997430238e-14
+fixed_20261031 A2.robust.0.1.cdf[4]: 82/85; max normalised difference 7.716050021144838e-14
+fixed_20261031 A2.robust.0.1.cdf[5]: 82/85; max normalised difference 1.887379141862766e-14
+fixed_20261031 A2.robust.0.1.cdf[6]: 82/85; max normalised difference 2.0095036745715333e-14
+fixed_20261031 A2.robust.0.1.cdf[7]: 82/85; max normalised difference 1.9872992140790302e-14
+fixed_20261031 A2.robust.0.1.cdf[8]: 82/85; max normalised difference 2.020605904817785e-14
+fixed_20261031 A2.robust.0.1.cdf[9]: 82/85; max normalised difference 2.0539125955565396e-14
+fixed_20261031 A2.robust.0.1.cdf[10]: 82/85; max normalised difference 2.992051051364797e-13
+fixed_20261031 A2.robust.0.1.cdf[11]: 82/85; max normalised difference 3.752553823233029e-14
+fixed_20261031 A2.robust.0.1.cdf[12]: 82/85; max normalised difference 2.1760371282653068e-14
+fixed_20261031 A2.robust.0.1.cdf[13]: 82/85; max normalised difference 2.19824158875781e-14
+fixed_20261031 A2.robust.0.1.cdf[14]: 82/85; max normalised difference 2.2426505097428162e-14
+fixed_20261031 A2.robust.0.1.cdf[15]: 82/85; max normalised difference 2.3092638912203256e-14
+fixed_20261031 A2.robust.0.1.cdf[16]: 82/85; max normalised difference 2.3203661214665772e-14
+fixed_20261031 A2.robust.0.1.cdf[17]: 82/85; max normalised difference 2.3647750424515834e-14
+fixed_20261031 A2.robust.0.1.cdf[18]: 82/85; max normalised difference 2.2870594307278225e-14
+fixed_20261031 A2.robust.0.1.cdf[19]: 82/85; max normalised difference 2.4091839634365897e-14
+fixed_20261031 A2.robust.0.1.cdf[20]: 82/85; max normalised difference 2.3869795029440866e-14
+fixed_20261031 A2.robust.0.1.summary.mean: 82/85; max normalised difference 5.662137425588298e-15
+fixed_20261031 A2.robust.0.1.summary.sd: 82/85; max normalised difference 4.418687638008123e-14
+fixed_20261031 A2.robust.0.1.quantiles.q2.5: 5/85; max normalised difference 0.000029752737251698136
+fixed_20261031 A2.robust.0.1.quantiles.q50: 21/85; max normalised difference 0.000027737917671855072
+fixed_20261031 A2.robust.0.1.quantiles.q97.5: 11/85; max normalised difference 0.000030376150249700196
+fixed_20261031 A2.robust.0.1.ess.moment: 82/85; max normalised difference 2.43428957729955e-13
+fixed_20261031 A2.robust.0.1.ess.morita: 81/85; max normalised difference 0.00014077025165468713
+fixed_20261031 A2.robust.0.1.ess.elir: 45/85; max normalised difference 0.2266463762032283
+fixed_20261031 Gate.robust.0.2: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.2.grid: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.2.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[0].w: 82/85; max normalised difference 1.2212453270876722e-14
+fixed_20261031 A2.robust.0.2.mixture.components[0].a: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[0].b: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[1].w: 82/82; max normalised difference 2.9976021664879227e-15
+fixed_20261031 A2.robust.0.2.mixture.components[1].a: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[1].b: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[2].w: 80/80; max normalised difference 2.7755575615628914e-15
+fixed_20261031 A2.robust.0.2.mixture.components[2].a: 51/51; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[2].b: 51/51; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[3].w: 62/62; max normalised difference 1.9984014443252818e-15
+fixed_20261031 A2.robust.0.2.mixture.components[3].a: 41/41; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[3].b: 41/41; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[4].w: 42/42; max normalised difference 3.9968028886505635e-15
+fixed_20261031 A2.robust.0.2.mixture.components[4].a: 26/26; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[4].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.2.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[0].w: 82/85; max normalised difference 1.8673951274195133e-13
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[1].w: 82/82; max normalised difference 9.067746553625966e-14
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[1].a: 52/52; max normalised difference 3.255590283431781e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[1].b: 52/52; max normalised difference 4.8401055190512296e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[2].w: 80/80; max normalised difference 9.518774657379936e-14
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[2].a: 51/51; max normalised difference 3.44750150575008e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[2].b: 51/51; max normalised difference 1.4790622041050217e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[3].w: 62/62; max normalised difference 2.525757381022231e-14
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[3].a: 41/41; max normalised difference 3.818688699925884e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[3].b: 41/41; max normalised difference 3.755513073188541e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[4].w: 42/42; max normalised difference 3.089195566019498e-14
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[4].a: 26/26; max normalised difference 0
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[4].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.2.density.length: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.2.density[0]: 82/85; max normalised difference 1.8179090569520636e-13
+fixed_20261031 A2.robust.0.2.density[1]: 82/85; max normalised difference 3.4374887263963263e-13
+fixed_20261031 A2.robust.0.2.density[2]: 82/85; max normalised difference 5.999343565589353e-14
+fixed_20261031 A2.robust.0.2.density[3]: 82/85; max normalised difference 2.5429601068561993e-13
+fixed_20261031 A2.robust.0.2.density[4]: 82/85; max normalised difference 3.7702726735240106e-13
+fixed_20261031 A2.robust.0.2.density[5]: 82/85; max normalised difference 1.145005430806434e-13
+fixed_20261031 A2.robust.0.2.density[6]: 82/85; max normalised difference 1.5753587587138953e-13
+fixed_20261031 A2.robust.0.2.density[7]: 82/85; max normalised difference 5.395683899678261e-14
+fixed_20261031 A2.robust.0.2.density[8]: 82/85; max normalised difference 4.242356551530536e-14
+fixed_20261031 A2.robust.0.2.density[9]: 82/85; max normalised difference 3.6432889185020023e-13
+fixed_20261031 A2.robust.0.2.density[10]: 82/85; max normalised difference 7.338063508651468e-13
+fixed_20261031 A2.robust.0.2.density[11]: 82/85; max normalised difference 3.5797666772137087e-13
+fixed_20261031 A2.robust.0.2.density[12]: 82/85; max normalised difference 4.8759654617157344e-14
+fixed_20261031 A2.robust.0.2.density[13]: 82/85; max normalised difference 5.844090397330814e-14
+fixed_20261031 A2.robust.0.2.density[14]: 82/85; max normalised difference 6.686316720036062e-14
+fixed_20261031 A2.robust.0.2.density[15]: 82/85; max normalised difference 1.140758163477135e-13
+fixed_20261031 A2.robust.0.2.density[16]: 82/85; max normalised difference 9.192646643896296e-14
+fixed_20261031 A2.robust.0.2.density[17]: 82/85; max normalised difference 8.637660646995827e-15
+fixed_20261031 A2.robust.0.2.density[18]: 82/85; max normalised difference 1.4654943925052066e-14
+fixed_20261031 A2.robust.0.2.density[19]: 82/85; max normalised difference 1.4654943925052066e-14
+fixed_20261031 A2.robust.0.2.density[20]: 82/85; max normalised difference 2.8246643020250518e-14
+fixed_20261031 Gate.A2.robust.0.2.cdf.length: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.2.cdf[0]: 82/85; max normalised difference 3.927413949611491e-15
+fixed_20261031 A2.robust.0.2.cdf[1]: 82/85; max normalised difference 1.5987211554602254e-14
+fixed_20261031 A2.robust.0.2.cdf[2]: 82/85; max normalised difference 1.1213252548714081e-14
+fixed_20261031 A2.robust.0.2.cdf[3]: 82/85; max normalised difference 1.3405943022348765e-14
+fixed_20261031 A2.robust.0.2.cdf[4]: 82/85; max normalised difference 6.827871601444713e-14
+fixed_20261031 A2.robust.0.2.cdf[5]: 82/85; max normalised difference 1.5210055437364645e-14
+fixed_20261031 A2.robust.0.2.cdf[6]: 82/85; max normalised difference 1.63202784619898e-14
+fixed_20261031 A2.robust.0.2.cdf[7]: 82/85; max normalised difference 1.6986412276764895e-14
+fixed_20261031 A2.robust.0.2.cdf[8]: 82/85; max normalised difference 1.687538997430238e-14
+fixed_20261031 A2.robust.0.2.cdf[9]: 82/85; max normalised difference 1.7319479184152442e-14
+fixed_20261031 A2.robust.0.2.cdf[10]: 82/85; max normalised difference 2.6689761511988763e-13
+fixed_20261031 A2.robust.0.2.cdf[11]: 82/85; max normalised difference 3.341771304121721e-14
+fixed_20261031 A2.robust.0.2.cdf[12]: 82/85; max normalised difference 1.8984813721090177e-14
+fixed_20261031 A2.robust.0.2.cdf[13]: 82/85; max normalised difference 1.9317880628477724e-14
+fixed_20261031 A2.robust.0.2.cdf[14]: 82/85; max normalised difference 1.9206858326015208e-14
+fixed_20261031 A2.robust.0.2.cdf[15]: 82/85; max normalised difference 2.0095036745715333e-14
+fixed_20261031 A2.robust.0.2.cdf[16]: 82/85; max normalised difference 1.9872992140790302e-14
+fixed_20261031 A2.robust.0.2.cdf[17]: 82/85; max normalised difference 1.9872992140790302e-14
+fixed_20261031 A2.robust.0.2.cdf[18]: 82/85; max normalised difference 2.0317081350640365e-14
+fixed_20261031 A2.robust.0.2.cdf[19]: 82/85; max normalised difference 2.0539125955565396e-14
+fixed_20261031 A2.robust.0.2.cdf[20]: 82/85; max normalised difference 2.0761170560490427e-14
+fixed_20261031 A2.robust.0.2.summary.mean: 82/85; max normalised difference 4.9404924595819466e-15
+fixed_20261031 A2.robust.0.2.summary.sd: 82/85; max normalised difference 1.84297022087776e-14
+fixed_20261031 A2.robust.0.2.quantiles.q2.5: 6/85; max normalised difference 0.00002976524860139919
+fixed_20261031 A2.robust.0.2.quantiles.q50: 23/85; max normalised difference 0.000030483069449721567
+fixed_20261031 A2.robust.0.2.quantiles.q97.5: 12/85; max normalised difference 0.000030066562344832626
+fixed_20261031 A2.robust.0.2.ess.moment: 82/85; max normalised difference 8.076262749707639e-14
+fixed_20261031 A2.robust.0.2.ess.morita: 81/85; max normalised difference 0.00014051078118452976
+fixed_20261031 A2.robust.0.2.ess.elir: 45/85; max normalised difference 0.2269587561601452
+fixed_20261031 Gate.robust.0.5: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.5.grid: 82/85; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.5.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[0].w: 82/85; max normalised difference 4.9960036108132044e-15
+fixed_20261031 A2.robust.0.5.mixture.components[0].a: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[0].b: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[1].w: 82/82; max normalised difference 1.4988010832439613e-15
+fixed_20261031 A2.robust.0.5.mixture.components[1].a: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[1].b: 52/52; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[2].w: 80/80; max normalised difference 2.9976021664879227e-15
+fixed_20261031 A2.robust.0.5.mixture.components[2].a: 51/51; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[2].b: 51/51; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[3].w: 62/62; max normalised difference 3.9968028886505635e-15
+fixed_20261031 A2.robust.0.5.mixture.components[3].a: 41/41; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[3].b: 41/41; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[4].w: 42/42; max normalised difference 6.994405055138486e-15
+fixed_20261031 A2.robust.0.5.mixture.components[4].a: 26/26; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[4].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.5.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[0].w: 82/85; max normalised difference 2.5646151868841116e-13
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[1].w: 82/82; max normalised difference 5.731526364627371e-14
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[1].a: 52/52; max normalised difference 3.255590283431781e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[1].b: 52/52; max normalised difference 4.8401055190512296e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[2].w: 80/80; max normalised difference 2.153277556260491e-13
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[2].a: 51/51; max normalised difference 3.44750150575008e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[2].b: 51/51; max normalised difference 1.4790622041050217e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[3].w: 62/62; max normalised difference 1.709743457922741e-14
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[3].a: 41/41; max normalised difference 3.818688699925884e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[3].b: 41/41; max normalised difference 3.755513073188541e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[4].w: 42/42; max normalised difference 7.083222897108499e-14
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[4].a: 26/26; max normalised difference 0
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[4].b: 26/26; max normalised difference 0
+fixed_20261031 Gate.A2.robust.0.5.density.length: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.5.density[0]: 82/85; max normalised difference 1.5023317443843216e-13
+fixed_20261031 A2.robust.0.5.density[1]: 82/85; max normalised difference 3.071282195761822e-13
+fixed_20261031 A2.robust.0.5.density[2]: 82/85; max normalised difference 3.986398582410249e-14
+fixed_20261031 A2.robust.0.5.density[3]: 82/85; max normalised difference 2.2504698464907538e-13
+fixed_20261031 A2.robust.0.5.density[4]: 82/85; max normalised difference 3.5925558494044414e-13
+fixed_20261031 A2.robust.0.5.density[5]: 82/85; max normalised difference 9.149788338087541e-14
+fixed_20261031 A2.robust.0.5.density[6]: 82/85; max normalised difference 1.3490095528578492e-13
+fixed_20261031 A2.robust.0.5.density[7]: 82/85; max normalised difference 3.3639757646142243e-14
+fixed_20261031 A2.robust.0.5.density[8]: 82/85; max normalised difference 3.2669089454883257e-14
+fixed_20261031 A2.robust.0.5.density[9]: 82/85; max normalised difference 2.6978326739288606e-13
+fixed_20261031 A2.robust.0.5.density[10]: 82/85; max normalised difference 7.05801584070139e-13
+fixed_20261031 A2.robust.0.5.density[11]: 82/85; max normalised difference 2.6089023818051064e-13
+fixed_20261031 A2.robust.0.5.density[12]: 82/85; max normalised difference 4.2036515860771994e-14
+fixed_20261031 A2.robust.0.5.density[13]: 82/85; max normalised difference 4.651834473179406e-14
+fixed_20261031 A2.robust.0.5.density[14]: 82/85; max normalised difference 5.5962889383300426e-14
+fixed_20261031 A2.robust.0.5.density[15]: 82/85; max normalised difference 7.216449660063518e-14
+fixed_20261031 A2.robust.0.5.density[16]: 82/85; max normalised difference 5.795364188543317e-14
+fixed_20261031 A2.robust.0.5.density[17]: 82/85; max normalised difference 1.2414664475132077e-14
+fixed_20261031 A2.robust.0.5.density[18]: 82/85; max normalised difference 9.2148511043888e-15
+fixed_20261031 A2.robust.0.5.density[19]: 82/85; max normalised difference 1.0436096431476471e-14
+fixed_20261031 A2.robust.0.5.density[20]: 82/85; max normalised difference 2.5273396468861846e-14
+fixed_20261031 Gate.A2.robust.0.5.cdf.length: 82/85; max normalised difference 0
+fixed_20261031 A2.robust.0.5.cdf[0]: 82/85; max normalised difference 1.8041124150158794e-15
+fixed_20261031 A2.robust.0.5.cdf[1]: 82/85; max normalised difference 9.936496070395151e-15
+fixed_20261031 A2.robust.0.5.cdf[2]: 82/85; max normalised difference 4.274358644806853e-15
+fixed_20261031 A2.robust.0.5.cdf[3]: 82/85; max normalised difference 8.382183835919932e-15
+fixed_20261031 A2.robust.0.5.cdf[4]: 82/85; max normalised difference 4.2577052994374753e-14
+fixed_20261031 A2.robust.0.5.cdf[5]: 82/85; max normalised difference 7.549516567451064e-15
+fixed_20261031 A2.robust.0.5.cdf[6]: 82/85; max normalised difference 7.882583474838611e-15
+fixed_20261031 A2.robust.0.5.cdf[7]: 82/85; max normalised difference 7.993605777301127e-15
+fixed_20261031 A2.robust.0.5.cdf[8]: 82/85; max normalised difference 7.882583474838611e-15
+fixed_20261031 A2.robust.0.5.cdf[9]: 82/85; max normalised difference 1.2323475573339238e-14
+fixed_20261031 A2.robust.0.5.cdf[10]: 82/85; max normalised difference 1.6686652060116103e-13
+fixed_20261031 A2.robust.0.5.cdf[11]: 82/85; max normalised difference 2.1871393585115584e-14
+fixed_20261031 A2.robust.0.5.cdf[12]: 82/85; max normalised difference 1.0436096431476471e-14
+fixed_20261031 A2.robust.0.5.cdf[13]: 82/85; max normalised difference 1.1213252548714081e-14
+fixed_20261031 A2.robust.0.5.cdf[14]: 82/85; max normalised difference 1.1102230246251565e-14
+fixed_20261031 A2.robust.0.5.cdf[15]: 82/85; max normalised difference 1.1657341758564144e-14
+fixed_20261031 A2.robust.0.5.cdf[16]: 82/85; max normalised difference 1.1546319456101628e-14
+fixed_20261031 A2.robust.0.5.cdf[17]: 82/85; max normalised difference 1.1879386363489175e-14
+fixed_20261031 A2.robust.0.5.cdf[18]: 82/85; max normalised difference 1.2989609388114332e-14
+fixed_20261031 A2.robust.0.5.cdf[19]: 82/85; max normalised difference 1.2989609388114332e-14
+fixed_20261031 A2.robust.0.5.cdf[20]: 82/85; max normalised difference 1.2878587085651816e-14
+fixed_20261031 A2.robust.0.5.summary.mean: 82/85; max normalised difference 4.3298697960381105e-15
+fixed_20261031 A2.robust.0.5.summary.sd: 82/85; max normalised difference 7.327471962526033e-15
+fixed_20261031 A2.robust.0.5.quantiles.q2.5: 9/85; max normalised difference 0.00002955441312597895
+fixed_20261031 A2.robust.0.5.quantiles.q50: 31/85; max normalised difference 0.00003008990937575229
+fixed_20261031 A2.robust.0.5.quantiles.q97.5: 13/85; max normalised difference 0.00002083064060376394
+fixed_20261031 A2.robust.0.5.ess.moment: 82/85; max normalised difference 2.321959393904215e-14
+fixed_20261031 A2.robust.0.5.ess.morita: 81/85; max normalised difference 0.00012339466326759173
+fixed_20261031 A2.robust.0.5.ess.elir: 47/85; max normalised difference 0.22795615665186364
+fixed_20261031 B1.predictive.mean: 85/85; max normalised difference 0.014440589394289414
+fixed_20261031 B1.predictive.sd: 85/85; max normalised difference 0.006346114191941976
+fixed_20261031 B1.predictive.q2.5: 85/85; max normalised difference 0.018025200988846714
+fixed_20261031 B1.predictive.q50: 85/85; max normalised difference 0.022029185855130893
+fixed_20261031 B1.predictive.q97.5: 85/85; max normalised difference 0.018479580516981772
+fixed_20261031 B1.tau.mean: 85/85; max normalised difference 0.007730956681889167
+fixed_20261031 B1.tau.median: 85/85; max normalised difference 0.008640675685345989
+fixed_20261031 B1.beta.mean: 85/85; max normalised difference 0.0076458050412020265
+fixed_20261031 B1.beta.sd: 85/85; max normalised difference 0.0060189555282612285
+fixed_20261031 B2.mean: 82/85; max normalised difference 0.014440589394280884
+fixed_20261031 B2.sd: 82/85; max normalised difference 0.0063416128092207424
+fixed_20261031 B2.ess_robust_0_2: 45/85; max normalised difference 0.813101588572646
+fixed_20261031 A2.MAP.mixture.components[0].m: 30/33; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[0].s: 30/33; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[1].m: 29/29; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[1].s: 29/29; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[2].m: 21/21; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[2].s: 21/21; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[3].m: 16/16; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.components[3].s: 16/16; max normalised difference 0
+fixed_20261031 A2.MAP.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.MAP.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[1].m: 29/29; max normalised difference 1.839561145043191e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[1].s: 29/29; max normalised difference 4.718447854656915e-16
+fixed_20261031 A2.MAP.postmix.mixture.components[2].m: 21/21; max normalised difference 8.497189015374385e-16
+fixed_20261031 A2.MAP.postmix.mixture.components[2].s: 21/21; max normalised difference 1.4838217711314015e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[3].m: 16/16; max normalised difference 2.0896070618164767e-15
+fixed_20261031 A2.MAP.postmix.mixture.components[3].s: 16/16; max normalised difference 4.273442859916431e-15
+fixed_20261031 A2.MAP.postmix.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[0].m: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[0].s: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[1].m: 30/30; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[1].s: 30/30; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[2].m: 29/29; max normalised difference 1.5989566882628104e-15
+fixed_20261031 A2.robust.0.1.mixture.components[2].s: 29/29; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[3].m: 21/21; max normalised difference 7.111727179810895e-16
+fixed_20261031 A2.robust.0.1.mixture.components[3].s: 21/21; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.components[4].m: 16/16; max normalised difference 1.567930123254764e-15
+fixed_20261031 A2.robust.0.1.mixture.components[4].s: 16/16; max normalised difference 0
+fixed_20261031 A2.robust.0.1.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[1].m: 30/30; max normalised difference 1.839561145043191e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[1].s: 30/30; max normalised difference 4.718447854656915e-16
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[2].m: 29/29; max normalised difference 1.4568081270520351e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[2].s: 29/29; max normalised difference 1.4838217711314015e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[3].m: 21/21; max normalised difference 2.0896070618164767e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[3].s: 21/21; max normalised difference 4.273442859916431e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[4].m: 16/16; max normalised difference 4.747462533793252e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.components[4].s: 16/16; max normalised difference 2.4558004218315257e-15
+fixed_20261031 A2.robust.0.1.postmix.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[0].m: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[0].s: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[1].m: 30/30; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[1].s: 30/30; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[2].m: 29/29; max normalised difference 1.5989566882628104e-15
+fixed_20261031 A2.robust.0.2.mixture.components[2].s: 29/29; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[3].m: 21/21; max normalised difference 7.111727179810895e-16
+fixed_20261031 A2.robust.0.2.mixture.components[3].s: 21/21; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.components[4].m: 16/16; max normalised difference 1.567930123254764e-15
+fixed_20261031 A2.robust.0.2.mixture.components[4].s: 16/16; max normalised difference 0
+fixed_20261031 A2.robust.0.2.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[1].m: 30/30; max normalised difference 1.839561145043191e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[1].s: 30/30; max normalised difference 4.718447854656915e-16
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[2].m: 29/29; max normalised difference 1.4568081270520351e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[2].s: 29/29; max normalised difference 1.4838217711314015e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[3].m: 21/21; max normalised difference 2.0896070618164767e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[3].s: 21/21; max normalised difference 4.273442859916431e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[4].m: 16/16; max normalised difference 4.747462533793252e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.components[4].s: 16/16; max normalised difference 2.4558004218315257e-15
+fixed_20261031 A2.robust.0.2.postmix.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[0].m: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[0].s: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[1].m: 30/30; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[1].s: 30/30; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[2].m: 29/29; max normalised difference 1.5989566882628104e-15
+fixed_20261031 A2.robust.0.5.mixture.components[2].s: 29/29; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[3].m: 21/21; max normalised difference 7.111727179810895e-16
+fixed_20261031 A2.robust.0.5.mixture.components[3].s: 21/21; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.components[4].m: 16/16; max normalised difference 1.567930123254764e-15
+fixed_20261031 A2.robust.0.5.mixture.components[4].s: 16/16; max normalised difference 0
+fixed_20261031 A2.robust.0.5.mixture.sigma: 30/33; max normalised difference 0
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[1].m: 30/30; max normalised difference 1.839561145043191e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[1].s: 30/30; max normalised difference 4.718447854656915e-16
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[2].m: 29/29; max normalised difference 1.4568081270520351e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[2].s: 29/29; max normalised difference 1.4838217711314015e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[3].m: 21/21; max normalised difference 2.0896070618164767e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[3].s: 21/21; max normalised difference 4.273442859916431e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[4].m: 16/16; max normalised difference 4.747462533793252e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.components[4].s: 16/16; max normalised difference 2.4558004218315257e-15
+fixed_20261031 A2.robust.0.5.postmix.mixture.sigma: 30/33; max normalised difference 0
+ORACLE_FAILURE cont_k1_m5_s1.0: Divergences or non-finite/Rhat > 1.01; no retry
+ORACLE_FAILURE cont_k2_m5_s0.0: Divergences or non-finite/Rhat > 1.01; no retry
+ORACLE_FAILURE P5: Divergences or non-finite/Rhat > 1.01; no retry
+FIXED_20261031: scope A 26124/27854, scope B 974/1020, total 27098/28874 checks pass (configurations 85/85)
+FIXED_20261031: scope A 26124/27854, scope B 974/1020, total 27098/28874 checks pass (configurations 85/85); expected counts match
+fixed Gate.manifest: 1/1; max normalised difference 0
+fixed Gate.versions: 1/1; max normalised difference 0
+fixed Gate.configuration: 85/85; max normalised difference 0
+fixed Gate.identity: 85/85; max normalised difference 0
+fixed Gate.reference_status: 82/85; max normalised difference 0
+fixed Gate.app_status: 85/85; max normalised difference 0
+fixed Gate.A1_applicability: 85/85; max normalised difference 0
+fixed A1.mu: 69/69; max normalised difference 4.35162770149501e-13
+fixed A1.se: 69/69; max normalised difference 1.8157975123500592e-12
+fixed A1.tau2: 69/69; max normalised difference 4.061487257622787e-12
+fixed A1.QE: 69/69; max normalised difference 3.7837299494800354e-15
+fixed Gate.A2.MAP.grid: 82/85; max normalised difference 0
+fixed Gate.A2.MAP.mixture.schema: 82/85; max normalised difference 0
+fixed A2.MAP.mixture.components[0].w: 82/85; max normalised difference 0
+fixed A2.MAP.mixture.components[0].a: 52/52; max normalised difference 0
+fixed A2.MAP.mixture.components[0].b: 52/52; max normalised difference 0
+fixed A2.MAP.mixture.components[1].w: 80/80; max normalised difference 0
+fixed A2.MAP.mixture.components[1].a: 51/51; max normalised difference 0
+fixed A2.MAP.mixture.components[1].b: 51/51; max normalised difference 0
+fixed A2.MAP.mixture.components[2].w: 62/62; max normalised difference 0
+fixed A2.MAP.mixture.components[2].a: 41/41; max normalised difference 0
+fixed A2.MAP.mixture.components[2].b: 41/41; max normalised difference 0
+fixed A2.MAP.mixture.components[3].w: 42/42; max normalised difference 0
+fixed A2.MAP.mixture.components[3].a: 26/26; max normalised difference 0
+fixed A2.MAP.mixture.components[3].b: 26/26; max normalised difference 0
+fixed Gate.A2.MAP.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed A2.MAP.postmix.mixture.components[0].w: 82/85; max normalised difference 1.6053824936079764e-13
+fixed A2.MAP.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed A2.MAP.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed A2.MAP.postmix.mixture.components[1].w: 80/80; max normalised difference 1.255662240851052e-13
+fixed A2.MAP.postmix.mixture.components[1].a: 51/51; max normalised difference 3.255590283431781e-15
+fixed A2.MAP.postmix.mixture.components[1].b: 51/51; max normalised difference 4.8401055190512296e-15
+fixed A2.MAP.postmix.mixture.components[2].w: 62/62; max normalised difference 1.1024514634527804e-13
+fixed A2.MAP.postmix.mixture.components[2].a: 41/41; max normalised difference 3.44750150575008e-15
+fixed A2.MAP.postmix.mixture.components[2].b: 41/41; max normalised difference 1.4790622041050217e-15
+fixed A2.MAP.postmix.mixture.components[3].w: 42/42; max normalised difference 1.45328193923433e-13
+fixed A2.MAP.postmix.mixture.components[3].a: 26/26; max normalised difference 3.818688699925884e-15
+fixed A2.MAP.postmix.mixture.components[3].b: 26/26; max normalised difference 3.755513073188541e-15
+fixed Gate.A2.MAP.density.length: 82/85; max normalised difference 0
+fixed A2.MAP.density[0]: 82/85; max normalised difference 2.1179201772685266e-13
+fixed A2.MAP.density[1]: 82/85; max normalised difference 3.548796898379086e-13
+fixed A2.MAP.density[2]: 82/85; max normalised difference 6.221134979549381e-14
+fixed A2.MAP.density[3]: 82/85; max normalised difference 2.5923620586522974e-13
+fixed A2.MAP.density[4]: 82/85; max normalised difference 3.9266952413023853e-13
+fixed A2.MAP.density[5]: 82/85; max normalised difference 1.3572590144369487e-13
+fixed A2.MAP.density[6]: 82/85; max normalised difference 1.6513856183042786e-13
+fixed A2.MAP.density[7]: 82/85; max normalised difference 5.755824454632129e-14
+fixed A2.MAP.density[8]: 82/85; max normalised difference 4.559481123957353e-14
+fixed A2.MAP.density[9]: 82/85; max normalised difference 4.113181319036018e-13
+fixed A2.MAP.density[10]: 82/85; max normalised difference 7.410523977714757e-13
+fixed A2.MAP.density[11]: 82/85; max normalised difference 4.06220266131696e-13
+fixed A2.MAP.density[12]: 82/85; max normalised difference 4.923084885935321e-14
+fixed A2.MAP.density[13]: 82/85; max normalised difference 6.422853064552993e-14
+fixed A2.MAP.density[14]: 82/85; max normalised difference 6.943000035930423e-14
+fixed A2.MAP.density[15]: 82/85; max normalised difference 1.2304135072407636e-13
+fixed A2.MAP.density[16]: 82/85; max normalised difference 1.1446399383885364e-13
+fixed A2.MAP.density[17]: 82/85; max normalised difference 4.163336342344337e-15
+fixed A2.MAP.density[18]: 82/85; max normalised difference 7.105427357601002e-15
+fixed A2.MAP.density[19]: 82/85; max normalised difference 8.298917109073045e-15
+fixed A2.MAP.density[20]: 82/85; max normalised difference 3.0716831618068345e-14
+fixed Gate.A2.MAP.cdf.length: 82/85; max normalised difference 0
+fixed A2.MAP.cdf[0]: 82/85; max normalised difference 4.218847493575595e-15
+fixed A2.MAP.cdf[1]: 82/85; max normalised difference 2.0761170560490427e-14
+fixed A2.MAP.cdf[2]: 82/85; max normalised difference 8.659739592076221e-15
+fixed A2.MAP.cdf[3]: 82/85; max normalised difference 1.5779044737485037e-14
+fixed A2.MAP.cdf[4]: 82/85; max normalised difference 8.393286066166183e-14
+fixed A2.MAP.cdf[5]: 82/85; max normalised difference 6.661338147750939e-15
+fixed A2.MAP.cdf[6]: 82/85; max normalised difference 1.1171619185290638e-14
+fixed A2.MAP.cdf[7]: 82/85; max normalised difference 8.18789480661053e-15
+fixed A2.MAP.cdf[8]: 82/85; max normalised difference 4.385380947269368e-15
+fixed A2.MAP.cdf[9]: 82/85; max normalised difference 2.098321516541546e-14
+fixed A2.MAP.cdf[10]: 82/85; max normalised difference 3.346212196220222e-13
+fixed A2.MAP.cdf[11]: 82/85; max normalised difference 4.1744385725905886e-14
+fixed A2.MAP.cdf[12]: 82/85; max normalised difference 1.1213252548714081e-14
+fixed A2.MAP.cdf[13]: 82/85; max normalised difference 6.661338147750939e-15
+fixed A2.MAP.cdf[14]: 82/85; max normalised difference 6.772360450213455e-15
+fixed A2.MAP.cdf[15]: 82/85; max normalised difference 6.106226635438361e-15
+fixed A2.MAP.cdf[16]: 82/85; max normalised difference 3.9968028886505635e-15
+fixed A2.MAP.cdf[17]: 82/85; max normalised difference 2.886579864025407e-15
+fixed A2.MAP.cdf[18]: 82/85; max normalised difference 2.886579864025407e-15
+fixed A2.MAP.cdf[19]: 82/85; max normalised difference 3.1086244689504383e-15
+fixed A2.MAP.cdf[20]: 82/85; max normalised difference 3.1086244689504383e-15
+fixed A2.MAP.summary.mean: 82/85; max normalised difference 1.5989566882628104e-15
+fixed A2.MAP.summary.sd: 82/85; max normalised difference 5.243028233792302e-14
+fixed A2.MAP.quantiles.q2.5: 7/85; max normalised difference 0.000030169931224155108
+fixed A2.MAP.quantiles.q50: 25/85; max normalised difference 0.000029880232517362493
+fixed A2.MAP.quantiles.q97.5: 12/85; max normalised difference 0.000029193983273723134
+fixed A2.MAP.ess.moment: 82/85; max normalised difference 1.1613490741147372e-12
+fixed A2.MAP.ess.morita: 81/85; max normalised difference 0.0002219748107675834
+fixed A2.MAP.ess.elir: 42/85; max normalised difference 0.2249506463429419
+fixed Gate.robust.0.1: 82/85; max normalised difference 0
+fixed Gate.A2.robust.0.1.grid: 82/85; max normalised difference 0
+fixed Gate.A2.robust.0.1.mixture.schema: 82/85; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[0].w: 82/85; max normalised difference 1.554312234475219e-14
+fixed A2.robust.0.1.mixture.components[0].a: 52/52; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[0].b: 52/52; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[1].w: 82/82; max normalised difference 3.497202527569243e-15
+fixed A2.robust.0.1.mixture.components[1].a: 52/52; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[1].b: 52/52; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[2].w: 80/80; max normalised difference 3.497202527569243e-15
+fixed A2.robust.0.1.mixture.components[2].a: 51/51; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[2].b: 51/51; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[3].w: 62/62; max normalised difference 1.734723475976807e-15
+fixed A2.robust.0.1.mixture.components[3].a: 41/41; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[3].b: 41/41; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[4].w: 42/42; max normalised difference 1.9984014443252818e-15
+fixed A2.robust.0.1.mixture.components[4].a: 26/26; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[4].b: 26/26; max normalised difference 0
+fixed Gate.A2.robust.0.1.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed A2.robust.0.1.postmix.mixture.components[0].w: 82/85; max normalised difference 1.5787371410169726e-13
+fixed A2.robust.0.1.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed A2.robust.0.1.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed A2.robust.0.1.postmix.mixture.components[1].w: 82/82; max normalised difference 1.076083666617933e-13
+fixed A2.robust.0.1.postmix.mixture.components[1].a: 52/52; max normalised difference 3.255590283431781e-15
+fixed A2.robust.0.1.postmix.mixture.components[1].b: 52/52; max normalised difference 4.8401055190512296e-15
+fixed A2.robust.0.1.postmix.mixture.components[2].w: 80/80; max normalised difference 1.0388911952929902e-13
+fixed A2.robust.0.1.postmix.mixture.components[2].a: 51/51; max normalised difference 3.44750150575008e-15
+fixed A2.robust.0.1.postmix.mixture.components[2].b: 51/51; max normalised difference 1.4790622041050217e-15
+fixed A2.robust.0.1.postmix.mixture.components[3].w: 62/62; max normalised difference 2.6728619317850644e-14
+fixed A2.robust.0.1.postmix.mixture.components[3].a: 41/41; max normalised difference 3.818688699925884e-15
+fixed A2.robust.0.1.postmix.mixture.components[3].b: 41/41; max normalised difference 3.755513073188541e-15
+fixed A2.robust.0.1.postmix.mixture.components[4].w: 42/42; max normalised difference 1.5064338665382593e-14
+fixed A2.robust.0.1.postmix.mixture.components[4].a: 26/26; max normalised difference 0
+fixed A2.robust.0.1.postmix.mixture.components[4].b: 26/26; max normalised difference 0
+fixed Gate.A2.robust.0.1.density.length: 82/85; max normalised difference 0
+fixed A2.robust.0.1.density[0]: 82/85; max normalised difference 1.9419804181085037e-13
+fixed A2.robust.0.1.density[1]: 82/85; max normalised difference 3.513727880360089e-13
+fixed A2.robust.0.1.density[2]: 82/85; max normalised difference 6.861471190686887e-14
+fixed A2.robust.0.1.density[3]: 82/85; max normalised difference 2.614854944568601e-13
+fixed A2.robust.0.1.density[4]: 82/85; max normalised difference 3.8579664622497085e-13
+fixed A2.robust.0.1.density[5]: 82/85; max normalised difference 1.2072206181324473e-13
+fixed A2.robust.0.1.density[6]: 82/85; max normalised difference 1.588485213008388e-13
+fixed A2.robust.0.1.density[7]: 82/85; max normalised difference 5.847432464197438e-14
+fixed A2.robust.0.1.density[8]: 82/85; max normalised difference 4.689742665247306e-14
+fixed A2.robust.0.1.density[9]: 82/85; max normalised difference 3.9167790808926846e-13
+fixed A2.robust.0.1.density[10]: 82/85; max normalised difference 7.440564701452959e-13
+fixed A2.robust.0.1.density[11]: 82/85; max normalised difference 3.8600792840310096e-13
+fixed A2.robust.0.1.density[12]: 82/85; max normalised difference 4.892021838095064e-14
+fixed A2.robust.0.1.density[13]: 82/85; max normalised difference 6.518091080563669e-14
+fixed A2.robust.0.1.density[14]: 82/85; max normalised difference 6.572222325301688e-14
+fixed A2.robust.0.1.density[15]: 82/85; max normalised difference 1.1449114031997634e-13
+fixed A2.robust.0.1.density[16]: 82/85; max normalised difference 1.0336176359260207e-13
+fixed A2.robust.0.1.density[17]: 82/85; max normalised difference 1.0627579929224191e-14
+fixed A2.robust.0.1.density[18]: 82/85; max normalised difference 1.609823385706477e-14
+fixed A2.robust.0.1.density[19]: 82/85; max normalised difference 1.5765166949677223e-14
+fixed A2.robust.0.1.density[20]: 82/85; max normalised difference 2.982690678765271e-14
+fixed Gate.A2.robust.0.1.cdf.length: 82/85; max normalised difference 0
+fixed A2.robust.0.1.cdf[0]: 82/85; max normalised difference 4.829470157119431e-15
+fixed A2.robust.0.1.cdf[1]: 82/85; max normalised difference 1.7985612998927536e-14
+fixed A2.robust.0.1.cdf[2]: 82/85; max normalised difference 1.3988810110276972e-14
+fixed A2.robust.0.1.cdf[3]: 82/85; max normalised difference 1.687538997430238e-14
+fixed A2.robust.0.1.cdf[4]: 82/85; max normalised difference 7.716050021144838e-14
+fixed A2.robust.0.1.cdf[5]: 82/85; max normalised difference 1.887379141862766e-14
+fixed A2.robust.0.1.cdf[6]: 82/85; max normalised difference 2.0095036745715333e-14
+fixed A2.robust.0.1.cdf[7]: 82/85; max normalised difference 1.9872992140790302e-14
+fixed A2.robust.0.1.cdf[8]: 82/85; max normalised difference 2.020605904817785e-14
+fixed A2.robust.0.1.cdf[9]: 82/85; max normalised difference 2.0539125955565396e-14
+fixed A2.robust.0.1.cdf[10]: 82/85; max normalised difference 2.992051051364797e-13
+fixed A2.robust.0.1.cdf[11]: 82/85; max normalised difference 3.752553823233029e-14
+fixed A2.robust.0.1.cdf[12]: 82/85; max normalised difference 2.1760371282653068e-14
+fixed A2.robust.0.1.cdf[13]: 82/85; max normalised difference 2.19824158875781e-14
+fixed A2.robust.0.1.cdf[14]: 82/85; max normalised difference 2.2426505097428162e-14
+fixed A2.robust.0.1.cdf[15]: 82/85; max normalised difference 2.3092638912203256e-14
+fixed A2.robust.0.1.cdf[16]: 82/85; max normalised difference 2.3203661214665772e-14
+fixed A2.robust.0.1.cdf[17]: 82/85; max normalised difference 2.3647750424515834e-14
+fixed A2.robust.0.1.cdf[18]: 82/85; max normalised difference 2.2870594307278225e-14
+fixed A2.robust.0.1.cdf[19]: 82/85; max normalised difference 2.4091839634365897e-14
+fixed A2.robust.0.1.cdf[20]: 82/85; max normalised difference 2.3869795029440866e-14
+fixed A2.robust.0.1.summary.mean: 82/85; max normalised difference 5.662137425588298e-15
+fixed A2.robust.0.1.summary.sd: 82/85; max normalised difference 4.418687638008123e-14
+fixed A2.robust.0.1.quantiles.q2.5: 5/85; max normalised difference 0.000029752737251698136
+fixed A2.robust.0.1.quantiles.q50: 21/85; max normalised difference 0.000027737917671855072
+fixed A2.robust.0.1.quantiles.q97.5: 11/85; max normalised difference 0.000030376150249700196
+fixed A2.robust.0.1.ess.moment: 82/85; max normalised difference 2.43428957729955e-13
+fixed A2.robust.0.1.ess.morita: 81/85; max normalised difference 0.00014077025165468713
+fixed A2.robust.0.1.ess.elir: 45/85; max normalised difference 0.2266463762032283
+fixed Gate.robust.0.2: 82/85; max normalised difference 0
+fixed Gate.A2.robust.0.2.grid: 82/85; max normalised difference 0
+fixed Gate.A2.robust.0.2.mixture.schema: 82/85; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[0].w: 82/85; max normalised difference 1.2212453270876722e-14
+fixed A2.robust.0.2.mixture.components[0].a: 52/52; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[0].b: 52/52; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[1].w: 82/82; max normalised difference 2.9976021664879227e-15
+fixed A2.robust.0.2.mixture.components[1].a: 52/52; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[1].b: 52/52; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[2].w: 80/80; max normalised difference 2.7755575615628914e-15
+fixed A2.robust.0.2.mixture.components[2].a: 51/51; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[2].b: 51/51; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[3].w: 62/62; max normalised difference 1.9984014443252818e-15
+fixed A2.robust.0.2.mixture.components[3].a: 41/41; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[3].b: 41/41; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[4].w: 42/42; max normalised difference 3.9968028886505635e-15
+fixed A2.robust.0.2.mixture.components[4].a: 26/26; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[4].b: 26/26; max normalised difference 0
+fixed Gate.A2.robust.0.2.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed A2.robust.0.2.postmix.mixture.components[0].w: 82/85; max normalised difference 1.8673951274195133e-13
+fixed A2.robust.0.2.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed A2.robust.0.2.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed A2.robust.0.2.postmix.mixture.components[1].w: 82/82; max normalised difference 9.067746553625966e-14
+fixed A2.robust.0.2.postmix.mixture.components[1].a: 52/52; max normalised difference 3.255590283431781e-15
+fixed A2.robust.0.2.postmix.mixture.components[1].b: 52/52; max normalised difference 4.8401055190512296e-15
+fixed A2.robust.0.2.postmix.mixture.components[2].w: 80/80; max normalised difference 9.518774657379936e-14
+fixed A2.robust.0.2.postmix.mixture.components[2].a: 51/51; max normalised difference 3.44750150575008e-15
+fixed A2.robust.0.2.postmix.mixture.components[2].b: 51/51; max normalised difference 1.4790622041050217e-15
+fixed A2.robust.0.2.postmix.mixture.components[3].w: 62/62; max normalised difference 2.525757381022231e-14
+fixed A2.robust.0.2.postmix.mixture.components[3].a: 41/41; max normalised difference 3.818688699925884e-15
+fixed A2.robust.0.2.postmix.mixture.components[3].b: 41/41; max normalised difference 3.755513073188541e-15
+fixed A2.robust.0.2.postmix.mixture.components[4].w: 42/42; max normalised difference 3.089195566019498e-14
+fixed A2.robust.0.2.postmix.mixture.components[4].a: 26/26; max normalised difference 0
+fixed A2.robust.0.2.postmix.mixture.components[4].b: 26/26; max normalised difference 0
+fixed Gate.A2.robust.0.2.density.length: 82/85; max normalised difference 0
+fixed A2.robust.0.2.density[0]: 82/85; max normalised difference 1.8179090569520636e-13
+fixed A2.robust.0.2.density[1]: 82/85; max normalised difference 3.4374887263963263e-13
+fixed A2.robust.0.2.density[2]: 82/85; max normalised difference 5.999343565589353e-14
+fixed A2.robust.0.2.density[3]: 82/85; max normalised difference 2.5429601068561993e-13
+fixed A2.robust.0.2.density[4]: 82/85; max normalised difference 3.7702726735240106e-13
+fixed A2.robust.0.2.density[5]: 82/85; max normalised difference 1.145005430806434e-13
+fixed A2.robust.0.2.density[6]: 82/85; max normalised difference 1.5753587587138953e-13
+fixed A2.robust.0.2.density[7]: 82/85; max normalised difference 5.395683899678261e-14
+fixed A2.robust.0.2.density[8]: 82/85; max normalised difference 4.242356551530536e-14
+fixed A2.robust.0.2.density[9]: 82/85; max normalised difference 3.6432889185020023e-13
+fixed A2.robust.0.2.density[10]: 82/85; max normalised difference 7.338063508651468e-13
+fixed A2.robust.0.2.density[11]: 82/85; max normalised difference 3.5797666772137087e-13
+fixed A2.robust.0.2.density[12]: 82/85; max normalised difference 4.8759654617157344e-14
+fixed A2.robust.0.2.density[13]: 82/85; max normalised difference 5.844090397330814e-14
+fixed A2.robust.0.2.density[14]: 82/85; max normalised difference 6.686316720036062e-14
+fixed A2.robust.0.2.density[15]: 82/85; max normalised difference 1.140758163477135e-13
+fixed A2.robust.0.2.density[16]: 82/85; max normalised difference 9.192646643896296e-14
+fixed A2.robust.0.2.density[17]: 82/85; max normalised difference 8.637660646995827e-15
+fixed A2.robust.0.2.density[18]: 82/85; max normalised difference 1.4654943925052066e-14
+fixed A2.robust.0.2.density[19]: 82/85; max normalised difference 1.4654943925052066e-14
+fixed A2.robust.0.2.density[20]: 82/85; max normalised difference 2.8246643020250518e-14
+fixed Gate.A2.robust.0.2.cdf.length: 82/85; max normalised difference 0
+fixed A2.robust.0.2.cdf[0]: 82/85; max normalised difference 3.927413949611491e-15
+fixed A2.robust.0.2.cdf[1]: 82/85; max normalised difference 1.5987211554602254e-14
+fixed A2.robust.0.2.cdf[2]: 82/85; max normalised difference 1.1213252548714081e-14
+fixed A2.robust.0.2.cdf[3]: 82/85; max normalised difference 1.3405943022348765e-14
+fixed A2.robust.0.2.cdf[4]: 82/85; max normalised difference 6.827871601444713e-14
+fixed A2.robust.0.2.cdf[5]: 82/85; max normalised difference 1.5210055437364645e-14
+fixed A2.robust.0.2.cdf[6]: 82/85; max normalised difference 1.63202784619898e-14
+fixed A2.robust.0.2.cdf[7]: 82/85; max normalised difference 1.6986412276764895e-14
+fixed A2.robust.0.2.cdf[8]: 82/85; max normalised difference 1.687538997430238e-14
+fixed A2.robust.0.2.cdf[9]: 82/85; max normalised difference 1.7319479184152442e-14
+fixed A2.robust.0.2.cdf[10]: 82/85; max normalised difference 2.6689761511988763e-13
+fixed A2.robust.0.2.cdf[11]: 82/85; max normalised difference 3.341771304121721e-14
+fixed A2.robust.0.2.cdf[12]: 82/85; max normalised difference 1.8984813721090177e-14
+fixed A2.robust.0.2.cdf[13]: 82/85; max normalised difference 1.9317880628477724e-14
+fixed A2.robust.0.2.cdf[14]: 82/85; max normalised difference 1.9206858326015208e-14
+fixed A2.robust.0.2.cdf[15]: 82/85; max normalised difference 2.0095036745715333e-14
+fixed A2.robust.0.2.cdf[16]: 82/85; max normalised difference 1.9872992140790302e-14
+fixed A2.robust.0.2.cdf[17]: 82/85; max normalised difference 1.9872992140790302e-14
+fixed A2.robust.0.2.cdf[18]: 82/85; max normalised difference 2.0317081350640365e-14
+fixed A2.robust.0.2.cdf[19]: 82/85; max normalised difference 2.0539125955565396e-14
+fixed A2.robust.0.2.cdf[20]: 82/85; max normalised difference 2.0761170560490427e-14
+fixed A2.robust.0.2.summary.mean: 82/85; max normalised difference 4.9404924595819466e-15
+fixed A2.robust.0.2.summary.sd: 82/85; max normalised difference 1.84297022087776e-14
+fixed A2.robust.0.2.quantiles.q2.5: 6/85; max normalised difference 0.00002976524860139919
+fixed A2.robust.0.2.quantiles.q50: 23/85; max normalised difference 0.000030483069449721567
+fixed A2.robust.0.2.quantiles.q97.5: 12/85; max normalised difference 0.000030066562344832626
+fixed A2.robust.0.2.ess.moment: 82/85; max normalised difference 8.076262749707639e-14
+fixed A2.robust.0.2.ess.morita: 81/85; max normalised difference 0.00014051078118452976
+fixed A2.robust.0.2.ess.elir: 45/85; max normalised difference 0.2269587561601452
+fixed Gate.robust.0.5: 82/85; max normalised difference 0
+fixed Gate.A2.robust.0.5.grid: 82/85; max normalised difference 0
+fixed Gate.A2.robust.0.5.mixture.schema: 82/85; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[0].w: 82/85; max normalised difference 4.9960036108132044e-15
+fixed A2.robust.0.5.mixture.components[0].a: 52/52; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[0].b: 52/52; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[1].w: 82/82; max normalised difference 1.4988010832439613e-15
+fixed A2.robust.0.5.mixture.components[1].a: 52/52; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[1].b: 52/52; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[2].w: 80/80; max normalised difference 2.9976021664879227e-15
+fixed A2.robust.0.5.mixture.components[2].a: 51/51; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[2].b: 51/51; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[3].w: 62/62; max normalised difference 3.9968028886505635e-15
+fixed A2.robust.0.5.mixture.components[3].a: 41/41; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[3].b: 41/41; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[4].w: 42/42; max normalised difference 6.994405055138486e-15
+fixed A2.robust.0.5.mixture.components[4].a: 26/26; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[4].b: 26/26; max normalised difference 0
+fixed Gate.A2.robust.0.5.postmix.mixture.schema: 82/85; max normalised difference 0
+fixed A2.robust.0.5.postmix.mixture.components[0].w: 82/85; max normalised difference 2.5646151868841116e-13
+fixed A2.robust.0.5.postmix.mixture.components[0].a: 52/52; max normalised difference 3.7763896699496784e-15
+fixed A2.robust.0.5.postmix.mixture.components[0].b: 52/52; max normalised difference 3.2821170532325614e-15
+fixed A2.robust.0.5.postmix.mixture.components[1].w: 82/82; max normalised difference 5.731526364627371e-14
+fixed A2.robust.0.5.postmix.mixture.components[1].a: 52/52; max normalised difference 3.255590283431781e-15
+fixed A2.robust.0.5.postmix.mixture.components[1].b: 52/52; max normalised difference 4.8401055190512296e-15
+fixed A2.robust.0.5.postmix.mixture.components[2].w: 80/80; max normalised difference 2.153277556260491e-13
+fixed A2.robust.0.5.postmix.mixture.components[2].a: 51/51; max normalised difference 3.44750150575008e-15
+fixed A2.robust.0.5.postmix.mixture.components[2].b: 51/51; max normalised difference 1.4790622041050217e-15
+fixed A2.robust.0.5.postmix.mixture.components[3].w: 62/62; max normalised difference 1.709743457922741e-14
+fixed A2.robust.0.5.postmix.mixture.components[3].a: 41/41; max normalised difference 3.818688699925884e-15
+fixed A2.robust.0.5.postmix.mixture.components[3].b: 41/41; max normalised difference 3.755513073188541e-15
+fixed A2.robust.0.5.postmix.mixture.components[4].w: 42/42; max normalised difference 7.083222897108499e-14
+fixed A2.robust.0.5.postmix.mixture.components[4].a: 26/26; max normalised difference 0
+fixed A2.robust.0.5.postmix.mixture.components[4].b: 26/26; max normalised difference 0
+fixed Gate.A2.robust.0.5.density.length: 82/85; max normalised difference 0
+fixed A2.robust.0.5.density[0]: 82/85; max normalised difference 1.5023317443843216e-13
+fixed A2.robust.0.5.density[1]: 82/85; max normalised difference 3.071282195761822e-13
+fixed A2.robust.0.5.density[2]: 82/85; max normalised difference 3.986398582410249e-14
+fixed A2.robust.0.5.density[3]: 82/85; max normalised difference 2.2504698464907538e-13
+fixed A2.robust.0.5.density[4]: 82/85; max normalised difference 3.5925558494044414e-13
+fixed A2.robust.0.5.density[5]: 82/85; max normalised difference 9.149788338087541e-14
+fixed A2.robust.0.5.density[6]: 82/85; max normalised difference 1.3490095528578492e-13
+fixed A2.robust.0.5.density[7]: 82/85; max normalised difference 3.3639757646142243e-14
+fixed A2.robust.0.5.density[8]: 82/85; max normalised difference 3.2669089454883257e-14
+fixed A2.robust.0.5.density[9]: 82/85; max normalised difference 2.6978326739288606e-13
+fixed A2.robust.0.5.density[10]: 82/85; max normalised difference 7.05801584070139e-13
+fixed A2.robust.0.5.density[11]: 82/85; max normalised difference 2.6089023818051064e-13
+fixed A2.robust.0.5.density[12]: 82/85; max normalised difference 4.2036515860771994e-14
+fixed A2.robust.0.5.density[13]: 82/85; max normalised difference 4.651834473179406e-14
+fixed A2.robust.0.5.density[14]: 82/85; max normalised difference 5.5962889383300426e-14
+fixed A2.robust.0.5.density[15]: 82/85; max normalised difference 7.216449660063518e-14
+fixed A2.robust.0.5.density[16]: 82/85; max normalised difference 5.795364188543317e-14
+fixed A2.robust.0.5.density[17]: 82/85; max normalised difference 1.2414664475132077e-14
+fixed A2.robust.0.5.density[18]: 82/85; max normalised difference 9.2148511043888e-15
+fixed A2.robust.0.5.density[19]: 82/85; max normalised difference 1.0436096431476471e-14
+fixed A2.robust.0.5.density[20]: 82/85; max normalised difference 2.5273396468861846e-14
+fixed Gate.A2.robust.0.5.cdf.length: 82/85; max normalised difference 0
+fixed A2.robust.0.5.cdf[0]: 82/85; max normalised difference 1.8041124150158794e-15
+fixed A2.robust.0.5.cdf[1]: 82/85; max normalised difference 9.936496070395151e-15
+fixed A2.robust.0.5.cdf[2]: 82/85; max normalised difference 4.274358644806853e-15
+fixed A2.robust.0.5.cdf[3]: 82/85; max normalised difference 8.382183835919932e-15
+fixed A2.robust.0.5.cdf[4]: 82/85; max normalised difference 4.2577052994374753e-14
+fixed A2.robust.0.5.cdf[5]: 82/85; max normalised difference 7.549516567451064e-15
+fixed A2.robust.0.5.cdf[6]: 82/85; max normalised difference 7.882583474838611e-15
+fixed A2.robust.0.5.cdf[7]: 82/85; max normalised difference 7.993605777301127e-15
+fixed A2.robust.0.5.cdf[8]: 82/85; max normalised difference 7.882583474838611e-15
+fixed A2.robust.0.5.cdf[9]: 82/85; max normalised difference 1.2323475573339238e-14
+fixed A2.robust.0.5.cdf[10]: 82/85; max normalised difference 1.6686652060116103e-13
+fixed A2.robust.0.5.cdf[11]: 82/85; max normalised difference 2.1871393585115584e-14
+fixed A2.robust.0.5.cdf[12]: 82/85; max normalised difference 1.0436096431476471e-14
+fixed A2.robust.0.5.cdf[13]: 82/85; max normalised difference 1.1213252548714081e-14
+fixed A2.robust.0.5.cdf[14]: 82/85; max normalised difference 1.1102230246251565e-14
+fixed A2.robust.0.5.cdf[15]: 82/85; max normalised difference 1.1657341758564144e-14
+fixed A2.robust.0.5.cdf[16]: 82/85; max normalised difference 1.1546319456101628e-14
+fixed A2.robust.0.5.cdf[17]: 82/85; max normalised difference 1.1879386363489175e-14
+fixed A2.robust.0.5.cdf[18]: 82/85; max normalised difference 1.2989609388114332e-14
+fixed A2.robust.0.5.cdf[19]: 82/85; max normalised difference 1.2989609388114332e-14
+fixed A2.robust.0.5.cdf[20]: 82/85; max normalised difference 1.2878587085651816e-14
+fixed A2.robust.0.5.summary.mean: 82/85; max normalised difference 4.3298697960381105e-15
+fixed A2.robust.0.5.summary.sd: 82/85; max normalised difference 7.327471962526033e-15
+fixed A2.robust.0.5.quantiles.q2.5: 9/85; max normalised difference 0.00002955441312597895
+fixed A2.robust.0.5.quantiles.q50: 31/85; max normalised difference 0.00003008990937575229
+fixed A2.robust.0.5.quantiles.q97.5: 13/85; max normalised difference 0.00002083064060376394
+fixed A2.robust.0.5.ess.moment: 82/85; max normalised difference 2.321959393904215e-14
+fixed A2.robust.0.5.ess.morita: 81/85; max normalised difference 0.00012339466326759173
+fixed A2.robust.0.5.ess.elir: 47/85; max normalised difference 0.22795615665186364
+fixed B1.predictive.mean: 85/85; max normalised difference 0.014440589394289414
+fixed B1.predictive.sd: 85/85; max normalised difference 0.006346114191941976
+fixed B1.predictive.q2.5: 85/85; max normalised difference 0.018025200988846714
+fixed B1.predictive.q50: 85/85; max normalised difference 0.022029185855130893
+fixed B1.predictive.q97.5: 85/85; max normalised difference 0.018479580516981772
+fixed B1.tau.mean: 85/85; max normalised difference 0.007730956681889167
+fixed B1.tau.median: 85/85; max normalised difference 0.008640675685345989
+fixed B1.beta.mean: 85/85; max normalised difference 0.0076458050412020265
+fixed B1.beta.sd: 85/85; max normalised difference 0.0060189555282612285
+fixed B2.mean: 82/85; max normalised difference 0.014440589394282024
+fixed B2.sd: 82/85; max normalised difference 0.00640559371610927
+fixed B2.ess_robust_0_2: 73/85; max normalised difference 0.25985830338070676
+fixed A2.MAP.mixture.components[0].m: 30/33; max normalised difference 0
+fixed A2.MAP.mixture.components[0].s: 30/33; max normalised difference 0
+fixed A2.MAP.mixture.components[1].m: 29/29; max normalised difference 0
+fixed A2.MAP.mixture.components[1].s: 29/29; max normalised difference 0
+fixed A2.MAP.mixture.components[2].m: 21/21; max normalised difference 0
+fixed A2.MAP.mixture.components[2].s: 21/21; max normalised difference 0
+fixed A2.MAP.mixture.components[3].m: 16/16; max normalised difference 0
+fixed A2.MAP.mixture.components[3].s: 16/16; max normalised difference 0
+fixed A2.MAP.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.MAP.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed A2.MAP.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed A2.MAP.postmix.mixture.components[1].m: 29/29; max normalised difference 1.839561145043191e-15
+fixed A2.MAP.postmix.mixture.components[1].s: 29/29; max normalised difference 4.718447854656915e-16
+fixed A2.MAP.postmix.mixture.components[2].m: 21/21; max normalised difference 8.497189015374385e-16
+fixed A2.MAP.postmix.mixture.components[2].s: 21/21; max normalised difference 1.4838217711314015e-15
+fixed A2.MAP.postmix.mixture.components[3].m: 16/16; max normalised difference 2.0896070618164767e-15
+fixed A2.MAP.postmix.mixture.components[3].s: 16/16; max normalised difference 4.273442859916431e-15
+fixed A2.MAP.postmix.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[0].m: 30/33; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[0].s: 30/33; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[1].m: 30/30; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[1].s: 30/30; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[2].m: 29/29; max normalised difference 1.5989566882628104e-15
+fixed A2.robust.0.1.mixture.components[2].s: 29/29; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[3].m: 21/21; max normalised difference 7.111727179810895e-16
+fixed A2.robust.0.1.mixture.components[3].s: 21/21; max normalised difference 0
+fixed A2.robust.0.1.mixture.components[4].m: 16/16; max normalised difference 1.567930123254764e-15
+fixed A2.robust.0.1.mixture.components[4].s: 16/16; max normalised difference 0
+fixed A2.robust.0.1.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.robust.0.1.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed A2.robust.0.1.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed A2.robust.0.1.postmix.mixture.components[1].m: 30/30; max normalised difference 1.839561145043191e-15
+fixed A2.robust.0.1.postmix.mixture.components[1].s: 30/30; max normalised difference 4.718447854656915e-16
+fixed A2.robust.0.1.postmix.mixture.components[2].m: 29/29; max normalised difference 1.4568081270520351e-15
+fixed A2.robust.0.1.postmix.mixture.components[2].s: 29/29; max normalised difference 1.4838217711314015e-15
+fixed A2.robust.0.1.postmix.mixture.components[3].m: 21/21; max normalised difference 2.0896070618164767e-15
+fixed A2.robust.0.1.postmix.mixture.components[3].s: 21/21; max normalised difference 4.273442859916431e-15
+fixed A2.robust.0.1.postmix.mixture.components[4].m: 16/16; max normalised difference 4.747462533793252e-15
+fixed A2.robust.0.1.postmix.mixture.components[4].s: 16/16; max normalised difference 2.4558004218315257e-15
+fixed A2.robust.0.1.postmix.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[0].m: 30/33; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[0].s: 30/33; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[1].m: 30/30; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[1].s: 30/30; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[2].m: 29/29; max normalised difference 1.5989566882628104e-15
+fixed A2.robust.0.2.mixture.components[2].s: 29/29; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[3].m: 21/21; max normalised difference 7.111727179810895e-16
+fixed A2.robust.0.2.mixture.components[3].s: 21/21; max normalised difference 0
+fixed A2.robust.0.2.mixture.components[4].m: 16/16; max normalised difference 1.567930123254764e-15
+fixed A2.robust.0.2.mixture.components[4].s: 16/16; max normalised difference 0
+fixed A2.robust.0.2.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.robust.0.2.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed A2.robust.0.2.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed A2.robust.0.2.postmix.mixture.components[1].m: 30/30; max normalised difference 1.839561145043191e-15
+fixed A2.robust.0.2.postmix.mixture.components[1].s: 30/30; max normalised difference 4.718447854656915e-16
+fixed A2.robust.0.2.postmix.mixture.components[2].m: 29/29; max normalised difference 1.4568081270520351e-15
+fixed A2.robust.0.2.postmix.mixture.components[2].s: 29/29; max normalised difference 1.4838217711314015e-15
+fixed A2.robust.0.2.postmix.mixture.components[3].m: 21/21; max normalised difference 2.0896070618164767e-15
+fixed A2.robust.0.2.postmix.mixture.components[3].s: 21/21; max normalised difference 4.273442859916431e-15
+fixed A2.robust.0.2.postmix.mixture.components[4].m: 16/16; max normalised difference 4.747462533793252e-15
+fixed A2.robust.0.2.postmix.mixture.components[4].s: 16/16; max normalised difference 2.4558004218315257e-15
+fixed A2.robust.0.2.postmix.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[0].m: 30/33; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[0].s: 30/33; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[1].m: 30/30; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[1].s: 30/30; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[2].m: 29/29; max normalised difference 1.5989566882628104e-15
+fixed A2.robust.0.5.mixture.components[2].s: 29/29; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[3].m: 21/21; max normalised difference 7.111727179810895e-16
+fixed A2.robust.0.5.mixture.components[3].s: 21/21; max normalised difference 0
+fixed A2.robust.0.5.mixture.components[4].m: 16/16; max normalised difference 1.567930123254764e-15
+fixed A2.robust.0.5.mixture.components[4].s: 16/16; max normalised difference 0
+fixed A2.robust.0.5.mixture.sigma: 30/33; max normalised difference 0
+fixed A2.robust.0.5.postmix.mixture.components[0].m: 30/33; max normalised difference 1.6581113832735152e-15
+fixed A2.robust.0.5.postmix.mixture.components[0].s: 30/33; max normalised difference 5.089027272366305e-15
+fixed A2.robust.0.5.postmix.mixture.components[1].m: 30/30; max normalised difference 1.839561145043191e-15
+fixed A2.robust.0.5.postmix.mixture.components[1].s: 30/30; max normalised difference 4.718447854656915e-16
+fixed A2.robust.0.5.postmix.mixture.components[2].m: 29/29; max normalised difference 1.4568081270520351e-15
+fixed A2.robust.0.5.postmix.mixture.components[2].s: 29/29; max normalised difference 1.4838217711314015e-15
+fixed A2.robust.0.5.postmix.mixture.components[3].m: 21/21; max normalised difference 2.0896070618164767e-15
+fixed A2.robust.0.5.postmix.mixture.components[3].s: 21/21; max normalised difference 4.273442859916431e-15
+fixed A2.robust.0.5.postmix.mixture.components[4].m: 16/16; max normalised difference 4.747462533793252e-15
+fixed A2.robust.0.5.postmix.mixture.components[4].s: 16/16; max normalised difference 2.4558004218315257e-15
+fixed A2.robust.0.5.postmix.mixture.sigma: 30/33; max normalised difference 0
+ORACLE_FAILURE cont_k1_m5_s1.0: Divergences or non-finite/Rhat > 1.01; no retry
+ORACLE_FAILURE cont_k2_m5_s0.0: Divergences or non-finite/Rhat > 1.01; no retry
+ORACLE_FAILURE P5: Divergences or non-finite/Rhat > 1.01; no retry
+FIXED: scope A 26124/27854, scope B 1002/1020, total 27126/28874 checks pass (configurations 85/85)
+FIXED: scope A 26124/27854, scope B 1002/1020, total 27126/28874 checks pass (configurations 85/85); expected counts match
+validate_exit=0
+END 07/11/2026 11:52:48.79
