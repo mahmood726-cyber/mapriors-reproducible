@@ -20,7 +20,13 @@
       "name": "Andrew Woo"
     }
   ],
-  "version": "<ALLMETA_RELEASE>",
-  "doi": "<ALLMETA_RELEASE_DOI>",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24515927",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ],
   "license": "MIT"
 }

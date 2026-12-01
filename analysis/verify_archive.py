@@ -31,8 +31,8 @@ def metadata(root=ROOT):
     z=json.loads((root/'.zenodo.json').read_text(encoding='utf-8'));a=json.loads((root/'analysis/authors36.json').read_text(encoding='utf-8'));order=['MA','IA','IMM','LK','AW']
     require([p['name'] for p in z['creators']]==[a['people'][k]['name'] for k in order],'Author names/order')
     require(z['creators'][0].get('orcid')==a['people']['MA']['orcid'] and all('orcid' not in p for p in z['creators'][1:]),'ORCID must be MA only')
-    require(z['version']=='<ALLMETA_RELEASE>' and z['doi']=='<ALLMETA_RELEASE_DOI>','Release placeholders')
-    cff=(root/'CITATION.cff').read_text(encoding='utf-8');require('<ALLMETA_RELEASE>' in cff and '<ALLMETA_RELEASE_DOI>' in cff,'CITATION placeholders')
+    require(z['version']=='1.0.0' and 'doi' not in z and '<ALLMETA' not in json.dumps(z) and any(r.get('identifier')=='10.5281/zenodo.24515927' and r.get('scheme')=='doi' for r in z.get('related_identifiers',[])),'Release metadata: version 1.0.0, no archive doi, allmeta v1.10.0 DOI')
+    cff=(root/'CITATION.cff').read_text(encoding='utf-8');require('<ALLMETA' not in cff and 'v1.10.0' in cff and '10.5281/zenodo.24515927' in cff,'CITATION allmeta v1.10.0 / DOI')
     positions=[cff.find(json.dumps(a['people'][k]['name'])) for k in order];require(all(p>=0 for p in positions) and positions==sorted(positions),'CITATION names/order')
     require(cff.count('orcid:')==1 and a['people']['MA']['orcid'] in cff,'CITATION ORCID')
 def pending_fields(root=ROOT):

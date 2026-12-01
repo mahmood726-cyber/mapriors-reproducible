@@ -3,7 +3,7 @@
 RBesT is the reference implementation. This archive holds the full pinned R reference run of
 2026-10-31 (baseimage, R 4.6.0, RBesT 1.12-0) and the gate results of three page versions against that reference
 (pins of 25 Oct, 31 Oct and 3 Nov 2026; later analyses to 7 Nov are in PREREG A4-A11).
-The next allmeta release is pending: <ALLMETA_RELEASE>, <ALLMETA_RELEASE_DOI>.
+Release: cites allmeta v1.10.0, https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0; DOI 10.5281/zenodo.24515927. The validated page bytes are allmeta commit `9c764499f23a829d0db0dd75805edf244a5ae7de` (3 Nov 2026 pin), an ancestor of v1.10.0 and not byte-identical to v1.10.0; see the paper's refreeze trace (17 Nov 2026).
 
 Scope A covers legacy REML against metafor (A1) and arithmetic on the identical
 RBesT mixture (A2). Scope B covers posterior predictive, tau and beta summaries
